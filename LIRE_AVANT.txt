@@ -1,0 +1,15 @@
+LYS — AJOUT DU SIXIÈME HYMNE : « PARTANT POUR LA SYRIE »
+
+Cette mise à jour est un correctif à appliquer sur la version LYS qui contient déjà la galerie H — Hymnes et chants historiques (patch galerie des hymnes).
+
+Fichiers inclus :
+- index.html : ajout de la sixième carte et de sa notice historique ;
+- style.css : accent visuel de la carte impériale ;
+- assets/audio/hymnes/partant-pour-la-syrie.mp3 : enregistrement fourni ;
+- assets/hymnes/partant-pour-la-syrie-hortense.webp : illustration créée pour LYS.
+
+Installation : décompressez cette archive à la racine du dossier du site LYS et acceptez le remplacement de index.html et style.css ainsi que l’ajout des deux fichiers dans assets. Ne supprimez pas le dossier .git.
+
+Le volume initial reste à 20 % : le lecteur de la sixième carte reprend le même comportement que les cinq autres (lecture exclusive et rotation du disque pendant la lecture).
+
+Le crédit « arrangement for orchestra by Daniel Auber » est repris de l’intitulé du fichier audio fourni ; la notice distingue ce crédit de la composition originale attribuée à Hortense de Beauharnais.
