@@ -5620,3 +5620,63 @@ disableEventImageSourceLinks();
     requestAnimationFrame(() => donSection.scrollIntoView({ block: 'start' }));
   }
 })();
+
+
+/* LYS · Lecteur des hymnes historiques (bouton H) */
+(function initHistoricalHymnsViewer(){
+  const init=()=>{
+    const launch=document.getElementById('hymnsLaunchButton');
+    const overlay=document.getElementById('hymnsViewerOverlay');
+    const closeButton=document.getElementById('hymnsViewerClose');
+    if(!launch||!overlay||!closeButton||launch.dataset.hymnsReady) return;
+    launch.dataset.hymnsReady='true';
+    if(overlay.parentElement!==document.body) document.body.appendChild(overlay);
+    let previousOverflow='';
+    const players=[...overlay.querySelectorAll('audio')];
+    const setRecordState=(player)=>{
+      const card=player.closest('.hymn-card');
+      if(card) card.classList.toggle('is-playing',!player.paused&&!player.ended);
+    };
+    players.forEach(player=>{
+      // Volume initial de chaque piste : 20 %.
+      player.volume=0.2;
+      player.addEventListener('play',()=>{
+        players.forEach(other=>{
+          if(other!==player) other.pause();
+          setRecordState(other);
+        });
+        setRecordState(player);
+      });
+      ['pause','ended','error'].forEach(eventName=>player.addEventListener(eventName,()=>setRecordState(player)));
+    });
+    const open=()=>{
+      const symbols=document.getElementById('republicSymbolsOverlay');
+      const constitution=document.getElementById('constitutionViewerOverlay');
+      if(symbols&&!symbols.hidden){symbols.hidden=true;symbols.setAttribute('aria-hidden','true');document.body.classList.remove('republic-symbols-open');}
+      if(constitution&&!constitution.hidden){constitution.hidden=true;constitution.setAttribute('aria-hidden','true');document.body.classList.remove('constitution-viewer-open');}
+      previousOverflow=document.body.style.overflow;
+      overlay.hidden=false;
+      overlay.setAttribute('aria-hidden','false');
+      launch.setAttribute('aria-expanded','true');
+      document.body.classList.add('hymns-viewer-open');
+      document.body.style.overflow='hidden';
+      setTimeout(()=>closeButton.focus(),0);
+    };
+    const close=()=>{
+      if(overlay.hidden) return;
+      players.forEach(player=>{player.pause();setRecordState(player);});
+      overlay.hidden=true;
+      overlay.setAttribute('aria-hidden','true');
+      launch.setAttribute('aria-expanded','false');
+      document.body.classList.remove('hymns-viewer-open');
+      document.body.style.overflow=previousOverflow;
+      launch.focus({preventScroll:true});
+    };
+    launch.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();open();});
+    closeButton.addEventListener('click',close);
+    overlay.addEventListener('click',event=>{if(event.target===overlay||event.target.closest('[data-close-hymns]')) close();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!overlay.hidden){event.preventDefault();close();}});
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
