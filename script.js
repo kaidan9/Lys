@@ -2128,18 +2128,18 @@ function openTopic(k){
     'Mérovingiens':'merovingiens.png',
     'Carolingiens':'carolingiens.png',
     'Capétiens':'capetiens.png',
-    'Valois':'valois.png',
+    'Valois':'Valois.png',
     'Valois-Orléans':'valois-orleans.png',
     'Valois-Angoulême':'valois-angouleme.png',
-    'Bourbons':'bourbons.png',
+    'Bourbons':'Bourbons.png',
     'Orléans':'orleans.png',
     'Bonaparte':'bonaparte.png',
     'Bosonides':'Bosonide.png',
     'Bosonides / Bourgogne':'bourgogne.png',
     'Bourgogne':'bourgogne.png',
-    'Anjou':'anjou.png', 'Flandre':'flandre.png', 'Normandie':'normandie.png',
-    'Plantagenêt':'plantagenet.png', 'Blois':'blois.png', 'Boulogne':'boulogne.png',
-    'Hauteville':'hauteville.png', 'Vermandois':'vermandois.png'
+    'Anjou':'anjou.png', 'Flandre':'Flandre.png', 'Normandie':'normandie.png',
+    'Plantagenêt':'Plantagenet.png', 'Blois':'Blois.png', 'Boulogne':'Boulogne.png',
+    'Hauteville':'Hauteville.png', 'Vermandois':'Vermandois.png'
   };
   const dynastyBadgeFile = dynastyBadgeFiles[dynastyKey] || '';
   const dynastyTopic = d.dynastyTopic || ((D[dynastyKey] && String(D[dynastyKey].type || '').startsWith('Dynastie')) ? dynastyKey : '');

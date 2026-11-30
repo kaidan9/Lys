@@ -14413,3 +14413,24 @@ header.lys-data-header>h2{white-space:normal!important;overflow-wrap:anywhere!im
   border: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* LYS — correctif de défilement des fiches (notamment les personnalités politiques).
+   Une seule zone doit capter la molette : #reader, jamais son conteneur .reader. */
+#modal .reader{
+  overflow:hidden!important;
+  overscroll-behavior:contain!important;
+}
+#modal #reader{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  box-sizing:border-box!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch;
+  scroll-behavior:auto!important;
+}
