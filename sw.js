@@ -1,1 +1,4 @@
-const CACHE="lys-v139-fond-bleu-mosaique-mixte"; self.addEventListener("install",e=>{self.skipWaiting()}); self.addEventListener("activate",e=>{e.waitUntil(self.clients.claim())}); self.addEventListener("fetch",e=>{if(e.request.method!=="GET") return; e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})
+const CACHE="lys-v200-definition-navigation-and-eu-ideology-tags";
+self.addEventListener("install",event=>self.skipWaiting());
+self.addEventListener("activate",event=>event.waitUntil(self.clients.claim()));
+self.addEventListener("fetch",event=>{if(event.request.method!=="GET")return;event.respondWith(fetch(event.request).catch(()=>caches.match(event.request))) });

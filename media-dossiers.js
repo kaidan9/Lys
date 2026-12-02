@@ -1243,6 +1243,19 @@ window.LYS_MEDIA_DOSSIERS = {
       }
     ]
   }
+  ,"RT France": {
+    "category": "public",
+    "owner": "RT France était la branche française du réseau international RT, contrôlé et financé par l’État russe. Cette catégorie désigne ici un média audiovisuel d’État étranger ; RT France n’était pas un service public français.",
+    "finance": "Les sources consultées établissent le financement par le budget de l’État russe mais ne fournissent pas, dans cette fiche, de budget autonome fiable pour l’entité française. Aucun chiffre n’est donc estimé.",
+    "facts": "La diffusion de RT France dans l’Union européenne a été suspendue à partir du 1er mars 2022 dans le cadre des mesures européennes liées à l’invasion de l’Ukraine. Le Tribunal de l’Union européenne a rejeté le recours de RT France le 27 juillet 2022. La société française a ensuite été placée en liquidation en avril 2023. Ces faits sont présentés comme des décisions juridiques et institutionnelles, pas comme une appréciation générale des journalistes individuellement.",
+    "election": "RT France n’a plus de diffusion autorisée dans l’Union européenne depuis mars 2022 et a cessé son activité en France. Toute analyse de son traitement du pluralisme électoral est donc historique et doit être replacée avant cette date ; elle ne doit pas être comparée comme un média actuellement diffusé.",
+    "sources": [
+      {"label":"EUR-Lex — règlement 2022/350 du 1er mars 2022","url":"https://eur-lex.europa.eu/eli/reg/2022/350/oj"},
+      {"label":"CURIA — Tribunal de l’Union européenne, RT France c. Conseil, 27 juillet 2022","url":"https://curia.europa.eu/jcms/upload/docs/application/pdf/2022-07/cp220132fr.pdf"},
+      {"label":"Ouest-France — liquidation de RT France, avril 2023","url":"https://www.ouest-france.fr/medias/rt-france-en-liquidation-judiciaire-cette-fois-c-est-la-fin-7d7a6c76-d5e8-11ed-9c2c-8b5a7a5a9e3b"}
+    ]
+  }
+
 };
 
 (function initLYSMediaDossiers(){

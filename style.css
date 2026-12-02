@@ -16046,7 +16046,7 @@ body.light-mode::before { display: none !important; }
 }
 #modal .reader .reader-party-affiliation-link{
   display:inline-flex;align-items:center;justify-content:center;
-  width:40px;height:36px;padding:2px;border:0!important;border-radius:6px!important;
+  width:46px;height:42px;padding:2px;border:0!important;border-radius:6px!important;
   background:transparent!important;box-shadow:none!important;cursor:pointer;
   opacity:.88;transform:translateZ(0);transition:transform .18s ease,opacity .18s ease,filter .18s ease;
 }
@@ -16171,3 +16171,94 @@ body:before {
 #politique .politique-list > .politique-pin:not(.party-pin) {
   scroll-margin-block: 20px;
 }
+
+
+/* V143 — Déclaration en filigrane pleine largeur, opacité 7 %, sur le panneau des présidents.
+   Le fond brun-gris d'origine reste dominant. */
+.presidents-panel{
+  isolation:isolate!important;
+  background:radial-gradient(circle at top,rgba(43,39,33,.94) 0%,rgba(24,22,19,.955) 46%,rgba(10,10,10,.965) 100%)!important;
+}
+.presidents-panel::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:url("assets/ui/declaration-droits-homme-1789.webp");
+  background-repeat:no-repeat;
+  background-position:center 40%;
+  background-size:100% auto;
+  opacity:.07;
+  filter:grayscale(1) sepia(.24) brightness(.82) contrast(.78);
+  mix-blend-mode:screen;
+}
+.presidents-panel::before{z-index:1!important;}
+.presidents-panel>*{position:relative;z-index:2;}
+@media(max-width:600px){
+  .presidents-panel::after{background-size:100% auto;background-position:center 34%;opacity:.07;}
+}
+
+
+/* V142 — photos institutionnelles sans texte incrusté ni voile sombre */
+.institution-photo-frame:after,
+.institution-photo-overlay{display:none!important}
+.institution-photo-frame>img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.institution-photo-frame figcaption{position:relative;z-index:2}
+
+
+/* LYS 2.0 — parcours médiatique : logos cliquables et nature de la relation. */
+#modal .reader .reader-media-affiliations{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin:0 0 16px;min-width:0}
+#modal .reader .reader-media-affiliations-label{color:#90a4b8;font-size:9px;font-weight:800;letter-spacing:.14em;white-space:nowrap;padding-top:7px}
+#modal .reader .reader-media-affiliations-list{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;min-width:0}
+#modal .reader .reader-media-affiliation-link{display:inline-flex;align-items:center;gap:7px;max-width:230px;min-height:42px;padding:4px 8px;border:1px solid rgba(133,157,184,.22)!important;border-radius:8px!important;background:rgba(15,29,46,.55)!important;color:inherit;cursor:pointer;opacity:.92;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+#modal .reader .reader-media-affiliation-link img{display:block;width:34px;height:30px;object-fit:contain;flex:0 0 34px;border:0!important;background:transparent!important;box-shadow:none!important}
+#modal .reader .reader-media-affiliation-link span{font-size:10px;line-height:1.35;color:#aab8c8;text-align:left;max-width:160px}
+#modal .reader .reader-media-affiliation-link:hover,#modal .reader .reader-media-affiliation-link:focus-visible{opacity:1;transform:translateY(-2px);border-color:rgba(203,174,119,.6)!important;background:rgba(22,42,64,.82)!important;outline:none}
+#modal .reader .reader-media-affiliation-link:focus-visible{outline:1px solid rgba(201,169,112,.7)!important;outline-offset:3px}
+body.light-mode #modal .reader .reader-media-affiliation-link{background:#f4f7fb!important;border-color:rgba(70,95,125,.22)!important}
+body.light-mode #modal .reader .reader-media-affiliation-link span{color:#53677d}
+@media(prefers-reduced-motion:reduce){#modal .reader .reader-media-affiliation-link{transition:none}#modal .reader .reader-media-affiliation-link:hover{transform:none}}
+
+
+/* LYS 2.0 — repères idéologiques sous forme de bulles cliquables */
+#modal .reader .political-ideology-panel{
+  position:relative;
+  margin:24px 0 0;
+  padding:21px 22px 18px;
+  overflow:hidden;
+  border:1px solid #2b4055;
+  border-radius:21px;
+  background:radial-gradient(650px 180px at 50% -18%,rgba(111,157,196,.13),transparent 66%),linear-gradient(180deg,#101b28 0%,#0b1420 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 18px 42px rgba(0,0,0,.24);
+}
+#modal .reader .political-ideology-panel::before{
+  content:"";position:absolute;left:20px;right:20px;bottom:0;height:2px;border-radius:999px;
+  background:linear-gradient(90deg,rgba(161,110,207,.82),rgba(213,179,103,.82),rgba(87,157,190,.82));opacity:.72;
+}
+.political-ideology-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 15px}
+#modal .reader .political-ideology-head .section-kicker{display:block;color:#8199b0!important;font:800 9px/1 "DM Sans",sans-serif!important;letter-spacing:.18em}
+#modal .reader .political-ideology-head h4{margin:6px 0 0!important;color:#f2eee7!important;font:600 27px/1.05 "Cormorant Garamond",serif!important}
+#modal .reader .political-ideology-head p{margin:7px 0 0!important;color:#a6b5c3!important;font:400 12px/1.5 "DM Sans",sans-serif!important}
+.political-ideology-bubbles{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.ideology-bubble{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:100%;border-radius:999px;cursor:pointer;text-align:left;transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.ideology-bubble:hover{transform:translateY(-2px);border-color:#718ba5!important;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.ideology-bubble:focus-visible{outline:2px solid #d5b36a;outline-offset:3px}
+.ideology-bubble-primary{min-height:51px;padding:8px 17px;border:1px solid rgba(208,170,103,.52);background:linear-gradient(135deg,rgba(173,128,65,.2),rgba(25,42,58,.94));color:#f5e6c6}
+.ideology-bubble-primary strong{font:700 19px/1.1 "Cormorant Garamond",serif;color:#f2d79f}
+.ideology-bubble-overline{font:800 8px/1 "DM Sans",sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#b9a17c}
+.ideology-bubble-arrow{font:600 12px/1 "DM Sans",sans-serif;color:#c5a970}
+.ideology-bubble-secondary{min-height:36px;padding:8px 13px;border:1px solid #334b61;background:rgba(22,39,55,.86);color:#d2dde7;font:600 13px/1.1 "DM Sans",sans-serif}
+.ideology-bubble-secondary span{font-size:10px;color:#88a0b7}
+#modal .reader .political-ideology-note{margin:14px 2px 0!important;color:#8e9eae!important;font:400 11px/1.55 "DM Sans",sans-serif!important}
+#modal .reader .political-ideology-hint{display:inline-block;margin-left:4px;color:#c9ab72!important;font-weight:600}
+@media(max-width:640px){
+  #modal .reader .political-ideology-panel{padding:18px 13px 15px;border-radius:18px}
+  #modal .reader .political-ideology-head h4{font-size:24px!important}
+  .political-ideology-bubbles{gap:7px}
+  .ideology-bubble-primary{width:100%;justify-content:flex-start;flex-wrap:wrap}
+  .ideology-bubble-secondary{font-size:12px;padding:8px 11px}
+}
+
+/* Correctif bulles idéologiques V196 — ancre des définitions sous l’en-tête fixe. */
+#definitions{scroll-margin-top:88px}
