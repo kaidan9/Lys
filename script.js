@@ -1513,6 +1513,81 @@ function politicalPersonalFactsHtml(d){
   return '<section class="profile-card profile-personal-card profile-card-wide"><div class="profile-card-kicker">REPÈRES BIOGRAPHIQUES</div><h3>Vie, formation & affiliations</h3><div class="political-personal-grid">'+items.map(([label,val])=>'<div class="political-personal-item"><span>'+safeText(label)+'</span><strong>'+safeText(val)+'</strong></div>').join('')+'</div>'+affiliations+'<p class="profile-personal-note">Seules les informations biographiques publiques et suffisamment documentées sont affichées. Les appartenances spirituelles ou ordres ne sont mentionnés que lorsqu’ils sont étayés par des sources publiques ; aucune déduction n’est faite à partir du nom ou de l’origine.</p></section>';
 }
 
+
+/* LYS V137 — petits logos cliquables des affiliations partisanes documentées */
+function politicalPartyAffiliationsHtml(name, d, isParty=false){
+  if(isParty) return '';
+  const affiliationText = String(d?.parties || POLITICAL_PERSONAL_DATA?.[name]?.parties || '').trim();
+  if(!affiliationText || /^(?:sans affiliation|aucune affiliation)/i.test(affiliationText)) return '';
+  const normalize = value => String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr-FR').replace(/[’‘`´']/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
+  const normalized = normalize(affiliationText);
+  const aliases = [
+    {topic:'Parti socialiste', terms:['parti socialiste','ps']},
+    {topic:'RPR', terms:['rassemblement pour la republique','rpr']},
+    {topic:'UMP', terms:['union pour un mouvement populaire','ump']},
+    {topic:'Les Républicains', terms:['les republicains','lr']},
+    {topic:'Parti communiste français', terms:['parti communiste francais','parti communiste','pcf']},
+    {topic:'La France insoumise', terms:['la france insoumise','lfi']},
+    {topic:'FN', terms:['front national','fn']},
+    {topic:'Rassemblement national', terms:['rassemblement national','rn']},
+    {topic:'Les Écologistes', terms:['europe ecologie les verts','les verts','eelv','les ecologistes']},
+    {topic:'Lutte ouvrière', terms:['lutte ouvriere','lo']},
+    {topic:'Place publique', terms:['place publique']},
+    {topic:'UDF', terms:['union pour la democratie francaise','udf']},
+    {topic:'MoDem', terms:['mouvement democrate','modem']},
+    {topic:'Horizons', terms:['horizons']},
+    {topic:'Renaissance', terms:['en marche','renaissance']},
+    {topic:'Debout!', terms:['picardie debout']},
+    {topic:'Debout la France', terms:['debout la france','dlf']},
+    {topic:'Les Patriotes', terms:['les patriotes']},
+    {topic:'Reconquête', terms:['reconquete']},
+    {topic:'Union populaire républicaine', terms:['union populaire republicaine','upr']},
+    {topic:'RPF', terms:['rassemblement du peuple francais','rpf']},
+    {topic:'UDR', terms:['union des droites pour la republique','unr udr','udr']},
+    {topic:'La France Humaniste', terms:['la france humaniste']},
+    {topic:'La France Demain', terms:['la france demain']},
+    {topic:'Notre Nation', terms:['notre nation']},
+    {topic:'Identité-Libertés', terms:['identite libertes','identite liberte']},
+    {topic:'Nouvelle Énergie', terms:['nouvelle energie']},
+    {topic:'République Souveraine', terms:['republique souveraine']},
+    {topic:'L’APRÈS', terms:['l apres']},
+    {topic:'Bonapartisme', terms:['bonapartisme','tradition bonapartiste']},
+    {topic:'Légitimisme', terms:['legitimiste','legitimisme']}
+  ];
+  const isShortCode = term => term.length <= 3;
+  const matches=[];
+  for(const entry of aliases){
+    let found=-1;
+    for(const term of entry.terms){
+      const needle=normalize(term);
+      if(!needle) continue;
+      if(isShortCode(term)){
+        const escaped=needle.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+        const match=new RegExp('(?:^| )'+escaped+'(?: |$)').exec(normalized);
+        if(match) found=found<0?match.index:Math.min(found,match.index);
+      } else {
+        const idx=normalized.indexOf(needle);
+        if(idx>=0) found=found<0?idx:Math.min(found,idx);
+      }
+    }
+    if(found>=0) matches.push({topic:entry.topic,index:found});
+  }
+  matches.sort((a,b)=>a.index-b.index);
+  const seen=new Set();
+  const pins=[...document.querySelectorAll('.party-pin[data-politique]')];
+  const resolved=[];
+  for(const match of matches){
+    if(seen.has(match.topic)) continue;
+    const pin=pins.find(el=>el.dataset.politique===match.topic);
+    const img=pin?.querySelector('img');
+    if(!pin || !img?.getAttribute('src')) continue;
+    seen.add(match.topic);
+    resolved.push({topic:match.topic,src:img.getAttribute('src'),alt:img.getAttribute('alt')||('Logo de '+match.topic)});
+  }
+  if(!resolved.length) return '';
+  return `<div class="reader-party-affiliations" aria-label="Affiliations politiques documentées"><span class="reader-party-affiliations-label">AFFILIATIONS</span><div class="reader-party-affiliations-list">${resolved.map(item=>`<button type="button" class="reader-party-affiliation-link" data-party-topic="${safeText(item.topic).replace(/"/g,'&quot;')}" title="Ouvrir la fiche de ${safeText(item.topic)}" aria-label="Ouvrir la fiche du parti ${safeText(item.topic)}"><img src="${safeText(item.src)}" alt="${safeText(item.alt)}" loading="lazy" decoding="async"></button>`).join('')}</div></div>`;
+}
+
 function politicalSourcesHtml(name,d,isParty,isPoliticalOffice=false){
   const collected=[];
   const add=(label,url)=>{if(!url)return; const key=String(url).replace(/\/$/,''); if(!collected.some(x=>x[1]===key)) collected.push([label,url]);};
@@ -2212,6 +2287,7 @@ function openTopic(k){
       <div class="reader-intro">
         <span class="reader-eyebrow">FICHE ENCYCLOPÉDIQUE</span>
         <h2>${d.title||k}</h2>
+        ${isPolitical && !isParty ? politicalPartyAffiliationsHtml(k,d,isParty) : ''}
         ${!isDynasty ? dynastyBadge : ''}
         <p class="reader-lead">${isEvent ? safeText(d.dates || 'Repère chronologique') : (isMonument ? safeText(d.dates || d.type || 'Notice patrimoniale') : (isDynasty ? dynastyLead : ((isPolitical||isParty) ? safeText(d.dates || d.type || "Profil politique") : (d.history||'Cette fiche rassemble les principaux repères biographiques, politiques et familiaux connus.'))))}</p>
         ${personalInHeroHtml}
@@ -2230,6 +2306,15 @@ function openTopic(k){
       ${successorHtml}
 
     </div>`;
+
+  reader.querySelectorAll('.reader-party-affiliation-link[data-party-topic]').forEach(button=>{
+    button.addEventListener('click', event=>{
+      event.preventDefault();
+      event.stopPropagation();
+      const topic=button.dataset.partyTopic;
+      if(topic) openTopic(topic);
+    });
+  });
   const profileSourceRows = [...(Array.isArray(d.sources) ? d.sources : [])];
   if (isDynasty && d.heraldrySourceUrl) profileSourceRows.push([d.heraldrySourceLabel || 'Référence héraldique', d.heraldrySourceUrl]);
   if (isEvent && eventSourcePage) profileSourceRows.push(['Provenance et licence du visuel', eventSourcePage]);

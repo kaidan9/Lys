@@ -1,0 +1,12 @@
+LYS — V138 : agrandissement discret des logos d’affiliations politiques
+
+Installation :
+1. Décompresser cette archive à la racine du dossier LYS contenant déjà la V137.
+2. Accepter le remplacement de index.html, style.css et sw.js.
+3. Conserver le dossier .git.
+4. Publier sur GitHub puis recharger le site avec Ctrl + F5.
+
+Modification :
+- Les petits logos de partis dans les biographies passent de 34 × 31 px à 40 × 36 px.
+- Leur fond reste transparent : aucun cadre ou cartouche supplémentaire n’est ajouté.
+- L’effet de survol reste discret et les autres éléments ne changent pas.

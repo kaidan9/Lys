@@ -1,0 +1,13 @@
+LYS — V137 : logos cliquables des affiliations politiques
+
+Installation :
+1. Décompresser cette archive à la racine du dossier LYS.
+2. Accepter le remplacement de index.html, script.js, style.css et sw.js.
+3. Conserver le dossier .git.
+4. Publier sur GitHub puis recharger le site avec Ctrl + F5.
+
+Fonctionnement :
+- Les petits logos s’affichent sous le titre des biographies politiques lorsque l’affiliation est renseignée dans les données LYS et qu’une fiche du parti existe dans la rubrique.
+- Les appartenances successives sont affichées dans l’ordre où elles apparaissent dans la notice.
+- Un clic sur un logo ouvre la fiche correspondante du parti/mouvement dans LYS.
+- Les logos non présents dans la rubrique des partis ne sont pas inventés ni remplacés par un logo approximatif ; le texte complet des affiliations reste dans les repères biographiques.

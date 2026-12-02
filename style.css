@@ -16030,3 +16030,42 @@ body.light-mode::before { display: none !important; }
     transition: none !important;
   }
 }
+
+
+/* LYS V137 — logos de partis discrets, au sommet des biographies */
+#modal .reader .reader-party-affiliations{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin:13px 0 16px;padding:0;min-width:0;
+}
+#modal .reader .reader-party-affiliations-label{
+  color:#90a4b8;font-size:9px;font-weight:800;letter-spacing:.16em;
+  white-space:nowrap;
+}
+#modal .reader .reader-party-affiliations-list{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+}
+#modal .reader .reader-party-affiliation-link{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:36px;padding:2px;border:0!important;border-radius:6px!important;
+  background:transparent!important;box-shadow:none!important;cursor:pointer;
+  opacity:.88;transform:translateZ(0);transition:transform .18s ease,opacity .18s ease,filter .18s ease;
+}
+#modal .reader .reader-party-affiliation-link img{
+  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+  object-fit:contain;object-position:center;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#modal .reader .reader-party-affiliation-link:hover,
+#modal .reader .reader-party-affiliation-link:focus-visible{
+  opacity:1;transform:translateY(-2px) scale(1.07);
+  filter:drop-shadow(0 2px 6px rgba(205,171,105,.24));outline:none;
+}
+#modal .reader .reader-party-affiliation-link:focus-visible{
+  outline:1px solid rgba(201,169,112,.7)!important;outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  #modal .reader .reader-party-affiliation-link{transition:none}
+  #modal .reader .reader-party-affiliation-link:hover,
+  #modal .reader .reader-party-affiliation-link:focus-visible{transform:none}
+}
+body.light-mode #modal .reader .reader-party-affiliations-label{color:#60748a}
