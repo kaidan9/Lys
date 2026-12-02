@@ -14662,3 +14662,1371 @@ header.lys-data-header>h2{white-space:normal!important;overflow-wrap:anywhere!im
 .hymn-card-empire{border-top:2px solid rgba(201,157,94,.88)!important;}
 .hymn-card-empire .hymn-period{color:#d8b27a!important;}
 .hymn-image-credit{display:block!important;flex-basis:100%!important;color:#8296a8!important;font-size:8px!important;line-height:1.45!important;}
+
+/* LYS — Navigation supérieure : boutons individuels aux dimensions de la recherche. */
+header nav{
+  display:flex!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  padding:0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  scrollbar-width:none;
+  overscroll-behavior-x:contain;
+}
+header nav::-webkit-scrollbar{display:none}
+header nav a{
+  position:relative!important;
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:42px!important;
+  padding:0 11px!important;
+  border:1px solid rgba(98,130,161,.34)!important;
+  border-radius:14px!important;
+  color:#b5c3d0!important;
+  background:rgba(13,23,34,.82)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 6px 16px rgba(0,0,0,.10)!important;
+  font:700 10px/1 "DM Sans",sans-serif!important;
+  letter-spacing:.035em!important;
+  white-space:nowrap!important;
+  text-decoration:none!important;
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease!important;
+}
+header nav a::after{display:none!important;content:none!important}
+header nav a:hover,
+header nav a:focus-visible{
+  color:#fff2d6!important;
+  border-color:rgba(196,159,94,.48)!important;
+  background:linear-gradient(135deg,rgba(181,138,75,.16),rgba(92,124,151,.15))!important;
+  box-shadow:0 5px 15px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.05)!important;
+  transform:translateY(-1px)!important;
+  outline:none;
+}
+header nav a[aria-current="page"]{
+  color:#1b1b1a!important;
+  border-color:#d6b77d!important;
+  background:linear-gradient(135deg,#e5cb91,#b98d4f)!important;
+  box-shadow:0 4px 14px rgba(181,138,75,.22),inset 0 1px 0 rgba(255,255,255,.45)!important;
+  font-weight:800!important;
+}
+header nav a[href="#don"]{color:#e0c58f!important}
+header nav a[href="#don"][aria-current="page"]{color:#1b1b1a!important}
+body.light-mode header nav{background:transparent!important;box-shadow:none!important;border:0!important}
+body.light-mode header nav a{
+  color:#47564f!important;
+  border-color:rgba(61,75,67,.20)!important;
+  background:rgba(255,255,255,.90)!important;
+  box-shadow:0 6px 16px rgba(38,42,37,.055)!important;
+}
+body.light-mode header nav a:hover,
+body.light-mode header nav a:focus-visible{
+  color:#312719!important;
+  border-color:rgba(181,138,75,.38)!important;
+  background:rgba(181,138,75,.12)!important;
+}
+body.light-mode header nav a[aria-current="page"]{
+  color:#201a12!important;
+  border-color:#c6a46c!important;
+  background:linear-gradient(135deg,#e8d5a5,#c6a46c)!important;
+}
+@media(max-width:1120px) and (min-width:801px){
+  header{gap:12px!important;padding-left:22px!important;padding-right:22px!important}
+  header nav{justify-content:flex-start!important;gap:4px!important}
+  header nav a{min-height:40px!important;padding:0 8px!important;font-size:9px!important;border-radius:12px!important}
+  .header-search{width:180px!important}
+  .header-search:focus-within{width:220px!important}
+}
+@media(max-width:800px){
+  header{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:"logo actions" "nav nav"!important;
+    align-content:center!important;
+    align-items:center!important;
+    gap:6px 12px!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:104px!important;
+    padding:8px 4vw 9px!important;
+  }
+  header .logo{grid-area:logo!important;min-width:0}
+  header .header-actions{grid-area:actions!important;min-width:0}
+  header nav{
+    grid-area:nav!important;
+    display:flex!important;
+    width:100%!important;
+    max-width:100%!important;
+    justify-content:flex-start!important;
+    gap:5px!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  header nav a{min-height:36px!important;padding:0 10px!important;font-size:9px!important;border-radius:11px!important}
+  header .header-search{width:42px!important;height:36px!important}
+  header .header-search:focus-within{width:min(230px,58vw)!important}
+  #accueil.hero{min-height:calc(100vh - 110px)!important}
+}
+
+/* LYS — Observatoire des médias : fenêtre documentaire et fiches individuelles. */
+.lys-media-dossier-overlay[hidden]{display:none!important}
+.lys-media-dossier-overlay{
+  position:fixed;inset:0;z-index:12000;display:grid;place-items:center;
+  padding:clamp(10px,2.4vw,30px);isolation:isolate;
+}
+.lys-media-dossier-shade{
+  position:absolute;inset:0;background:rgba(2,7,13,.84);
+  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+}
+.lys-media-dossier-panel{
+  position:relative;z-index:1;width:min(1010px,96vw);max-height:min(92vh,1050px);
+  overflow:auto;overscroll-behavior:contain;scrollbar-color:rgba(191,157,99,.48) rgba(9,17,27,.5);
+  border:1px solid rgba(192,157,99,.44);border-radius:24px;
+  background:radial-gradient(ellipse at 86% 0%,rgba(54,81,106,.22),transparent 36%),linear-gradient(145deg,#101d2a 0%,#09111b 64%,#0b1420 100%);
+  color:#e7edf3;box-shadow:0 32px 100px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.045);
+}
+.lys-media-dossier-content{padding:clamp(22px,4vw,42px);padding-top:clamp(30px,4vw,44px)}
+.lys-media-dossier-close{
+  position:sticky;float:right;top:14px;z-index:5;margin:12px 12px -58px 0;
+  display:grid;place-items:center;width:40px;height:40px;padding:0!important;
+  border:1px solid rgba(210,178,119,.42)!important;border-radius:50%!important;
+  background:rgba(9,16,25,.86)!important;color:#f0d7a3!important;
+  font:300 28px/1 "DM Sans",sans-serif!important;cursor:pointer;
+  box-shadow:0 6px 22px rgba(0,0,0,.26);transition:transform .2s ease,background .2s ease!important;
+}
+.lys-media-dossier-close:hover{transform:rotate(90deg);background:#26374a!important}
+.lys-media-dossier-eyebrow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 54px 18px 0;color:#9eb0c0;font:700 9px/1.4 "DM Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.lys-media-dossier-hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center;padding:25px 26px;margin-bottom:18px;border:1px solid rgba(191,157,99,.25);border-radius:20px;background:linear-gradient(118deg,rgba(26,42,59,.92),rgba(13,24,37,.75));box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.lys-media-dossier-hero-single{grid-template-columns:94px minmax(0,1fr);padding:17px 20px;}
+.lys-media-dossier-kicker,.lys-media-dossier-label{display:block;color:#d0ad70;font:800 9px/1.5 "DM Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.lys-media-dossier-hero h2{margin:8px 0 8px;color:#f0e2c6;font:600 clamp(34px,5vw,58px)/.95 "Cormorant Garamond",serif;letter-spacing:-.02em}
+.lys-media-dossier-hero p{margin:0;max-width:700px;color:#b1bfcb;font:400 13px/1.65 "DM Sans",sans-serif}
+.lys-media-dossier-mark{display:grid;place-items:center;min-height:110px;border:1px solid rgba(202,167,105,.34);border-radius:17px;background:radial-gradient(circle at 50% 35%,rgba(181,138,75,.18),transparent 63%),rgba(6,13,22,.55);color:#e3c184;font:700 35px/1 "Cinzel",serif;letter-spacing:.12em;text-align:center}
+.lys-media-dossier-mark span{margin-top:-20px;color:#94a7b9;font:700 8px/1.6 "DM Sans",sans-serif;letter-spacing:.17em}
+.lys-media-dossier-logo{display:grid;place-items:center;width:78px;height:78px;overflow:hidden;border:1px solid rgba(210,178,119,.46);border-radius:18px;background:rgba(255,255,255,.95);box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.lys-media-dossier-logo img{display:block;width:100%;height:100%;object-fit:contain;padding:7px}
+.lys-media-dossier-logo span{color:#9e7944;font:700 14px "Cinzel",serif}
+.lys-media-dossier-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.lys-media-dossier-stats article{display:flex;align-items:center;gap:12px;min-height:66px;padding:12px 16px;border:1px solid rgba(130,159,185,.19);border-radius:15px;background:linear-gradient(135deg,rgba(31,48,66,.72),rgba(12,22,34,.78))}
+.lys-media-dossier-stats strong{color:#e3c184;font:600 32px/1 "Cormorant Garamond",serif}
+.lys-media-dossier-stats span{color:#aab8c5;font:600 10px/1.4 "DM Sans",sans-serif;letter-spacing:.04em}
+.lys-media-dossier-block,.lys-media-dossier-section{margin:14px 0;padding:20px 21px;border:1px solid rgba(127,153,177,.18);border-radius:17px;background:rgba(15,27,41,.74);box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+.lys-media-dossier-block h3,.lys-media-dossier-section h3{margin:6px 0 11px;color:#efe2ca;font:600 27px/1.05 "Cormorant Garamond",serif}
+.lys-media-dossier-block p,.lys-media-dossier-section p{margin:9px 0;color:#c0cbd5;font:400 12px/1.72 "DM Sans",sans-serif}
+.lys-media-dossier-section{padding:19px 21px}
+.lys-media-dossier-section .lys-media-dossier-label{margin-bottom:3px}
+.lys-media-dossier-caveat{margin-top:13px;padding:12px 14px;border:1px solid rgba(191,157,99,.24);border-radius:12px;background:rgba(181,138,75,.07);color:#ddcba6;font:500 10px/1.55 "DM Sans",sans-serif}
+.lys-media-owner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.lys-media-owner-grid>div{padding:13px 14px;border:1px solid rgba(125,152,176,.15);border-radius:12px;background:rgba(5,12,20,.25)}
+.lys-media-owner-grid b{display:block;margin-bottom:5px;color:#e5c78e;font:700 11px/1.4 "DM Sans",sans-serif}
+.lys-media-owner-grid span{display:block;color:#aab9c7;font:400 10px/1.55 "DM Sans",sans-serif}
+.lys-media-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 15px}
+.lys-media-timeline>div{padding:13px 12px;border-left:2px solid #b68b4d;border-radius:0 12px 12px 0;background:rgba(7,15,24,.52)}
+.lys-media-timeline time{display:block;margin-bottom:8px;color:#d6b477;font:700 9px/1.4 "DM Sans",sans-serif}
+.lys-media-timeline b{color:#edf0f3;font:700 11px/1.3 "DM Sans",sans-serif}
+.lys-media-timeline p{margin:6px 0 0!important;font-size:10px!important;line-height:1.55!important}
+.lys-media-case{margin-top:10px;padding:12px 14px;border-left:2px solid rgba(194,157,99,.75);border-radius:0 12px 12px 0;background:rgba(6,14,22,.48)}
+.lys-media-case b{color:#e5c88f;font:700 11px/1.4 "DM Sans",sans-serif}
+.lys-media-case p{margin:5px 0 0}
+.lys-media-dossier-sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lys-media-dossier-sources a,.lys-media-dossier-actions a,.lys-media-dossier-back{
+  display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:8px 11px;
+  border:1px solid rgba(148,173,195,.21);border-radius:10px;
+  background:rgba(30,46,62,.62);color:#d9e3eb;text-decoration:none;
+  font:600 10px/1.3 "DM Sans",sans-serif;transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.lys-media-dossier-sources a:hover,.lys-media-dossier-actions a:hover,.lys-media-dossier-back:hover{border-color:rgba(209,174,111,.55);background:rgba(181,138,75,.13);color:#f3dfb7}
+.lys-media-dossier-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.lys-media-dossier-back{min-height:28px;padding:5px 9px;cursor:pointer}
+.lys-media-dossier-note,.lys-media-dossier-muted{margin:18px 2px 3px;color:#8193a5;font:400 10px/1.6 "DM Sans",sans-serif}
+#media .media-logo{cursor:pointer}
+#media .media-logo:focus-visible{outline:2px solid #d6b77d;outline-offset:4px;border-radius:10px}
+@media(max-width:760px){
+  .lys-media-dossier-overlay{padding:7px}
+  .lys-media-dossier-panel{width:100%;max-height:96vh;border-radius:18px}
+  .lys-media-dossier-content{padding:21px 14px 25px}
+  .lys-media-dossier-eyebrow{margin-right:45px;font-size:8px}
+  .lys-media-dossier-hero{grid-template-columns:1fr;gap:12px;padding:18px}
+  .lys-media-dossier-mark{display:none}
+  .lys-media-dossier-hero-single{grid-template-columns:66px minmax(0,1fr);align-items:center}
+  .lys-media-dossier-logo{width:58px;height:58px;border-radius:13px}
+  .lys-media-dossier-hero h2{font-size:38px}
+  .lys-media-dossier-stats{gap:6px}
+  .lys-media-dossier-stats article{display:block;min-height:62px;padding:10px;text-align:center}
+  .lys-media-dossier-stats strong{display:block;margin-bottom:4px;font-size:28px}
+  .lys-media-dossier-stats span{font-size:9px}
+  .lys-media-dossier-block,.lys-media-dossier-section{padding:16px 14px}
+  .lys-media-owner-grid{grid-template-columns:1fr}
+  .lys-media-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:430px){
+  .lys-media-dossier-hero-single{grid-template-columns:1fr}
+  .lys-media-dossier-stats{grid-template-columns:1fr}
+  .lys-media-timeline{grid-template-columns:1fr}
+  .lys-media-dossier-sources a,.lys-media-dossier-actions a{width:100%;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){
+  header nav a,.lys-media-dossier-close,.lys-media-dossier-sources a,.lys-media-dossier-actions a{transition:none!important}
+}
+
+
+/* LYS — Navigation réunie dans une capsule, avec halo orbital au survol. */
+header nav{
+  height:52px!important;
+  min-height:52px!important;
+  box-sizing:border-box!important;
+  align-self:center!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-wrap:nowrap!important;
+  gap:5px!important;
+  padding:4px 5px!important;
+  border:1px solid rgba(148,174,199,.22)!important;
+  border-radius:14px!important;
+  background:linear-gradient(180deg,rgba(13,24,37,.92),rgba(7,15,25,.90))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 8px 22px rgba(0,0,0,.20)!important;
+  backdrop-filter:blur(16px)!important;
+  -webkit-backdrop-filter:blur(16px)!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+  overscroll-behavior-x:contain!important;
+}
+header nav::-webkit-scrollbar{display:none!important}
+header nav a{
+  position:relative!important;
+  z-index:0!important;
+  isolation:isolate!important;
+  flex:0 0 auto!important;
+  min-height:42px!important;
+  padding:0 11px!important;
+  border:1px solid rgba(105,137,166,.33)!important;
+  border-radius:11px!important;
+  background:linear-gradient(180deg,rgba(18,31,46,.96),rgba(12,23,36,.96))!important;
+  color:#b9c7d4!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 3px 9px rgba(0,0,0,.12)!important;
+  overflow:visible!important;
+  transition:color .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease!important;
+}
+header nav a::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:-1px!important;
+  z-index:-1!important;
+  padding:2px!important;
+  border-radius:inherit!important;
+  pointer-events:none!important;
+  opacity:0!important;
+  background:conic-gradient(from 0deg,
+    transparent 0deg 266deg,
+    rgba(198,154,83,.10) 286deg,
+    rgba(208,170,104,.82) 312deg,
+    rgba(255,242,207,1) 330deg,
+    rgba(130,192,218,.88) 344deg,
+    transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  -webkit-mask-composite:xor!important;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  mask-composite:exclude!important;
+  filter:drop-shadow(0 0 3px rgba(213,174,105,.72)) drop-shadow(0 0 7px rgba(113,181,213,.24));
+  transform:rotate(0deg);
+}
+header nav a:hover,
+header nav a:focus-visible{
+  z-index:2!important;
+  color:#fff1d2!important;
+  border-color:rgba(206,169,105,.54)!important;
+  background:linear-gradient(135deg,rgba(81,68,49,.46),rgba(23,47,63,.94))!important;
+  box-shadow:0 0 11px rgba(190,148,83,.12),inset 0 1px 0 rgba(255,255,255,.07)!important;
+  transform:translateY(-1px)!important;
+  outline:none!important;
+}
+header nav a:hover::before,
+header nav a:focus-visible::before{
+  opacity:1!important;
+  animation:lysNavGlowOrbit 1.8s linear infinite!important;
+}
+@keyframes lysNavGlowOrbit{to{transform:rotate(360deg)}}
+header nav a[aria-current="page"]{
+  z-index:1!important;
+  color:#201b13!important;
+  border-color:#d6b77d!important;
+  background:linear-gradient(135deg,#e5cb91,#b98d4f)!important;
+  box-shadow:0 3px 12px rgba(181,138,75,.22),inset 0 1px 0 rgba(255,255,255,.46)!important;
+}
+header nav a[aria-current="page"]::before{opacity:0!important;}
+header nav a[href="#don"]{color:#e0c58f!important}
+header nav a[href="#don"][aria-current="page"]{color:#201b13!important}
+body.light-mode header nav{
+  border-color:rgba(61,75,67,.18)!important;
+  border-radius:14px!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(242,245,241,.94))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 20px rgba(39,44,39,.07)!important;
+}
+body.light-mode header nav a{
+  color:#526158!important;
+  border-color:rgba(61,75,67,.18)!important;
+  border-radius:11px!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(247,249,246,.96))!important;
+  box-shadow:0 2px 7px rgba(38,42,37,.045)!important;
+}
+body.light-mode header nav a:hover,
+body.light-mode header nav a:focus-visible{
+  color:#35291b!important;
+  border-color:rgba(181,138,75,.45)!important;
+  background:linear-gradient(135deg,rgba(234,216,180,.55),rgba(232,241,244,.9))!important;
+}
+body.light-mode header nav a[aria-current="page"]{
+  color:#201a12!important;
+  border-color:#c6a46c!important;
+  background:linear-gradient(135deg,#e8d5a5,#c6a46c)!important;
+}
+@media(max-width:1120px) and (min-width:801px){
+  header nav{height:50px!important;min-height:50px!important;padding:4px!important;gap:4px!important;border-radius:14px!important;}
+  header nav a{min-height:40px!important;padding:0 8px!important;font-size:9px!important;border-radius:10px!important;}
+}
+@media(max-width:800px){
+  header nav{
+    height:48px!important;
+    min-height:48px!important;
+    width:100%!important;
+    max-width:100%!important;
+    justify-content:flex-start!important;
+    gap:5px!important;
+    padding:5px!important;
+    border-radius:14px!important;
+  }
+  header nav a{min-height:36px!important;padding:0 10px!important;font-size:9px!important;border-radius:10px!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  header nav a,header nav a::before{transition:none!important;animation:none!important;}
+}
+@media(hover:none){header nav a::before{display:none!important;}}
+
+
+/* LYS · Finition de la navigation : capsule ajustée, boutons uniformes, glow périphérique. */
+@property --lys-nav-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@media (min-width: 801px) {
+  header {
+    gap: clamp(12px, 1.25vw, 22px) !important;
+  }
+  header .logo,
+  header .header-actions {
+    flex: 0 0 auto !important;
+  }
+  header nav {
+    flex: 0 1 auto !important;
+    width: max-content !important;
+    max-width: min(980px, calc(100vw - 440px)) !important;
+    min-width: 0 !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 4px 6px !important;
+    gap: 6px !important;
+    justify-content: center !important;
+    border: 1px solid rgba(133, 160, 188, .20) !important;
+    border-radius: 13px !important;
+    background: linear-gradient(180deg, rgba(13, 25, 39, .94), rgba(7, 16, 27, .92)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 7px 18px rgba(0,0,0,.16) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+  }
+}
+
+header nav a {
+  box-sizing: border-box !important;
+  flex: 0 0 78px !important;
+  width: 78px !important;
+  min-width: 78px !important;
+  max-width: 78px !important;
+  min-height: 38px !important;
+  height: 38px !important;
+  padding: 0 5px !important;
+  border-radius: 10px !important;
+  font-size: 9.5px !important;
+  letter-spacing: .015em !important;
+  line-height: 1 !important;
+  overflow: visible !important;
+  isolation: isolate !important;
+  z-index: 0 !important;
+  transition: color .22s ease, background .22s ease, border-color .22s ease,
+    box-shadow .22s ease, transform .22s ease !important;
+}
+
+/* La lumière est dessinée uniquement dans un anneau masqué : aucun rayon ne traverse le bouton. */
+header nav a::before,
+header nav a::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  pointer-events: none !important;
+  border-radius: inherit !important;
+  opacity: 0 !important;
+  background: conic-gradient(
+    from var(--lys-nav-angle),
+    transparent 0deg 286deg,
+    rgba(190, 151, 91, .16) 301deg,
+    rgba(224, 190, 128, .88) 318deg,
+    rgba(255, 246, 222, 1) 329deg,
+    rgba(139, 202, 228, .88) 342deg,
+    transparent 356deg 360deg
+  ) !important;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+  mask-composite: exclude !important;
+  transform: none !important;
+}
+header nav a::before {
+  inset: -1px !important;
+  z-index: -1 !important;
+  padding: 1.5px !important;
+  filter: drop-shadow(0 0 2px rgba(220, 183, 116, .60)) !important;
+}
+header nav a::after {
+  display: block !important;
+  inset: -3px !important;
+  z-index: -2 !important;
+  padding: 2px !important;
+  filter: blur(5px) drop-shadow(0 0 5px rgba(117, 184, 218, .24)) !important;
+}
+header nav a:hover,
+header nav a:focus-visible {
+  z-index: 2 !important;
+  color: #fff1d2 !important;
+  border-color: rgba(207, 174, 116, .58) !important;
+  background: linear-gradient(135deg, rgba(63, 56, 43, .48), rgba(18, 43, 61, .98)) !important;
+  box-shadow: 0 0 0 1px rgba(199, 161, 99, .10),
+    0 0 11px rgba(185, 145, 78, .13),
+    inset 0 1px 0 rgba(255,255,255,.075) !important;
+  transform: translateY(-1px) !important;
+  outline: none !important;
+}
+header nav a:hover::before,
+header nav a:focus-visible::before {
+  opacity: 1 !important;
+  animation: lysNavPerimeterSweep 2.8s linear infinite !important;
+}
+header nav a:hover::after,
+header nav a:focus-visible::after {
+  opacity: .8 !important;
+  animation: lysNavPerimeterSweep 2.8s linear infinite !important;
+}
+@keyframes lysNavPerimeterSweep {
+  to { --lys-nav-angle: 360deg; }
+}
+header nav a[aria-current="page"] {
+  z-index: 1 !important;
+  color: #211b12 !important;
+  border-color: #d7ba82 !important;
+  background: linear-gradient(135deg, #e5cb91, #b98d4f) !important;
+  box-shadow: 0 3px 11px rgba(181,138,75,.18), inset 0 1px 0 rgba(255,255,255,.42) !important;
+}
+header nav a[aria-current="page"]::before,
+header nav a[aria-current="page"]::after {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+@media (min-width: 801px) and (max-width: 1120px) {
+  header nav {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    max-width: 100% !important;
+    justify-content: flex-start !important;
+  }
+}
+@media (max-width: 800px) {
+  header nav {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 4px 5px !important;
+    gap: 5px !important;
+    justify-content: flex-start !important;
+    border: 1px solid rgba(133,160,188,.20) !important;
+    border-radius: 13px !important;
+    background: linear-gradient(180deg, rgba(13,25,39,.94), rgba(7,16,27,.92)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 7px 18px rgba(0,0,0,.16) !important;
+  }
+  header nav a {
+    flex: 0 0 78px !important;
+    width: 78px !important;
+    min-width: 78px !important;
+    max-width: 78px !important;
+    min-height: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+    font-size: 9px !important;
+  }
+}
+body.light-mode header nav {
+  background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(242,245,241,.94)) !important;
+  border-color: rgba(61,75,67,.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 7px 18px rgba(39,44,39,.06) !important;
+}
+@media (hover: none) {
+  header nav a::before,
+  header nav a::after { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  header nav a,
+  header nav a::before,
+  header nav a::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Fond global bleu profond : mouvement lent, léger et commun à toutes les rubriques. */
+html {
+  background: #071426 !important;
+}
+body:not(.light-mode) {
+  position: relative !important;
+  isolation: isolate !important;
+  background: transparent !important;
+}
+body:not(.light-mode)::after {
+  content: "";
+  position: fixed;
+  inset: -18vh -16vw;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 17% 23%, rgba(35, 83, 132, .25), transparent 39%),
+    radial-gradient(ellipse at 83% 18%, rgba(24, 58, 103, .23), transparent 42%),
+    radial-gradient(ellipse at 55% 83%, rgba(12, 39, 73, .34), transparent 46%),
+    linear-gradient(128deg, #061224 0%, #091a2e 34%, #07162a 68%, #0a1c32 100%);
+  background-size: 125% 125%;
+  transform: translate3d(-1.1%, -.6%, 0) scale(1.02);
+  will-change: transform;
+  animation: lysBlueAtmosphere 72s ease-in-out infinite alternate;
+}
+@keyframes lysBlueAtmosphere {
+  0% { transform: translate3d(-1.1%, -.6%, 0) scale(1.02); }
+  50% { transform: translate3d(.7%, .5%, 0) scale(1.035); }
+  100% { transform: translate3d(1.2%, -.4%, 0) scale(1.02); }
+}
+body.light-mode::after { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  body:not(.light-mode)::after { animation: none !important; transform: none !important; }
+}
+
+
+/* LYS — Correctif final : anneau lumineux net et véritable atmosphère bleue globale. */
+header nav a {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+}
+header nav a::before,
+header nav a::after {
+  content: "" !important;
+  position: absolute !important;
+  display: block !important;
+  pointer-events: none !important;
+  border-radius: inherit !important;
+  opacity: 0 !important;
+  transform: rotate(0deg) !important;
+  transition: opacity .22s ease !important;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 282deg,
+    rgba(197, 155, 91, .10) 296deg,
+    rgba(219, 180, 112, .72) 313deg,
+    rgba(255, 239, 199, 1) 326deg,
+    rgba(132, 197, 225, .92) 339deg,
+    transparent 354deg 360deg
+  ) !important;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+  mask-composite: exclude !important;
+}
+/* L'anneau est au-dessus du fond du bouton mais son centre reste entièrement transparent. */
+header nav a::before {
+  inset: -1px !important;
+  z-index: 1 !important;
+  padding: 1.8px !important;
+  filter: drop-shadow(0 0 2px rgba(235, 198, 130, .72))
+          drop-shadow(0 0 5px rgba(120, 185, 218, .24)) !important;
+}
+/* Seconde copie floutée, uniquement pour le halo extérieur. */
+header nav a::after {
+  inset: -4px !important;
+  z-index: 0 !important;
+  padding: 3px !important;
+  filter: blur(5px) !important;
+  opacity: 0 !important;
+}
+header nav a:hover::before,
+header nav a:focus-visible::before {
+  opacity: 1 !important;
+  animation: lysNavRingSpin 2.6s linear infinite !important;
+}
+header nav a:hover::after,
+header nav a:focus-visible::after {
+  opacity: .78 !important;
+  animation: lysNavRingSpin 2.6s linear infinite !important;
+}
+@keyframes lysNavRingSpin {
+  from { transform: rotate(0deg) !important; }
+  to { transform: rotate(360deg) !important; }
+}
+header nav a[aria-current="page"]::before,
+header nav a[aria-current="page"]::after { opacity: 0 !important; animation: none !important; }
+
+/* Fond animé fixé à la fenêtre : visible derrière toutes les rubriques, sans couvrir leur contenu. */
+html {
+  min-height: 100% !important;
+  background: #061326 !important;
+  background-image:
+    radial-gradient(ellipse at 12% 18%, rgba(26, 76, 126, .26), transparent 42%),
+    radial-gradient(ellipse at 86% 22%, rgba(20, 57, 103, .23), transparent 43%),
+    linear-gradient(130deg, #061326 0%, #0a1d35 38%, #07172d 72%, #0b2039 100%) !important;
+  background-size: 180% 180% !important;
+  animation: lysGlobalBlueDrift 48s ease-in-out infinite alternate !important;
+}
+body:not(.light-mode) {
+  min-height: 100vh !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+/* Les couches principales restent transparentes pour laisser apparaître l'atmosphère commune. */
+body:not(.light-mode) > header,
+body:not(.light-mode) > main,
+body:not(.light-mode) > footer {
+  background-color: transparent;
+}
+@keyframes lysGlobalBlueDrift {
+  0% { background-position: 0% 40%; }
+  50% { background-position: 55% 60%; }
+  100% { background-position: 100% 42%; }
+}
+body.light-mode,
+body.light-mode html {
+  background: #f3f0e7 !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { animation: none !important; }
+  header nav a::before,
+  header nav a::after { animation: none !important; transition: none !important; }
+}
+@media (hover: none) {
+  header nav a::before,
+  header nav a::after { display: none !important; }
+}
+
+
+/* LYS — Correctif définitif de l'anneau orbital : une seule animation, sans conflit. */
+header nav a {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+}
+header nav a::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -2px !important;
+  display: block !important;
+  pointer-events: none !important;
+  z-index: 8 !important;
+  border-radius: inherit !important;
+  padding: 2px !important;
+  opacity: 0 !important;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 275deg,
+    rgba(197, 151, 83, .12) 292deg,
+    rgba(224, 184, 112, .95) 312deg,
+    #fff0c8 326deg,
+    rgba(137, 207, 238, .98) 340deg,
+    transparent 355deg 360deg
+  ) !important;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+  mask-composite: exclude !important;
+  transform-origin: 50% 50% !important;
+  filter: drop-shadow(0 0 2px rgba(235, 196, 126, .9))
+          drop-shadow(0 0 6px rgba(105, 190, 231, .45)) !important;
+}
+header nav a:hover::before,
+header nav a:focus-visible::before {
+  opacity: 1 !important;
+  animation: lysOrbitGlowActuallySpin 2.2s linear infinite !important;
+}
+@keyframes lysOrbitGlowActuallySpin {
+  from { transform: rotate(0turn); }
+  to   { transform: rotate(1turn); }
+}
+header nav a[aria-current="page"]::before { opacity: 0 !important; animation: none !important; }
+@media (hover: none) {
+  header nav a::before { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  header nav a:hover::before,
+  header nav a:focus-visible::before { animation: none !important; }
+}
+
+/* Atmosphère bleue globale : calque fixe derrière le contenu, animé en douceur. */
+html { min-height: 100% !important; background: #061326 !important; }
+body:not(.light-mode) {
+  min-height: 100vh !important;
+  position: relative !important;
+  isolation: isolate !important;
+  background: transparent !important;
+}
+body:not(.light-mode)::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: -12vh -10vw !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(ellipse at 18% 22%, rgba(35, 91, 151, .34), transparent 43%),
+    radial-gradient(ellipse at 82% 28%, rgba(25, 67, 119, .30), transparent 45%),
+    radial-gradient(ellipse at 52% 88%, rgba(13, 48, 88, .38), transparent 48%),
+    linear-gradient(128deg, #061326 0%, #0b2039 35%, #07172d 68%, #0c2340 100%) !important;
+  background-size: 145% 145% !important;
+  background-position: 0% 40% !important;
+  animation: lysBlueBackdropDrift 52s ease-in-out infinite alternate !important;
+  will-change: background-position, transform !important;
+}
+@keyframes lysBlueBackdropDrift {
+  0% { background-position: 0% 35%; transform: scale(1); }
+  50% { background-position: 55% 60%; transform: scale(1.025); }
+  100% { background-position: 100% 42%; transform: scale(1.01); }
+}
+body.light-mode::before { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  body:not(.light-mode)::before { animation: none !important; }
+}
+
+
+/* LYS V130 — Défilement robuste des fiches : un seul conteneur vertical (#modal). */
+#modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  padding: 22px 0 30px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-gutter: stable;
+}
+#modal[hidden] { display: none !important; }
+#modal > .shade {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+}
+#modal > .reader {
+  position: relative !important;
+  z-index: 1 !important;
+  display: block !important;
+  width: min(1180px, 96vw) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 auto 24px !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+  -webkit-overflow-scrolling: auto !important;
+}
+#modal #reader {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+  -webkit-overflow-scrolling: auto !important;
+  box-sizing: border-box !important;
+  padding: 36px 48px 50px !important;
+}
+#modal .reader > button[data-close] {
+  position: fixed !important;
+  top: 18px !important;
+  right: max(18px, calc((100vw - min(1180px, 96vw)) / 2 + 14px)) !important;
+  z-index: 100000 !important;
+  float: none !important;
+  margin: 0 !important;
+}
+@media (max-width: 900px) {
+  #modal { padding: 10px 0 20px !important; }
+  #modal > .reader { width: 96vw !important; border-radius: 18px !important; }
+  #modal #reader { padding: 28px 24px 36px !important; }
+  #modal .reader > button[data-close] { top: 12px !important; right: 12px !important; }
+}
+@media (max-width: 600px) {
+  #modal #reader { padding: 24px 16px 30px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #modal { scroll-behavior: auto !important; }
+}
+
+
+/* LYS V131 — galerie politique stable : grille CSS, plus de masonry multi-colonnes.
+   Les hauteurs des cartes sont réservées avant le chargement des images afin d'éviter
+   les redistributions visuelles pendant le défilement. */
+.politique-list{
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  align-items:start !important;
+  justify-items:stretch !important;
+  gap:24px !important;
+  column-count:initial !important;
+  column-width:auto !important;
+  column-gap:24px !important;
+  margin-top:30px !important;
+  width:100% !important;
+}
+.politique-list > .politique-pin{
+  display:block !important;
+  position:relative !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:none !important;
+  height:auto !important;
+  aspect-ratio:var(--pin-ratio, .8) !important;
+  margin:0 !important;
+  padding:0 !important;
+  break-inside:auto !important;
+  -webkit-column-break-inside:auto !important;
+  overflow:hidden !important;
+  align-self:start !important;
+  justify-self:stretch !important;
+  transform:none !important;
+  contain:layout paint style !important;
+}
+.politique-list > .politique-pin img{
+  position:absolute !important;
+  inset:0 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  object-position:center !important;
+}
+.politique-list > .politique-pin.party-pin{
+  aspect-ratio:1.12 / 1 !important;
+}
+.politique-list > .politique-pin.party-pin img{
+  object-fit:contain !important;
+  padding:22px !important;
+}
+.politique-list > .politique-pin.unified-poster,
+.politique-list > .politique-pin.rebuilt-four{
+  aspect-ratio:4 / 5 !important;
+}
+.politique-list > .politique-pin:hover,
+.politique-list > .politique-pin:focus-visible{
+  transform:none !important;
+}
+@media (max-width:1180px){
+  .politique-list{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:22px !important;}
+}
+@media (max-width:820px){
+  .politique-list{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:18px !important;}
+}
+@media (max-width:520px){
+  .politique-list{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important;}
+  .politique-list > .politique-pin{border-radius:14px !important;}
+  .politique-list > .politique-pin.party-pin img{padding:10px !important;}
+  .politique-list > .politique-pin .politique-name{left:10px!important;right:10px!important;bottom:10px!important;font-size:clamp(14px,4vw,20px)!important;}
+}
+@media (max-width:360px){
+  .politique-list{grid-template-columns:minmax(0,1fr) !important;}
+}
+
+/* LYS V132 — galerie Politique : cartes éditoriales uniformes pour portraits et logos.
+   Remplace les anciens styles mixtes/masonry par une grille régulière et lisible. */
+.politique-section .politique-list{
+  display:grid !important;
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  align-items:stretch !important;
+  justify-items:stretch !important;
+  gap:22px !important;
+  width:100% !important;
+  margin:30px auto 0 !important;
+  column-count:initial !important;
+  column-width:auto !important;
+  column-gap:22px !important;
+}
+.politique-section .politique-list > .politique-pin{
+  appearance:none !important;
+  display:block !important;
+  position:relative !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:none !important;
+  height:auto !important;
+  aspect-ratio:4 / 5 !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  border:1px solid rgba(178,196,215,.22) !important;
+  border-radius:17px !important;
+  background:linear-gradient(155deg,#172536 0%,#0b1420 72%) !important;
+  box-shadow:0 12px 28px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035) !important;
+  isolation:isolate !important;
+  contain:layout style !important;
+  cursor:pointer !important;
+  text-align:left !important;
+  transform:translateY(0) !important;
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease !important;
+}
+.politique-section .politique-list > .politique-pin:not(.party-pin) > img{
+  position:absolute !important;
+  inset:0 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#101a27 !important;
+  object-fit:cover !important;
+  object-position:50% 24% !important;
+  z-index:0 !important;
+  transition:transform .38s cubic-bezier(.2,.7,.2,1),filter .3s ease !important;
+}
+.politique-section .politique-list > .politique-pin::after{
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:2 !important;
+  pointer-events:none !important;
+  opacity:1 !important;
+  background:linear-gradient(180deg,rgba(5,11,19,0) 34%,rgba(5,11,19,.12) 52%,rgba(5,11,19,.92) 100%) !important;
+  transition:background .25s ease !important;
+}
+.politique-section .politique-list > .politique-pin > .politique-name{
+  display:block !important;
+  position:absolute !important;
+  left:15px !important;
+  right:15px !important;
+  bottom:14px !important;
+  z-index:3 !important;
+  margin:0 !important;
+  padding:0 !important;
+  color:#f4f0e8 !important;
+  background:none !important;
+  font-family:"Cormorant Garamond",Georgia,serif !important;
+  font-size:clamp(17px,1.35vw,22px) !important;
+  font-weight:700 !important;
+  line-height:1.08 !important;
+  letter-spacing:.005em !important;
+  text-align:left !important;
+  text-transform:none !important;
+  text-shadow:0 2px 12px rgba(0,0,0,.82) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:none !important;
+  transition:color .2s ease,text-shadow .2s ease !important;
+}
+/* Les logos disposent tous du même cartouche clair, quelle que soit leur forme d'origine. */
+.politique-section .politique-list > .politique-pin.party-pin{
+  border-color:rgba(193,174,137,.30) !important;
+  background:radial-gradient(ellipse at 50% 34%,#203148 0%,#111d2b 62%,#0b1420 100%) !important;
+  overflow:hidden !important;
+}
+.politique-section .politique-list > .politique-pin.party-pin > img{
+  position:absolute !important;
+  top:12% !important;
+  left:9% !important;
+  right:auto !important;
+  bottom:auto !important;
+  width:82% !important;
+  height:59% !important;
+  max-width:none !important;
+  max-height:none !important;
+  display:block !important;
+  margin:0 !important;
+  padding:14px !important;
+  border:1px solid rgba(255,255,255,.82) !important;
+  border-radius:13px !important;
+  background:linear-gradient(145deg,#fffefa,#edf1f4) !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  z-index:1 !important;
+  box-shadow:0 8px 22px rgba(0,0,0,.18),inset 0 0 0 1px rgba(16,30,46,.04) !important;
+  transition:transform .3s ease,box-shadow .3s ease !important;
+}
+.politique-section .politique-list > .politique-pin.party-pin > .politique-name{
+  display:block !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  left:15px !important;
+  right:15px !important;
+  bottom:14px !important;
+  color:#f3ead8 !important;
+  font-size:clamp(16px,1.2vw,20px) !important;
+  text-align:center !important;
+}
+.politique-section .politique-list > .politique-pin:hover,
+.politique-section .politique-list > .politique-pin:focus-visible{
+  z-index:2 !important;
+  transform:translateY(-5px) !important;
+  border-color:rgba(208,181,125,.78) !important;
+  box-shadow:0 20px 40px rgba(0,0,0,.34),0 0 0 1px rgba(208,181,125,.12),0 0 22px rgba(84,143,190,.12) !important;
+  outline:none !important;
+}
+.politique-section .politique-list > .politique-pin:not(.party-pin):hover > img,
+.politique-section .politique-list > .politique-pin:not(.party-pin):focus-visible > img{
+  transform:scale(1.045) !important;
+  filter:saturate(1.04) brightness(1.025) !important;
+}
+.politique-section .politique-list > .politique-pin.party-pin:hover > img,
+.politique-section .politique-list > .politique-pin.party-pin:focus-visible > img{
+  transform:translateY(-3px) scale(1.025) !important;
+  box-shadow:0 12px 26px rgba(0,0,0,.24),inset 0 0 0 1px rgba(16,30,46,.04) !important;
+}
+.politique-section .politique-list > .politique-pin:focus-visible{
+  outline:2px solid #d6bd8b !important;
+  outline-offset:3px !important;
+}
+@media(max-width:1499px){
+  .politique-section .politique-list{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:20px !important;}
+}
+@media(max-width:1120px){
+  .politique-section .politique-list{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:18px !important;}
+  .politique-section .politique-list > .politique-pin > .politique-name{font-size:clamp(17px,2vw,22px) !important;}
+}
+@media(max-width:760px){
+  .politique-section .politique-list{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:15px !important;}
+  .politique-section .politique-list > .politique-pin{border-radius:14px !important;}
+  .politique-section .politique-list > .politique-pin > .politique-name{left:11px !important;right:11px !important;bottom:11px !important;font-size:clamp(15px,3vw,20px) !important;}
+  .politique-section .politique-list > .politique-pin.party-pin > img{padding:10px !important;border-radius:10px !important;}
+}
+@media(max-width:380px){
+  .politique-section .politique-list{grid-template-columns:1fr !important;gap:14px !important;}
+  .politique-section .politique-list > .politique-pin{aspect-ratio:4 / 4.5 !important;}
+}
+@media(prefers-reduced-motion:reduce){
+  .politique-section .politique-list > .politique-pin,
+  .politique-section .politique-list > .politique-pin img{transition:none !important;}
+}
+
+
+
+
+/* LYS V134 — Pinterest stable : placement calculé, aucune fragmentation CSS columns. */
+#politique .politique-list{
+  display:block !important;
+  position:relative !important;
+  width:100% !important;
+  height:var(--lys-masonry-height, auto) !important;
+  min-height:80px !important;
+  margin:30px auto 0 !important;
+  padding:0 !important;
+  column-count:auto !important;
+  column-width:auto !important;
+  columns:auto !important;
+  column-gap:normal !important;
+  column-fill:auto !important;
+  gap:0 !important;
+  overflow:visible !important;
+  contain:layout style !important;
+}
+#politique .politique-list > .politique-pin{
+  position:absolute !important;
+  display:block !important;
+  left:var(--lys-pin-left, 0px) !important;
+  top:var(--lys-pin-top, 0px) !important;
+  width:var(--lys-pin-width, 240px) !important;
+  height:var(--lys-pin-height, 320px) !important;
+  min-width:0 !important;
+  max-width:none !important;
+  min-height:0 !important;
+  max-height:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+  aspect-ratio:auto !important;
+  break-inside:avoid !important;
+  overflow:hidden !important;
+  border:1px solid rgba(164,184,207,.24) !important;
+  border-radius:17px !important;
+  background:#0b121c !important;
+  box-shadow:0 12px 28px rgba(0,0,0,.24) !important;
+  transform:none;
+  text-align:left !important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease !important;
+  will-change:transform;
+}
+#politique .politique-list > .politique-pin:not(.party-pin) > img{
+  position:absolute !important;
+  inset:0 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#0b121c !important;
+  object-fit:cover !important;
+  object-position:center 24% !important;
+  transform:none !important;
+  filter:none !important;
+}
+#politique .politique-list > .politique-pin:not(.party-pin)::after{
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:1 !important;
+  pointer-events:none !important;
+  opacity:1 !important;
+  background:linear-gradient(180deg,rgba(5,10,17,0) 48%,rgba(5,10,17,.10) 68%,rgba(5,10,17,.82) 100%) !important;
+}
+#politique .politique-list > .politique-pin:not(.party-pin) > .politique-name{
+  display:block !important;
+  position:absolute !important;
+  left:13px !important;
+  right:13px !important;
+  bottom:12px !important;
+  z-index:2 !important;
+  margin:0 !important;
+  padding:0 !important;
+  color:#f2eee6 !important;
+  background:none !important;
+  font:600 clamp(17px,1.35vw,23px)/1.08 "Cormorant Garamond",Georgia,serif !important;
+  text-align:left !important;
+  text-shadow:0 2px 12px rgba(0,0,0,.86) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:none !important;
+}
+/* Logos : flottants, sans tuile, fond blanc, bordure ni nom artificiel. */
+#politique .politique-list > .politique-pin.party-pin{
+  overflow:visible !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  isolation:auto !important;
+}
+#politique .politique-list > .politique-pin.party-pin::after{
+  display:none !important;
+  content:none !important;
+}
+#politique .politique-list > .politique-pin.party-pin > img{
+  position:absolute !important;
+  inset:0 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  filter:none !important;
+  transform:none !important;
+}
+#politique .politique-list > .politique-pin.party-pin > .politique-name{display:none !important;}
+#politique .politique-list > .politique-pin:not(.party-pin):hover,
+#politique .politique-list > .politique-pin:not(.party-pin):focus-visible{
+  z-index:4 !important;
+  transform:translateY(-3px) !important;
+  border-color:rgba(207,181,137,.55) !important;
+  box-shadow:0 18px 34px rgba(0,0,0,.32),0 0 18px rgba(180,151,103,.08) !important;
+}
+#politique .politique-list > .politique-pin.party-pin:hover,
+#politique .politique-list > .politique-pin.party-pin:focus-visible{
+  z-index:4 !important;
+  transform:translateY(-3px) scale(1.025) !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+#politique .politique-list > .politique-pin:focus-visible{
+  outline:2px solid rgba(214,189,139,.9) !important;
+  outline-offset:4px !important;
+}
+@media(prefers-reduced-motion:reduce){
+  #politique .politique-list > .politique-pin{transition:none !important;}
+}
+
+
+/* LYS V135 — noms au survol et liseré lumineux réservé aux portraits. */
+#politique .politique-list > .politique-pin:not(.party-pin)::after{
+  opacity:0 !important;
+  transition:opacity .24s ease !important;
+}
+#politique .politique-list > .politique-pin:not(.party-pin) > .politique-name{
+  opacity:0 !important;
+  visibility:hidden !important;
+  transform:translateY(8px) !important;
+  transition:opacity .22s ease, transform .22s ease, visibility .22s ease !important;
+  z-index:6 !important;
+  pointer-events:none !important;
+}
+#politique .politique-list > .politique-pin:not(.party-pin)::before{
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:4 !important;
+  pointer-events:none !important;
+  border:1px solid rgba(224,190,126,.94) !important;
+  border-radius:inherit !important;
+  box-shadow:0 0 0 1px rgba(111,173,221,.34), 0 0 10px rgba(214,176,112,.46), 0 0 24px rgba(81,153,210,.25), inset 0 0 12px rgba(210,176,119,.08) !important;
+  opacity:0 !important;
+  transition:opacity .2s ease !important;
+}
+#politique .politique-list > .politique-pin:not(.party-pin):hover::before,
+#politique .politique-list > .politique-pin:not(.party-pin):focus-visible::before{
+  opacity:1 !important;
+}
+#politique .politique-list > .politique-pin:not(.party-pin):hover::after,
+#politique .politique-list > .politique-pin:not(.party-pin):focus-visible::after{
+  opacity:1 !important;
+  background:linear-gradient(180deg,rgba(5,10,17,0) 38%,rgba(5,10,17,.16) 58%,rgba(5,10,17,.88) 100%) !important;
+}
+#politique .politique-list > .politique-pin:not(.party-pin):hover > .politique-name,
+#politique .politique-list > .politique-pin:not(.party-pin):focus-visible > .politique-name{
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:translateY(0) !important;
+}
+#politique .politique-list > .politique-pin:not(.party-pin):hover,
+#politique .politique-list > .politique-pin:not(.party-pin):focus-visible{
+  z-index:5 !important;
+  border-color:rgba(224,190,126,.9) !important;
+  box-shadow:0 14px 30px rgba(0,0,0,.32),0 0 20px rgba(100,164,215,.15) !important;
+}
+/* Les logos sont hors du système de contour : pas de liseré, pas de halo, pas de cadre au survol. */
+#politique .politique-list > .politique-pin.party-pin,
+#politique .politique-list > .politique-pin.party-pin:hover,
+#politique .politique-list > .politique-pin.party-pin:focus-visible{
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  transform:none !important;
+}
+#politique .politique-list > .politique-pin.party-pin::before,
+#politique .politique-list > .politique-pin.party-pin::after{
+  content:none !important;
+  display:none !important;
+  opacity:0 !important;
+  box-shadow:none !important;
+}
+#politique .politique-list > .politique-pin.party-pin > img,
+#politique .politique-list > .politique-pin.party-pin:hover > img,
+#politique .politique-list > .politique-pin.party-pin:focus-visible > img{
+  border:0 !important;
+  outline:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  transform:none !important;
+  filter:none !important;
+}
+#politique .politique-list > .politique-pin.party-pin > .politique-name{display:none !important;}
+@media (hover:none){
+  #politique .politique-list > .politique-pin:not(.party-pin):active > .politique-name{
+    opacity:1 !important; visibility:visible !important; transform:translateY(0) !important;
+  }
+  #politique .politique-list > .politique-pin:not(.party-pin):active::after,
+  #politique .politique-list > .politique-pin:not(.party-pin):active::before{opacity:1 !important;}
+}
+@media(prefers-reduced-motion:reduce){
+  #politique .politique-list > .politique-pin:not(.party-pin)::before,
+  #politique .politique-list > .politique-pin:not(.party-pin)::after,
+  #politique .politique-list > .politique-pin:not(.party-pin) > .politique-name{transition:none !important;}
+}
+
+/* Halo périphérique perceptible sans lueur au centre de la carte. */
+#politique .politique-list > .politique-pin:not(.party-pin){
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,filter .22s ease !important;
+}
+#politique .politique-list > .politique-pin:not(.party-pin):hover,
+#politique .politique-list > .politique-pin:not(.party-pin):focus-visible{
+  filter:drop-shadow(0 0 6px rgba(222,185,119,.55)) drop-shadow(0 0 15px rgba(91,163,218,.26)) !important;
+}
+#politique .politique-list > .politique-pin.party-pin,
+#politique .politique-list > .politique-pin.party-pin:hover,
+#politique .politique-list > .politique-pin.party-pin:focus-visible{
+  filter:none !important;
+}
+
+
+/* LYS V136 — zoom discret sur les logos de partis, sans cadre ni déplacement de la mosaïque. */
+#politique .politique-list > .politique-pin.party-pin > img {
+  transform: scale(1) !important;
+  transform-origin: center center !important;
+  transition: transform .26s cubic-bezier(.2,.7,.2,1) !important;
+  will-change: transform;
+}
+#politique .politique-list > .politique-pin.party-pin:hover,
+#politique .politique-list > .politique-pin.party-pin:focus-visible {
+  z-index: 20 !important;
+  transform: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  background: transparent !important;
+}
+#politique .politique-list > .politique-pin.party-pin:hover > img,
+#politique .politique-list > .politique-pin.party-pin:focus-visible > img {
+  transform: scale(1.075) !important;
+}
+@media (hover: none) {
+  #politique .politique-list > .politique-pin.party-pin:active > img {
+    transform: scale(1.045) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #politique .politique-list > .politique-pin.party-pin > img {
+    transition: none !important;
+  }
+}

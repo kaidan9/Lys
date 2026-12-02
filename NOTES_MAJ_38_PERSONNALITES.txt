@@ -1,0 +1,26 @@
+LYS — MISE À JOUR : 38 PERSONNALITÉS ET DÉFILEMENT DES FICHES
+Date de préparation : 1er décembre 2026
+
+CONTENU
+- 38 nouvelles entrées ajoutées à la rubrique Politique, avec les 37 portraits de Politique.zip et le portrait de Vincent Jeanbrun transmis séparément.
+- Chaque entrée possède une biographie, les fonctions et mandats documentés, les affiliations, une chronologie, des éléments de contexte et une liste de sources consultables depuis la fiche.
+- Les informations personnelles non documentées (par exemple certaines dates de naissance) sont laissées comme non communiquées au lieu d'être supposées.
+- Les fichiers « Charles Gaves.jpg » et « Jean-Noel Barreau.jpg » sont affichés sous les formes normalisées « Charles Gave » et « Jean-Noël Barrot », les sources consultées identifiant ces personnalités sous ces noms.
+- Le palmarès de Teddy Riner reprend les informations de l'Équipe de France Olympique ; sa ville de naissance est corrigée en Pointe-à-Pitre.
+- Les fonctions récentes sont datées ou attribuées à une source institutionnelle. Elles devront être mises à jour si les mandats ou fonctions changent.
+
+DÉFILEMENT
+- Un seul conteneur assure le défilement vertical des fiches ordinaires : #modal.
+- .reader et #reader ne défilent plus indépendamment.
+- Le défilement revient en haut à l'ouverture ; la fermeture restaure le défilement de la page et l'état aria-hidden.
+- La correction est limitée à la fenêtre principale #modal afin de ne pas modifier les lecteurs spécifiques (hymnes, médias, jeux, etc.).
+
+INSTALLATION
+1. Décompresser le correctif à la racine du dossier LYS.
+2. Accepter le remplacement de index.html, script.js, style.css et sw.js.
+3. Copier également le dossier assets/politique fourni dans le correctif, en acceptant l'ajout des portraits.
+4. Ne pas supprimer ni remplacer le dossier .git.
+5. Publier les changements sur GitHub.
+6. Recharger le site avec Ctrl + F5. Le service worker a une nouvelle version pour demander les ressources actualisées.
+
+Le correctif est conçu pour la dernière archive LYS fournie dans cette conversation, incluant la galerie d'hymnes et l'Observatoire des médias.
