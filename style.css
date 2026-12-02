@@ -16069,3 +16069,105 @@ body.light-mode::before { display: none !important; }
   #modal .reader .reader-party-affiliation-link:focus-visible{transform:none}
 }
 body.light-mode #modal .reader .reader-party-affiliations-label{color:#60748a}
+
+
+/* LYS V139 — fond bleu profond animé global, visible derrière les rubriques. */
+html {
+  min-height: 100%;
+  background: #06152b !important;
+}
+body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: #06152b !important;
+}
+body:before {
+  content: "";
+  position: fixed;
+  inset: -14%;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 24%, rgba(35, 104, 173, .38) 0%, transparent 43%),
+    radial-gradient(ellipse at 82% 72%, rgba(16, 75, 143, .34) 0%, transparent 46%),
+    radial-gradient(ellipse at 54% 6%, rgba(39, 91, 150, .20) 0%, transparent 38%),
+    linear-gradient(132deg, #06152b 0%, #092342 34%, #071a34 68%, #0a2850 100%);
+  background-size: 145% 145%, 155% 155%, 170% 170%, 240% 240%;
+  background-position: 0% 14%, 100% 84%, 42% 0%, 0% 40%;
+  animation: lysGlobalBlueDrift 46s ease-in-out infinite alternate;
+  opacity: 1;
+  will-change: background-position;
+}
+@keyframes lysGlobalBlueDrift {
+  0% { background-position: 0% 14%, 100% 84%, 42% 0%, 0% 40%; }
+  50% { background-position: 72% 48%, 22% 26%, 88% 62%, 58% 64%; }
+  100% { background-position: 100% 76%, 0% 12%, 12% 100%, 100% 24%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:before { animation: none !important; }
+}
+
+/* Fonds de rubriques légèrement translucides : le mouvement reste perceptible
+   sans sacrifier les panneaux, les cartes internes ni la lisibilité. */
+#accueil.hero {
+  background:
+    radial-gradient(ellipse at 72% 34%, rgba(43, 107, 177, .26), transparent 34%),
+    radial-gradient(ellipse at 24% 76%, rgba(20, 72, 131, .20), transparent 42%),
+    linear-gradient(145deg, rgba(5, 19, 40, .80), rgba(4, 13, 29, .82)) !important;
+}
+#souverains.rulers {
+  background-color: rgba(222, 219, 210, .88) !important;
+}
+#carte.france-map-section {
+  background:
+    radial-gradient(ellipse at 12% 20%, rgba(69, 103, 148, .22), transparent 36%),
+    radial-gradient(ellipse at 88% 78%, rgba(175, 139, 82, .10), transparent 34%),
+    linear-gradient(145deg, rgba(8, 24, 45, .86) 0%, rgba(13, 34, 57, .82) 54%, rgba(7, 20, 39, .86) 100%) !important;
+}
+#definitions.definitions-section {
+  background:
+    radial-gradient(ellipse at 68% 44%, rgba(70, 126, 187, .17), transparent 36%),
+    radial-gradient(ellipse at 14% 82%, rgba(19, 77, 139, .13), transparent 38%),
+    linear-gradient(180deg, rgba(7, 18, 37, .86), rgba(4, 13, 29, .84)) !important;
+}
+#media.media-library { background: transparent !important; }
+#dynasties.dynasty-library {
+  background-color: rgba(13, 27, 44, .87) !important;
+}
+#classements.rankings-section {
+  background:
+    radial-gradient(ellipse at 78% 12%, rgba(40, 100, 163, .16), transparent 38%),
+    linear-gradient(180deg, rgba(7, 19, 39, .86), rgba(4, 13, 29, .84)) !important;
+}
+#politique.politique-section {
+  background:
+    radial-gradient(ellipse at 16% 18%, rgba(35, 97, 158, .22), transparent 42%),
+    radial-gradient(ellipse at 86% 76%, rgba(19, 71, 130, .18), transparent 42%),
+    linear-gradient(180deg, rgba(6, 18, 37, .78), rgba(4, 13, 29, .78)) !important;
+}
+#monuments.monument-library {
+  background-color: rgba(239, 236, 228, .88) !important;
+}
+#evenements.events-page {
+  background: linear-gradient(145deg, rgba(7, 20, 40, .84), rgba(4, 13, 29, .84)) !important;
+}
+#don.don-page {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(58, 112, 174, .16), transparent 36%),
+    linear-gradient(180deg, rgba(6, 19, 39, .85), rgba(4, 13, 28, .84)) !important;
+}
+#method.about-page {
+  background-color: rgba(5, 17, 34, .78) !important;
+}
+
+/* La grille calcule sa hauteur avant le scroll et garde une séquence mixte stable. */
+#politique .politique-list.lys-masonry-ready {
+  overflow: visible !important;
+  contain: layout style !important;
+}
+#politique .politique-list > .politique-pin.party-pin,
+#politique .politique-list > .politique-pin:not(.party-pin) {
+  scroll-margin-block: 20px;
+}

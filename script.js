@@ -5791,6 +5791,24 @@ Object.assign(D, {"Louis Aliot":{"type":"Politique · Rassemblement national · 
     if (!list) return;
     let lastWidth = 0;
     let queued = false;
+    // Mélange les portraits et les logos dans une seule mosaïque, en conservant
+    // l'ordre initial de chaque famille et sans recréer les boutons (leurs
+    // écouteurs de clic restent donc attachés).
+    if (list.dataset.lysMixed !== 'true') {
+      const allPins = Array.from(list.querySelectorAll(':scope > .politique-pin'));
+      const people = allPins.filter(card => !card.classList.contains('party-pin'));
+      const logos = allPins.filter(card => card.classList.contains('party-pin'));
+      const mixed = [];
+      let personIndex = 0, logoIndex = 0;
+      while (personIndex < people.length || logoIndex < logos.length) {
+        const nextPerson = personIndex < people.length ? (personIndex + 0.5) / people.length : Infinity;
+        const nextLogo = logoIndex < logos.length ? (logoIndex + 0.5) / logos.length : Infinity;
+        if (nextPerson <= nextLogo) mixed.push(people[personIndex++]);
+        else mixed.push(logos[logoIndex++]);
+      }
+      mixed.forEach(card => list.appendChild(card));
+      list.dataset.lysMixed = 'true';
+    }
     const layout = () => {
       queued = false;
       const width = Math.floor(list.getBoundingClientRect().width);
