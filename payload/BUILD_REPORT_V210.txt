@@ -1,0 +1,5 @@
+Profiles: 28
+People pins: 25
+Party pins: 2
+Assets: 29
+JavaScript bytes: 141920

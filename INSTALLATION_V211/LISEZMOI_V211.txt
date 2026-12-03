@@ -1,0 +1,53 @@
+LYS V211 — FAVICON FLEUR DE LYS + MUSIQUE DU DOSSIER RÉVOLUTION FRANÇAISE
+==========================================================================
+
+CE QUE FAIT CETTE MISE À JOUR
+-----------------------------
+1. Favicon du navigateur
+   - Utilise le logo fleur de lys orange déjà présent dans LYS (assets/Lys.png).
+   - Crée une icône .ico multi-résolution et des PNG optimisés.
+   - Ajoute les liens favicon dans le <head> avec un paramètre de cache v=211.
+   - Le logo de l’en-tête du site n’est pas modifié.
+
+2. Musique du dossier Révolution française uniquement
+   - Intègre le fichier audio fourni « Tuillerie.mp3 » dans :
+     assets/audio/revolution-francaise-ambiance.mp3
+   - Le lecteur apparaît sur la scène immersive du dossier Révolution française.
+   - Volume initial fixé à 10 %.
+   - Lecture en boucle.
+   - Bouton discret Lecture / Pause.
+   - À l’ouverture du dossier, le site tente de démarrer la musique automatiquement.
+   - Si le navigateur bloque la lecture automatique, cliquer sur « Écouter ».
+   - La lecture s’arrête et revient au début lorsque le dossier est fermé ou quitté.
+   - Aucun autre événement ni aucune autre page ne reçoit cette musique.
+
+FICHIERS PRINCIPAUX DU PAQUET
+-----------------------------
+- revolution-francaise-v209.js : dernière version visuelle V209 du dossier.
+- lys-v208-corrections.js : correction du défilement nécessaire au lecteur.
+- lys-v211-event-audio.js : injection et contrôle de la musique.
+- assets/favicon.* : icônes du navigateur basées sur le logo fleur de lys.
+- assets/audio/revolution-francaise-ambiance.mp3 : piste fournie.
+
+INSTALLATION
+------------
+1. Fais une sauvegarde de ton dossier LYS.
+2. Extrais le dossier INSTALLATION_V211 directement à la racine du site,
+   à côté de index.html, script.js et du dossier assets.
+3. Ouvre INSTALLATION_V211 puis lance INSTALLER_V211.bat.
+4. Ouvre GitHub Desktop et publie les fichiers modifiés et ajoutés.
+5. Recharge le site avec Ctrl + F5. Le navigateur peut garder son ancien favicon
+   en cache ; le paramètre v=211 force normalement une nouvelle lecture.
+
+SAUVEGARDES
+-----------
+L’installateur crée des sauvegardes horodatées des fichiers remplacés avant
+l’installation, notamment index.html et revolution-francaise-v209.js.
+Il vérifie les chemins avant chaque copie afin d’éviter la copie d’un fichier
+sur lui-même.
+
+REMARQUE SUR LA LECTURE AUTOMATIQUE
+-----------------------------------
+Les navigateurs peuvent bloquer l’autoplay audio. Le lecteur tente de démarrer
+à l’ouverture du dossier, dans le contexte du clic de l’utilisateur. Si le
+navigateur refuse, le bouton « Écouter » permet de lancer la piste manuellement.
