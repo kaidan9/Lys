@@ -16262,3 +16262,649 @@ body.light-mode #modal .reader .reader-media-affiliation-link span{color:#53677d
 
 /* Correctif bulles idéologiques V196 — ancre des définitions sous l’en-tête fixe. */
 #definitions{scroll-margin-top:88px}
+
+
+/* LYS V204 — scrollytelling progressif du dossier Révolution française.
+   Le contenu écrit demeure inchangé ; seules la composition et les transitions évoluent. */
+#modal .reader.reader-revolution-mode #reader{
+  scroll-timeline: --rev-reader-progress block;
+  scroll-behavior: auto;
+}
+#modal .reader.reader-revolution-mode .rev-cover{
+  min-height: min(92svh, 980px) !important;
+  height: min(92svh, 980px) !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  grid-template-columns:1fr !important;
+  padding:clamp(38px, 7vw, 112px) !important;
+  border-bottom:1px solid rgba(202,169,116,.42) !important;
+  background:#080d14 !important;
+}
+#modal .reader.reader-revolution-mode .rev-cover-photo{
+  background:url("assets/revolution-francaise-tuileries-accueil.webp") center 54% / cover no-repeat !important;
+  filter:brightness(.56) saturate(.82) contrast(1.06) !important;
+  transform:scale(1.035) !important;
+  animation:revCoverImageIn 1.4s cubic-bezier(.2,.72,.2,1) both;
+}
+#modal .reader.reader-revolution-mode .rev-cover:after{
+  background:
+    linear-gradient(90deg,rgba(5,9,15,.88) 0%,rgba(5,9,15,.64) 38%,rgba(5,9,15,.12) 100%),
+    linear-gradient(0deg,rgba(4,8,13,.83) 0%,transparent 42%,rgba(4,8,13,.15) 100%),
+    radial-gradient(ellipse at 68% 48%,transparent 22%,rgba(3,7,12,.28) 100%) !important;
+}
+#modal .reader.reader-revolution-mode .rev-cover-copy{
+  max-width:min(820px, 78%) !important;
+  animation:revCoverTextIn 1.05s .12s cubic-bezier(.18,.7,.2,1) both;
+}
+#modal .reader.reader-revolution-mode .rev-cover-topline{
+  justify-content:flex-start !important;
+  gap:10px 24px !important;
+  color:#e0c596 !important;
+  text-shadow:0 2px 14px rgba(0,0,0,.7);
+}
+#modal .reader.reader-revolution-mode .rev-cover-era{
+  margin:clamp(32px,5vh,58px) 0 16px !important;
+  font-size:clamp(30px,4.2vw,56px) !important;
+  color:#f1e4ce !important;
+}
+#modal .reader.reader-revolution-mode .rev-cover h2{
+  max-width:860px !important;
+  font-size:clamp(62px,9vw,132px) !important;
+  line-height:.82 !important;
+  text-shadow:0 8px 45px rgba(0,0,0,.72) !important;
+}
+#modal .reader.reader-revolution-mode .rev-cover-deck{
+  max-width:620px !important;
+  font-size:clamp(13px,1.12vw,16px) !important;
+  color:#f0e9df !important;
+  text-shadow:0 2px 18px rgba(0,0,0,.9) !important;
+}
+#modal .reader.reader-revolution-mode .rev-cover-bottomline{
+  max-width:650px;
+  color:#e6cfaa !important;
+  border-color:rgba(227,197,151,.55) !important;
+}
+#modal .reader.reader-revolution-mode .rev-cover-scroll{
+  display:inline-flex;
+  align-items:center;
+  gap:13px;
+  width:max-content;
+  margin-top:clamp(30px,5vh,56px);
+  color:#f2e7d5;
+  text-decoration:none;
+  font:700 9px/1.2 "DM Sans",sans-serif;
+  letter-spacing:.2em;
+}
+#modal .reader.reader-revolution-mode .rev-cover-scroll i{
+  display:block;
+  width:38px;height:38px;
+  border:1px solid rgba(238,216,184,.65);
+  border-radius:50%;
+  position:relative;
+  transition:transform .25s ease,background .25s ease;
+}
+#modal .reader.reader-revolution-mode .rev-cover-scroll i:after{
+  content:"";position:absolute;left:13px;top:11px;width:9px;height:9px;
+  border-right:1px solid #f4e5cf;border-bottom:1px solid #f4e5cf;transform:rotate(45deg);
+}
+#modal .reader.reader-revolution-mode .rev-cover-scroll:hover i{transform:translateY(4px);background:rgba(190,151,94,.22)}
+#modal .reader.reader-revolution-mode .rev-scroll-progress{
+  position:sticky;top:0;z-index:25;width:100%;height:3px;margin:-1px 0 28px;
+  background:rgba(220,204,180,.12);overflow:hidden;
+}
+#modal .reader.reader-revolution-mode .rev-scroll-progress span{
+  display:block;width:100%;height:100%;background:linear-gradient(90deg,#8b6540,#dfc18d,#f2e6d3);
+  transform:scaleX(0);transform-origin:left center;
+}
+@supports ((scroll-timeline: --rev-reader-progress block) and (animation-timeline: --rev-reader-progress)){
+  #modal .reader.reader-revolution-mode .rev-scroll-progress span{
+    animation:revReadProgress linear both;
+    animation-timeline:--rev-reader-progress;
+    animation-range:0% 100%;
+  }
+}
+@keyframes revReadProgress{to{transform:scaleX(1)}}
+@keyframes revCoverImageIn{from{opacity:.55;transform:scale(1.09)}to{opacity:1;transform:scale(1.035)}}
+@keyframes revCoverTextIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+#modal .reader.reader-revolution-mode .rev-editorial-intro{
+  padding-top:clamp(20px,3vw,42px) !important;
+  margin-bottom:clamp(40px,6vw,76px) !important;
+}
+#modal .reader.reader-revolution-mode .rev-timeline{
+  margin-bottom:clamp(44px,6vw,78px) !important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling{
+  display:block;
+  width:100%;
+  position:relative;
+}
+#modal .reader.reader-revolution-mode .rev-scene-stage{display:none}
+#modal .reader.reader-revolution-mode .rev-story-column{min-width:0}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready{
+  display:grid;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  align-items:start;
+  gap:clamp(22px,3.8vw,58px);
+  max-width:1540px;
+  margin:0 auto;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-scene-stage{
+  display:block;
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:min(92vh,940px);
+  min-height:560px;
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 38%,rgba(103,117,131,.2),transparent 55%),
+    linear-gradient(150deg,#111b29,#07111d 70%,#050a11);
+  border:1px solid rgba(155,178,205,.27);
+  border-radius:18px;
+  box-shadow:0 22px 70px rgba(0,0,0,.4);
+}
+#modal .reader.reader-revolution-mode .rev-scene-stage:after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,9,15,.48),transparent 22%,transparent 58%,rgba(3,7,13,.76));
+}
+#modal .reader.reader-revolution-mode .rev-scene-topline{
+  position:absolute;z-index:4;top:18px;left:18px;right:18px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  color:#e0c596;font:700 8px/1.3 "DM Sans",sans-serif;letter-spacing:.18em;
+  text-shadow:0 2px 10px rgba(0,0,0,.8);
+}
+#modal .reader.reader-revolution-mode .rev-scene-topline strong{color:#f2e8d8;font-size:11px;letter-spacing:.13em}
+#modal .reader.reader-revolution-mode .rev-scene-topline strong i{padding:0 6px;color:#bf9b68;font-style:normal}
+#modal .reader.reader-revolution-mode .rev-scene-figure{
+  position:absolute;inset:0;margin:0;display:flex;flex-direction:column;justify-content:flex-end;
+}
+#modal .reader.reader-revolution-mode .rev-scene-image-stack{position:absolute;inset:0;overflow:hidden}
+#modal .reader.reader-revolution-mode .rev-scene-image{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  object-fit:contain;object-position:center;
+  padding:clamp(24px,3vw,46px) 12px 110px;
+  opacity:0;transform:scale(1.035);
+  transition:opacity .85s cubic-bezier(.2,.68,.2,1),transform 1.2s cubic-bezier(.2,.68,.2,1);
+  filter:drop-shadow(0 15px 28px rgba(0,0,0,.24));
+}
+#modal .reader.reader-revolution-mode .rev-scene-image.is-active{opacity:1;transform:scale(1)}
+#modal .reader.reader-revolution-mode .rev-scene-caption{
+  position:relative;z-index:4;display:flex;flex-direction:column;align-items:flex-start;
+  gap:9px;margin:0;padding:20px 22px 25px;
+  background:linear-gradient(180deg,rgba(8,15,24,0),rgba(7,13,21,.78) 22%,rgba(7,13,21,.96));
+  color:#eee5d7;
+}
+#modal .reader.reader-revolution-mode .rev-scene-caption-kicker{
+  color:#c5a16d;font:700 8px/1.3 "DM Sans",sans-serif;letter-spacing:.17em;
+}
+#modal .reader.reader-revolution-mode .rev-scene-caption strong{
+  max-width:100%;color:#f3eadc;font:500 clamp(20px,2.1vw,30px)/1.08 "Cormorant Garamond",serif;
+}
+#modal .reader.reader-revolution-mode .rev-scene-caption a{
+  color:#dfc18e;text-decoration:none;font:700 8px/1.5 "DM Sans",sans-serif;letter-spacing:.1em;
+}
+#modal .reader.reader-revolution-mode .rev-scene-caption a:hover{color:#fff;text-decoration:underline}
+#modal .reader.reader-revolution-mode .rev-scene-bottom-note{
+  position:absolute;z-index:4;left:22px;bottom:8px;color:rgba(239,227,208,.48);
+  font:600 7px/1.3 "DM Sans",sans-serif;letter-spacing:.18em;
+}
+#modal .reader.reader-revolution-mode .rev-scene-stage.has-image-error .rev-scene-caption:after{
+  content:"Illustration momentanément indisponible";color:#c6a778;font:400 9px/1.4 "DM Sans",sans-serif;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters{
+  display:flex;flex-direction:column;gap:0;min-width:0;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter{
+  display:flex;min-height:clamp(620px,82vh,900px);align-items:center;justify-content:center;
+  padding:clamp(32px,5vh,62px) 0;
+  border-top:1px solid rgba(194,161,116,.22);
+  border-bottom:0;scroll-margin-block:40px;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter:first-child{border-top:0}
+#modal .reader.reader-revolution-mode .rev-chapter-copy{
+  width:100%;margin:0;padding:clamp(24px,3.2vw,44px);
+  border:1px solid rgba(159,180,203,.2);border-left:2px solid rgba(194,157,101,.76);
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(17,27,42,.96),rgba(9,17,28,.94));
+  box-shadow:0 22px 55px rgba(0,0,0,.24);
+  backdrop-filter:blur(8px);
+}
+#modal .reader.reader-revolution-mode .rev-chapter-index{
+  display:inline-flex;align-items:center;gap:7px;margin:0 0 17px;
+  color:#d5b27d;font:700 8px/1.2 "DM Sans",sans-serif;letter-spacing:.2em;
+}
+#modal .reader.reader-revolution-mode .rev-chapter-index i{color:#816d52;font-style:normal}
+#modal .reader.reader-revolution-mode .rev-chapter-copy h4{
+  margin:0 0 19px;color:#f5ecde;font:600 clamp(28px,3.2vw,43px)/.98 "Cormorant Garamond",serif;
+  letter-spacing:-.01em;
+}
+#modal .reader.reader-revolution-mode .rev-chapter-copy p{
+  margin:0 0 15px;color:#c9d0d9 !important;font:400 clamp(12px,.92vw,14px)/1.86 "DM Sans",sans-serif !important;
+}
+#modal .reader.reader-revolution-mode .rev-chapter-copy p.rev-chapter-context{
+  margin-top:21px;padding-top:16px;border-top:1px solid rgba(193,163,118,.2);
+  color:#b6a78f !important;font-size:11px !important;line-height:1.75 !important;
+}
+#modal .reader.reader-revolution-mode .rev-chapter-rule{width:44px;background:#b58a4b;margin-top:18px}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter-figure{display:none}
+#modal .reader.reader-revolution-mode .rev-illustration-sources{
+  margin:35px 0 0;padding:27px 0 10px;border-top:1px solid rgba(194,161,116,.28);
+}
+#modal .reader.reader-revolution-mode .rev-illustration-sources>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+#modal .reader.reader-revolution-mode .rev-illustration-sources a{line-height:1.55}
+@supports ((animation-timeline: view()) and (animation-range: entry 0% exit 100%)){
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter-copy{
+    animation:revChapterTravel auto linear both;
+    animation-timeline:view(block);
+    animation-range:entry 0% exit 100%;
+  }
+}
+@keyframes revChapterTravel{
+  0%{opacity:.32;transform:translateY(30px) scale(.992)}
+  18%,82%{opacity:1;transform:translateY(0) scale(1)}
+  100%{opacity:.32;transform:translateY(-24px) scale(.992)}
+}
+@media(max-width:980px){
+  #modal .reader.reader-revolution-mode .rev-cover{min-height:82svh!important;height:82svh!important;padding:38px 28px!important}
+  #modal .reader.reader-revolution-mode .rev-cover-copy{max-width:94%!important}
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:20px}
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-scene-stage{min-height:500px;height:min(82vh,780px)}
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter{min-height:650px}
+}
+@media(max-width:700px){
+  #modal .reader.reader-revolution-mode .rev-cover{min-height:78svh!important;height:78svh!important;padding:28px 20px!important}
+  #modal .reader.reader-revolution-mode .rev-cover-topline{font-size:7px!important;letter-spacing:.14em!important}
+  #modal .reader.reader-revolution-mode .rev-cover h2{font-size:clamp(54px,15vw,86px)!important}
+  #modal .reader.reader-revolution-mode .rev-cover-deck{font-size:12px!important}
+  #modal .reader.reader-revolution-mode .rev-cover-bottomline{gap:9px 14px!important;font-size:7px!important}
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready{grid-template-columns:1fr;gap:0}
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-scene-stage{
+    top:0;height:clamp(230px,34svh,330px);min-height:230px;border-radius:12px;z-index:4;
+  }
+  #modal .reader.reader-revolution-mode .rev-scene-image{padding:24px 12px 74px}
+  #modal .reader.reader-revolution-mode .rev-scene-caption{padding:10px 14px 14px;gap:5px}
+  #modal .reader.reader-revolution-mode .rev-scene-caption-kicker{font-size:7px}
+  #modal .reader.reader-revolution-mode .rev-scene-caption strong{font-size:20px}
+  #modal .reader.reader-revolution-mode .rev-scene-topline{top:12px;left:13px;right:13px;font-size:7px}
+  #modal .reader.reader-revolution-mode .rev-scene-bottom-note{display:none}
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter{min-height:0;padding:28px 0}
+  #modal .reader.reader-revolution-mode .rev-chapter-copy{padding:23px 20px;border-radius:12px}
+  #modal .reader.reader-revolution-mode .rev-chapter-copy h4{font-size:30px}
+  #modal .reader.reader-revolution-mode .rev-chapter-copy p{font-size:12px!important;line-height:1.8!important}
+  #modal .reader.reader-revolution-mode .rev-illustration-sources>div{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  #modal .reader.reader-revolution-mode .rev-cover-photo,
+  #modal .reader.reader-revolution-mode .rev-cover-copy{animation:none!important}
+  #modal .reader.reader-revolution-mode .rev-scene-image{transition:none!important;transform:none!important}
+  #modal .reader.reader-revolution-mode .rev-scrollytelling .rev-chapter-copy{animation:none!important;opacity:1!important;transform:none!important}
+  #modal .reader.reader-revolution-mode .rev-cover-scroll i{transition:none!important}
+}
+
+/* LYS V205 — véritable scène immersive : le lecteur Révolution occupe tout le viewport.
+   Le texte défile dans un seul document plein écran ; le panneau iconographique reste épinglé. */
+#modal:has(.reader.reader-revolution-mode){
+  display:block!important;position:fixed!important;inset:0!important;padding:0!important;
+  width:100vw!important;height:100dvh!important;overflow:hidden!important;
+  background:#07101b!important;place-items:initial!important;
+}
+#modal:has(.reader.reader-revolution-mode) .shade{display:none!important}
+#modal .reader.reader-revolution-mode{
+  position:absolute!important;inset:0!important;margin:0!important;
+  width:100vw!important;max-width:none!important;height:100dvh!important;max-height:none!important;
+  padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;background:#07101b!important;color:#edf0f3!important;
+}
+#modal .reader.reader-revolution-mode>button{
+  position:fixed!important;top:18px!important;right:22px!important;z-index:10000!important;
+  width:44px!important;height:44px!important;border:1px solid rgba(232,214,183,.55)!important;
+  border-radius:50%!important;background:rgba(5,12,21,.78)!important;color:#f5ead7!important;
+  box-shadow:0 6px 24px rgba(0,0,0,.35)!important;backdrop-filter:blur(12px)!important;
+}
+#modal .reader.reader-revolution-mode #reader{
+  width:100%!important;height:100dvh!important;max-height:100dvh!important;
+  padding:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain!important;scrollbar-gutter:stable!important;
+  background:#07101b!important;color:#edf0f3!important;
+  scrollbar-color:#9c8058 #101c2a!important;
+}
+#modal .reader.reader-revolution-mode .revolution-document{width:100%;min-height:100%;background:#07101b!important}
+#modal .reader.reader-revolution-mode .rev-cover{
+  width:100%!important;min-height:100dvh!important;height:100dvh!important;max-height:none!important;
+  padding:clamp(48px,8vw,150px)!important;display:flex!important;align-items:center!important;
+  justify-content:flex-start!important;overflow:hidden!important;
+}
+#modal .reader.reader-revolution-mode .rev-cover-copy{width:min(920px,78vw)!important;max-width:920px!important}
+#modal .reader.reader-revolution-mode .rev-cover h2{font-size:clamp(68px,9vw,154px)!important;line-height:.82!important}
+#modal .reader.reader-revolution-mode .rev-paper{
+  width:100%!important;padding:clamp(34px,5vw,82px) clamp(22px,6vw,110px) 110px!important;
+  background:radial-gradient(ellipse at 50% 0,rgba(78,104,132,.13),transparent 58%),#081321!important;
+}
+#modal .reader.reader-revolution-mode .rev-editorial-intro,
+#modal .reader.reader-revolution-mode .rev-timeline,
+#modal .reader.reader-revolution-mode .rev-reading-note,
+#modal .reader.reader-revolution-mode .deep-description.revolution-editorial{
+  width:100%!important;max-width:1680px!important;margin-left:auto!important;margin-right:auto!important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready{
+  width:100%!important;max-width:1680px!important;margin:0 auto!important;
+  display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+  align-items:stretch!important;gap:clamp(32px,5vw,88px)!important;
+}
+#modal .reader.reader-revolution-mode .rev-scene-stage{
+  display:block!important;position:sticky!important;top:2.5vh!important;align-self:start!important;
+  width:100%!important;height:95vh!important;min-height:620px!important;max-height:1100px!important;
+  border-radius:12px!important;border:1px solid rgba(167,190,216,.25)!important;
+  background:#0b1725 url("assets/revolution-francaise-tuileries-accueil.webp") center/cover no-repeat!important;
+  box-shadow:0 25px 85px rgba(0,0,0,.42)!important;overflow:hidden!important;
+}
+#modal .reader.reader-revolution-mode .rev-scene-image-stack{position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(5,12,21,.12),rgba(5,12,21,.2))}
+#modal .reader.reader-revolution-mode .rev-scene-image{
+  object-fit:contain!important;object-position:center!important;
+  padding:clamp(30px,4vw,60px) 20px 116px!important;
+}
+#modal .reader.reader-revolution-mode .rev-scene-caption{padding:26px 30px 32px!important}
+#modal .reader.reader-revolution-mode .rev-scene-caption strong{font-size:clamp(25px,2.4vw,38px)!important}
+#modal .reader.reader-revolution-mode .rev-story-column{min-width:0!important;width:100%!important}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters{width:100%!important;min-width:0!important}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter{
+  width:100%!important;min-height:95vh!important;padding:8vh 0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+#modal .reader.reader-revolution-mode .rev-chapter-copy{
+  width:100%!important;max-width:760px!important;margin:0!important;padding:clamp(28px,3.8vw,54px)!important;
+  background:linear-gradient(145deg,rgba(18,31,48,.96),rgba(8,19,32,.97))!important;
+}
+#modal .reader.reader-revolution-mode .rev-chapter-copy h4{font-size:clamp(36px,3.5vw,58px)!important;line-height:.98!important}
+#modal .reader.reader-revolution-mode .rev-chapter-copy p{font-size:clamp(14px,1vw,16px)!important;line-height:1.9!important}
+#modal .reader.reader-revolution-mode .rev-chapter-copy p.rev-chapter-context{font-size:13px!important}
+#modal .reader.reader-revolution-mode .rev-illustration-sources{max-width:1680px!important;margin:55px auto 0!important}
+#modal .reader.reader-revolution-mode .rev-illustration-sources>div{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 28px!important}
+@media(max-width:900px){
+  #modal .reader.reader-revolution-mode .rev-cover{padding:42px 28px!important}
+  #modal .reader.reader-revolution-mode .rev-cover-copy{width:min(760px,92vw)!important}
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:24px!important}
+  #modal .reader.reader-revolution-mode .rev-scene-stage{height:88vh!important;min-height:540px!important}
+  #modal .reader.reader-revolution-mode .rev-chapter-copy{padding:26px!important}
+  #modal .reader.reader-revolution-mode .rev-chapter-copy h4{font-size:clamp(30px,4vw,44px)!important}
+  #modal .reader.reader-revolution-mode .rev-chapter-copy p{font-size:13px!important}
+}
+@media(max-width:680px){
+  #modal .reader.reader-revolution-mode>button{top:12px!important;right:12px!important;width:40px!important;height:40px!important}
+  #modal .reader.reader-revolution-mode .rev-cover{min-height:88dvh!important;height:88dvh!important;padding:35px 22px!important}
+  #modal .reader.reader-revolution-mode .rev-cover h2{font-size:clamp(54px,14vw,88px)!important}
+  #modal .reader.reader-revolution-mode .rev-paper{padding:30px 20px 70px!important}
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready{display:block!important}
+  #modal .reader.reader-revolution-mode .rev-scene-stage{
+    position:sticky!important;top:0!important;height:42svh!important;min-height:260px!important;max-height:390px!important;
+    z-index:8!important;margin:0 0 18px!important;border-radius:8px!important;
+  }
+  #modal .reader.reader-revolution-mode .rev-scene-image{padding:22px 10px 76px!important}
+  #modal .reader.reader-revolution-mode .rev-scene-caption{padding:10px 14px 14px!important}
+  #modal .reader.reader-revolution-mode .rev-scene-caption strong{font-size:21px!important}
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter{min-height:76svh!important;padding:28px 0!important}
+  #modal .reader.reader-revolution-mode .rev-chapter-copy{max-width:none!important;padding:24px 20px!important}
+  #modal .reader.reader-revolution-mode .rev-chapter-copy h4{font-size:31px!important}
+  #modal .reader.reader-revolution-mode .rev-chapter-copy p{font-size:13px!important;line-height:1.8!important}
+  #modal .reader.reader-revolution-mode .rev-illustration-sources>div{grid-template-columns:1fr!important}
+}
+
+
+/* LYS V206 — scrollytelling narratif plein écran, sans lecteur imbriqué ni cartes centrées.
+   Le conteneur #modal devient la seule page défilante ; chaque chapitre pilote la scène épinglée. */
+#modal:has(.reader.reader-revolution-mode)[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#modal:has(.reader.reader-revolution-mode){
+  display:block!important;position:fixed!important;inset:0!important;
+  width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;scrollbar-gutter:stable!important;
+  background:#050b13!important;scrollbar-color:#ad8d5d #07101b!important;
+  z-index:99999!important;isolation:isolate!important;
+}
+#modal:has(.reader.reader-revolution-mode)::-webkit-scrollbar{width:11px}
+#modal:has(.reader.reader-revolution-mode)::-webkit-scrollbar-track{background:#07101b}
+#modal:has(.reader.reader-revolution-mode)::-webkit-scrollbar-thumb{background:#8e744e;border:3px solid #07101b;border-radius:20px}
+#modal:has(.reader.reader-revolution-mode) .shade{display:none!important;pointer-events:none!important}
+#modal .reader.reader-revolution-mode{
+  display:block!important;position:relative!important;inset:auto!important;
+  width:100%!important;max-width:none!important;height:auto!important;min-height:100dvh!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:#050b13!important;color:#f1eee8!important;
+}
+#modal .reader.reader-revolution-mode>button[data-close]{
+  display:grid!important;place-items:center!important;position:fixed!important;
+  top:20px!important;right:24px!important;z-index:100000!important;
+  width:48px!important;height:48px!important;padding:0!important;
+  border:1px solid rgba(236,215,181,.62)!important;border-radius:50%!important;
+  background:rgba(5,11,19,.78)!important;color:#fff4e3!important;
+  font-size:30px!important;line-height:1!important;box-shadow:0 6px 26px rgba(0,0,0,.4)!important;
+  backdrop-filter:blur(12px)!important;cursor:pointer!important;pointer-events:auto!important;
+}
+#modal .reader.reader-revolution-mode>button[data-close]:hover{transform:rotate(90deg);background:rgba(117,83,43,.9)!important}
+#modal .reader.reader-revolution-mode #reader{
+  display:block!important;position:relative!important;width:100%!important;height:auto!important;min-height:100dvh!important;
+  max-height:none!important;max-width:none!important;overflow:visible!important;
+  margin:0!important;padding:0!important;scrollbar-width:none!important;background:transparent!important;
+}
+#modal .reader.reader-revolution-mode .revolution-document{
+  display:block!important;width:100%!important;max-width:none!important;min-height:100dvh!important;
+  overflow:visible!important;background:#07101b!important;color:#edf0f3!important;
+}
+#modal .reader.reader-revolution-mode .rev-cover{
+  position:relative!important;display:flex!important;align-items:flex-end!important;justify-content:flex-start!important;
+  width:100vw!important;height:100svh!important;min-height:680px!important;max-height:none!important;
+  margin:0!important;padding:clamp(56px,9vh,110px) clamp(28px,8vw,150px)!important;
+  overflow:hidden!important;border:0!important;border-radius:0!important;
+}
+#modal .reader.reader-revolution-mode .rev-cover-photo{
+  position:absolute!important;inset:0!important;z-index:0!important;
+  background:url("assets/revolution-francaise-tuileries-accueil.webp") center 48%/cover no-repeat!important;
+  filter:brightness(.58) saturate(.83) contrast(1.05)!important;transform:scale(1.025)!important;
+}
+#modal .reader.reader-revolution-mode .rev-cover:after{
+  z-index:1!important;pointer-events:none!important;
+  background:linear-gradient(90deg,rgba(3,8,14,.86) 0%,rgba(3,8,14,.53) 48%,rgba(3,8,14,.08) 100%),linear-gradient(0deg,rgba(3,8,14,.92) 0%,transparent 65%)!important;
+}
+#modal .reader.reader-revolution-mode .rev-cover-copy{position:relative!important;z-index:2!important;width:min(980px,84vw)!important;max-width:980px!important}
+#modal .reader.reader-revolution-mode .rev-cover h2{font-size:clamp(68px,10vw,164px)!important;line-height:.78!important;letter-spacing:-.045em!important}
+#modal .reader.reader-revolution-mode .rev-cover-deck{font-size:clamp(15px,1.3vw,19px)!important;max-width:720px!important;line-height:1.75!important}
+#modal .reader.reader-revolution-mode .rev-cover-scroll{margin-top:42px!important}
+#modal .reader.reader-revolution-mode .rev-paper{
+  position:relative!important;display:block!important;width:100%!important;max-width:none!important;
+  margin:0!important;padding:0!important;overflow:visible!important;isolation:isolate!important;
+  background:#07101b!important;color:#edf0f3!important;
+}
+#modal .reader.reader-revolution-mode .rev-scroll-progress{
+  position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:99998!important;
+  width:100%!important;height:3px!important;margin:0!important;background:rgba(226,205,172,.15)!important;
+  overflow:hidden!important;pointer-events:none!important;
+}
+#modal .reader.reader-revolution-mode .rev-scroll-progress span{display:block!important;width:100%!important;height:100%!important;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#80603a,#d7b77d,#f6e8cd)!important;transition:none!important}
+#modal .reader.reader-revolution-mode .rev-editorial-intro,
+#modal .reader.reader-revolution-mode .rev-timeline,
+#modal .reader.reader-revolution-mode .deep-description.revolution-editorial,
+#modal .reader.reader-revolution-mode .rev-source-panel{
+  width:min(1500px,100%)!important;max-width:1500px!important;margin-left:auto!important;margin-right:auto!important;
+  padding-left:clamp(24px,8vw,140px)!important;padding-right:clamp(24px,8vw,140px)!important;
+}
+#modal .reader.reader-revolution-mode .rev-editorial-intro{padding-top:clamp(72px,10vh,130px)!important;padding-bottom:38px!important;margin-bottom:0!important;display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr)!important;gap:clamp(26px,5vw,84px)!important;align-items:end!important}
+#modal .reader.reader-revolution-mode .rev-editorial-intro h3{font-size:clamp(36px,5vw,72px)!important;line-height:.98!important;max-width:860px!important;color:#f4ead9!important}
+#modal .reader.reader-revolution-mode .rev-editorial-intro>p{max-width:650px!important;color:#c1cbd5!important;font-size:clamp(14px,1.1vw,17px)!important;line-height:1.9!important}
+#modal .reader.reader-revolution-mode .rev-timeline{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:0!important;padding-top:24px!important;padding-bottom:86px!important;margin-bottom:0!important}
+#modal .reader.reader-revolution-mode .rev-timeline>div{padding:14px 14px 0!important;border-top:1px solid rgba(208,177,128,.5)!important;background:none!important}
+#modal .reader.reader-revolution-mode .rev-timeline b{color:#d5b27d!important;font-size:11px!important}
+#modal .reader.reader-revolution-mode .rev-timeline span{display:block;margin-top:8px;color:#cbd2da!important;font-size:12px!important}
+#modal .reader.reader-revolution-mode .deep-description.revolution-editorial{padding-top:0!important;padding-bottom:70px!important}
+
+/* Le récit : une scène visuelle plein viewport reste épinglée ; les étapes défilent au-dessus. */
+#modal .reader.reader-revolution-mode .rev-scrollytelling,
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready{
+  position:relative!important;display:block!important;grid-template-columns:none!important;grid-template-areas:none!important;
+  width:100vw!important;max-width:none!important;min-width:0!important;
+  margin:0 0 0 calc(50% - 50vw)!important;padding:0!important;isolation:isolate!important;
+}
+#modal .reader.reader-revolution-mode .rev-scene-stage{
+  display:block!important;position:sticky!important;top:0!important;align-self:stretch!important;
+  width:100vw!important;height:100svh!important;min-height:620px!important;max-height:none!important;
+  margin:0 0 -100svh!important;padding:0!important;border:0!important;border-radius:0!important;
+  overflow:hidden!important;isolation:isolate!important;z-index:0!important;
+  background:#101a27 url("assets/revolution-francaise-tuileries-accueil.webp") center/cover no-repeat!important;
+  box-shadow:none!important;
+}
+#modal .reader.reader-revolution-mode .rev-scene-backdrop{
+  position:absolute!important;inset:-3%!important;z-index:0!important;
+  background-image:url("assets/revolution-francaise-tuileries-accueil.webp");background-size:cover!important;background-position:center!important;
+  filter:blur(20px) brightness(.34) saturate(.72)!important;transform:scale(1.05)!important;opacity:.82!important;
+  transition:background-image .3s ease!important;
+}
+#modal .reader.reader-revolution-mode .rev-scene-image-stack{position:absolute!important;inset:0!important;z-index:1!important;overflow:hidden!important;background:transparent!important}
+#modal .reader.reader-revolution-mode .rev-scene-image{
+  position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;padding:0!important;margin:0!important;
+  object-fit:cover!important;object-position:center center!important;
+  opacity:0!important;transform:scale(1.045)!important;
+  transition:opacity .85s cubic-bezier(.2,.68,.2,1),transform 1.35s cubic-bezier(.2,.68,.2,1)!important;
+  filter:brightness(.78) saturate(.84)!important;
+}
+#modal .reader.reader-revolution-mode .rev-scene-image.is-active{opacity:1!important;transform:scale(1)!important}
+#modal .reader.reader-revolution-mode .rev-scene-image.is-portrait{object-fit:contain!important;padding:clamp(36px,7vh,90px) clamp(30px,12vw,210px) clamp(110px,18vh,180px)!important;filter:drop-shadow(0 18px 48px rgba(0,0,0,.55))!important}
+#modal .reader.reader-revolution-mode .rev-scene-vignette{position:absolute!important;inset:0!important;z-index:2!important;pointer-events:none!important;background:linear-gradient(90deg,rgba(3,8,14,.88) 0%,rgba(3,8,14,.48) 52%,rgba(3,8,14,.08) 100%),linear-gradient(0deg,rgba(3,8,14,.8) 0%,transparent 50%,rgba(3,8,14,.2) 100%)!important}
+#modal .reader.reader-revolution-mode .rev-scene-topline{position:absolute!important;z-index:5!important;top:30px!important;left:clamp(24px,5vw,90px)!important;right:clamp(86px,8vw,145px)!important;display:flex!important;justify-content:space-between!important;color:#ead6b4!important;font:700 10px/1.3 "DM Sans",sans-serif!important;letter-spacing:.2em!important;text-shadow:0 2px 12px #000!important}
+#modal .reader.reader-revolution-mode .rev-scene-topline strong{font-size:13px!important;color:#fff!important}
+#modal .reader.reader-revolution-mode .rev-scene-caption{position:absolute!important;z-index:5!important;left:clamp(24px,5vw,90px)!important;bottom:clamp(28px,7vh,84px)!important;display:flex!important;flex-direction:column!important;gap:8px!important;max-width:min(650px,70vw)!important;margin:0!important;padding:0!important;background:none!important;color:#f4ecdf!important}
+#modal .reader.reader-revolution-mode .rev-scene-caption-kicker{font:700 9px/1.3 "DM Sans",sans-serif!important;letter-spacing:.2em!important;color:#d4ae73!important}
+#modal .reader.reader-revolution-mode .rev-scene-caption strong{font:500 clamp(23px,3vw,42px)/1.08 "Cormorant Garamond",serif!important;color:#fff!important;text-shadow:0 3px 20px #000!important}
+#modal .reader.reader-revolution-mode .rev-scene-caption a{color:#e6c58e!important;font:700 9px/1.4 "DM Sans",sans-serif!important;letter-spacing:.12em!important;text-decoration:none!important}
+#modal .reader.reader-revolution-mode .rev-scene-bottom-note{position:absolute!important;z-index:5!important;right:clamp(24px,5vw,90px)!important;bottom:36px!important;color:rgba(245,232,210,.65)!important;font:700 8px/1.3 "DM Sans",sans-serif!important;letter-spacing:.18em!important}
+#modal .reader.reader-revolution-mode .rev-story-column{position:relative!important;z-index:3!important;display:block!important;grid-column:1/-1!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters{position:relative!important;display:flex!important;flex-direction:column!important;gap:0!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter{
+  position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;min-height:100svh!important;height:auto!important;box-sizing:border-box!important;
+  margin:0!important;padding:clamp(100px,16vh,180px) clamp(24px,8vw,145px)!important;
+  border:0!important;background:transparent!important;scroll-margin:0!important;overflow:visible!important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter:before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+  background:linear-gradient(90deg,rgba(3,8,14,.82) 0%,rgba(3,8,14,.57) 48%,rgba(3,8,14,.08) 100%)!important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter.is-reversed{justify-content:flex-end!important}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter.is-reversed:before{background:linear-gradient(270deg,rgba(3,8,14,.82) 0%,rgba(3,8,14,.57) 48%,rgba(3,8,14,.08) 100%)!important}
+#modal .reader.reader-revolution-mode .rev-chapter-copy{
+  position:relative!important;z-index:1!important;display:block!important;
+  width:min(780px,72vw)!important;max-width:780px!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
+  opacity:.25;transform:translateY(42px);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1)!important;
+}
+#modal .reader.reader-revolution-mode .rev-chapter.is-visible .rev-chapter-copy,
+#modal .reader.reader-revolution-mode .rev-chapter.is-current .rev-chapter-copy{opacity:1;transform:translateY(0)}
+#modal .reader.reader-revolution-mode .rev-chapter.is-reversed .rev-chapter-copy{margin-left:auto!important}
+#modal .reader.reader-revolution-mode .rev-chapter-index{display:block!important;margin:0 0 22px!important;color:#dfbb81!important;font:700 10px/1.2 "DM Sans",sans-serif!important;letter-spacing:.22em!important}
+#modal .reader.reader-revolution-mode .rev-chapter-index i{padding:0 8px;color:#a98c65!important;font-style:normal!important}
+#modal .reader.reader-revolution-mode .rev-chapter-copy h4{max-width:780px!important;margin:0 0 25px!important;color:#fff4e5!important;font:500 clamp(44px,5.1vw,78px)/.92 "Cormorant Garamond",serif!important;letter-spacing:-.025em!important;text-shadow:0 4px 24px rgba(0,0,0,.55)!important}
+#modal .reader.reader-revolution-mode .rev-chapter-copy p{max-width:760px!important;margin:0 0 16px!important;color:#f0ede7!important;font:400 clamp(15px,1.12vw,18px)/1.85 "DM Sans",sans-serif!important;text-shadow:0 2px 12px rgba(0,0,0,.84)!important}
+#modal .reader.reader-revolution-mode .rev-chapter-copy p.rev-chapter-context{max-width:700px!important;margin-top:26px!important;padding:17px 0 0!important;border-top:1px solid rgba(221,184,125,.52)!important;color:#e5cda9!important;font-size:13px!important;line-height:1.8!important}
+#modal .reader.reader-revolution-mode .rev-chapter-rule{display:block!important;width:56px!important;height:2px!important;margin-top:24px!important;background:#c49b62!important}
+#modal .reader.reader-revolution-mode .rev-chapter-source{display:inline-block!important;margin-top:12px!important;color:#f0ca8d!important;font:700 9px/1.5 "DM Sans",sans-serif!important;letter-spacing:.13em!important;text-decoration:none!important;text-shadow:0 2px 10px #000!important}
+#modal .reader.reader-revolution-mode .rev-chapter-source:hover{text-decoration:underline!important;color:#fff!important}
+#modal .reader.reader-revolution-mode .rev-illustration-sources{position:relative!important;z-index:4!important;margin:0!important;padding:90px clamp(24px,8vw,145px) 110px!important;border:0!important;background:linear-gradient(180deg,rgba(4,10,17,.9),#07101b 35%)!important}
+#modal .reader.reader-revolution-mode .rev-illustration-sources-inner{max-width:1400px!important;margin:0 auto!important}
+#modal .reader.reader-revolution-mode .rev-illustration-sources h3{font:500 clamp(38px,4vw,60px)/1 "Cormorant Garamond",serif!important;color:#f5ead8!important;margin:14px 0!important}
+#modal .reader.reader-revolution-mode .rev-illustration-sources p{color:#bfc9d3!important;line-height:1.8!important}
+#modal .reader.reader-revolution-mode .rev-illustration-sources>div{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px 28px!important;margin-top:32px!important}
+#modal .reader.reader-revolution-mode .rev-illustration-sources a{color:#d5bb91!important;font-size:12px!important;line-height:1.6!important;text-decoration:none!important}
+#modal .reader.reader-revolution-mode .rev-illustration-sources a:hover{text-decoration:underline!important;color:#fff!important}
+@supports (animation-timeline:view()){
+  #modal .reader.reader-revolution-mode .rev-chapter-copy{animation:revStepReveal linear both!important;animation-timeline:view(block)!important;animation-range:entry 8% cover 48%!important}
+  @keyframes revStepReveal{0%{opacity:.08;transform:translateY(60px)}55%,100%{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:900px){
+  #modal .reader.reader-revolution-mode .rev-editorial-intro{grid-template-columns:1fr!important;gap:18px!important}
+  #modal .reader.reader-revolution-mode .rev-timeline{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:20px!important}
+  #modal .reader.reader-revolution-mode .rev-chapter{padding-left:7vw!important;padding-right:7vw!important}
+  #modal .reader.reader-revolution-mode .rev-chapter-copy{width:min(720px,82vw)!important}
+  #modal .reader.reader-revolution-mode .rev-illustration-sources>div{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:620px){
+  #modal .reader.reader-revolution-mode>button[data-close]{top:12px!important;right:12px!important;width:42px!important;height:42px!important}
+  #modal .reader.reader-revolution-mode .rev-cover{min-height:88svh!important;height:88svh!important;padding:36px 22px!important}
+  #modal .reader.reader-revolution-mode .rev-cover h2{font-size:clamp(56px,16vw,92px)!important}
+  #modal .reader.reader-revolution-mode .rev-editorial-intro{padding-top:65px!important;padding-bottom:22px!important}
+  #modal .reader.reader-revolution-mode .rev-timeline{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding-bottom:55px!important}
+  #modal .reader.reader-revolution-mode .rev-scene-stage{min-height:420px!important}
+  #modal .reader.reader-revolution-mode .rev-scene-image{object-fit:cover!important}
+  #modal .reader.reader-revolution-mode .rev-scene-image.is-portrait{object-fit:contain!important;padding:75px 22px 110px!important}
+  #modal .reader.reader-revolution-mode .rev-scene-topline{top:18px!important;left:18px!important;right:70px!important;font-size:8px!important}
+  #modal .reader.reader-revolution-mode .rev-scene-caption{left:20px!important;bottom:22px!important;max-width:86vw!important}
+  #modal .reader.reader-revolution-mode .rev-scene-caption strong{font-size:24px!important}
+  #modal .reader.reader-revolution-mode .rev-scene-bottom-note{display:none!important}
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter{min-height:100svh!important;padding:100px 24px 80px!important;align-items:flex-end!important}
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter:before{background:linear-gradient(0deg,rgba(3,8,14,.95),rgba(3,8,14,.68) 58%,rgba(3,8,14,.12))!important}
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter.is-reversed:before{background:linear-gradient(0deg,rgba(3,8,14,.95),rgba(3,8,14,.68) 58%,rgba(3,8,14,.12))!important}
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapter-copy{width:100%!important;max-width:none!important}
+  #modal .reader.reader-revolution-mode .rev-chapter-copy h4{font-size:clamp(38px,11vw,56px)!important}
+  #modal .reader.reader-revolution-mode .rev-chapter-copy p{font-size:14px!important;line-height:1.75!important}
+  #modal .reader.reader-revolution-mode .rev-illustration-sources{padding:65px 24px 80px!important}
+  #modal .reader.reader-revolution-mode .rev-illustration-sources>div{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #modal .reader.reader-revolution-mode .rev-cover-photo,
+  #modal .reader.reader-revolution-mode .rev-cover-copy{animation:none!important}
+  #modal .reader.reader-revolution-mode .rev-scene-image{transition:none!important;transform:none!important}
+  #modal .reader.reader-revolution-mode .rev-chapter-copy{animation:none!important;opacity:1!important;transform:none!important;transition:none!important}
+}
+
+
+/* Ajustement V206 final : le récit occupe la largeur réelle du viewport disponible,
+   sans calcul de débordement horizontal ni centrage du bloc scrollytelling. */
+#modal .reader.reader-revolution-mode .deep-description.revolution-editorial{
+  display:block!important;width:100%!important;max-width:none!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling,
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready{
+  display:block!important;width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding:0!important;transform:none!important;
+}
+#modal .reader.reader-revolution-mode .rev-scene-stage{
+  width:100%!important;margin-left:0!important;margin-right:0!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #modal .reader.reader-revolution-mode .rev-scene-image{transition:none!important}
+}
+
+
+/* Les crédits visuels restent du côté opposé au texte du chapitre actif. */
+#modal .reader.reader-revolution-mode .rev-scene-caption{
+  left:auto!important;right:clamp(24px,5vw,90px)!important;bottom:clamp(30px,7vh,84px)!important;
+  align-items:flex-end!important;text-align:right!important;
+  width:min(480px,36vw)!important;max-width:min(480px,36vw)!important;
+}
+#modal .reader.reader-revolution-mode .rev-scene-caption strong{
+  font-size:clamp(14px,1.25vw,18px)!important;line-height:1.45!important;
+  max-width:100%!important;font-weight:500!important;
+}
+#modal .reader.reader-revolution-mode .rev-scene-caption-kicker{font-size:8px!important}
+#modal .reader.reader-revolution-mode .rev-scene-stage.is-copy-right .rev-scene-caption{
+  right:auto!important;left:clamp(24px,5vw,90px)!important;
+  align-items:flex-start!important;text-align:left!important;
+}
+#modal .reader.reader-revolution-mode .rev-scene-bottom-note{
+  left:clamp(24px,5vw,90px)!important;right:auto!important;
+}
+#modal .reader.reader-revolution-mode .rev-scene-stage.is-copy-right .rev-scene-bottom-note{
+  left:auto!important;right:clamp(24px,5vw,90px)!important;
+}
+@media(max-width:620px){
+  #modal .reader.reader-revolution-mode .rev-scene-caption,
+  #modal .reader.reader-revolution-mode .rev-scene-stage.is-copy-right .rev-scene-caption{
+    top:74px!important;bottom:auto!important;left:auto!important;right:18px!important;
+    width:min(210px,54vw)!important;max-width:min(210px,54vw)!important;
+    align-items:flex-end!important;text-align:right!important;
+  }
+  #modal .reader.reader-revolution-mode .rev-scene-caption strong{font-size:12px!important;line-height:1.35!important}
+  #modal .reader.reader-revolution-mode .rev-scene-caption a{font-size:8px!important}
+}

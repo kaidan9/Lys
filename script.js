@@ -962,31 +962,48 @@ const isDynasty=String(d.type||'').startsWith('Dynastie');
       `Le coup d’État ne rétablit pas l’ancienne monarchie : il conserve une partie des transformations administratives et juridiques tout en réduisant l’autonomie de la représentation politique. Le nouvel ordre promet la stabilité après dix années de crises, mais il repose désormais sur la concentration du pouvoir exécutif.`,
       `L’héritage de 1789 est donc traversé par des mémoires concurrentes. Les droits proclamés, la fin des privilèges et la transformation de l’État coexistent avec les guerres, les répressions et les pertes humaines. Comprendre la décennie exige de tenir ensemble ces dimensions, sans faire disparaître les victimes derrière un récit de victoire ou de fatalité.`
     ];
+    const firstArt = artworks[0];
+    const firstSceneSrc = firstArt.local || commonsImage(firstArt.file);
+    const firstSceneHref = firstArt.page || commonsPage(firstArt.file);
     const chapters = sections.map(([heading, paragraphOne, paragraphTwo], index) => {
       const art = artworks[index] || artworks[artworks.length - 1];
       const src = art.local || commonsImage(art.file);
       const href = art.page || commonsPage(art.file);
-      const note = art.note ? `<small class="rev-image-note">${htmlEscape(art.note)}</small>` : '';
-      return `<article class="rev-chapter${index % 2 ? ' is-reversed' : ''}" data-scene="${String(index + 1).padStart(2, '0')}">
+      const sceneNumber = String(index + 1).padStart(2, '0');
+      return `<article class="rev-chapter${index % 2 ? ' is-reversed' : ''}" data-scene="${sceneNumber}" data-scene-image="${htmlEscape(src)}" data-scene-alt="${htmlEscape(art.alt)}" data-scene-title="${htmlEscape(art.title)}" data-scene-link="${htmlEscape(href)}">
         <div class="rev-chapter-copy">
-          <h4>${heading}</h4>
+          <span class="rev-chapter-index">CHAPITRE ${sceneNumber} <i>/</i> ${String(sections.length).padStart(2, '0')}</span>
+          <h4 id="rev-chapter-title-${sceneNumber}">${heading}</h4>
           <p>${paragraphOne}</p>
           <p>${paragraphTwo}</p>
           <p class="rev-chapter-context">${htmlEscape(sceneDevelopments[index] || '')}</p>
-          <span class="rev-chapter-rule" aria-hidden="true"></span>
         </div>
-        <figure class="rev-chapter-figure">
-          <img loading="lazy" decoding="async" src="${htmlEscape(src)}" alt="${htmlEscape(art.alt)}">
-          <figcaption><span>${htmlEscape(art.title)}</span></figcaption>
-          ${note}
-        </figure>
       </article>`;
     }).join('');
     const illustrationSources = artworks.map(art => {
       const href = art.page || commonsPage(art.file);
       return `<a href="${htmlEscape(href)}" target="_blank" rel="noopener noreferrer">${htmlEscape(art.title)} · provenance et licence ↗</a>`;
     }).join('');
-    return `<div class="rev-chapters">${chapters}<section class="rev-illustration-sources"><span class="rev-section-label">SOURCES DES ILLUSTRATIONS</span><div>${illustrationSources}</div></section></div>`;
+    return `<section class="rev-scrollytelling" data-rev-scrolly aria-label="Récit illustré de la Révolution française">
+      <aside class="rev-scene-stage" aria-label="Scène historique associée au chapitre">
+        <div class="rev-scene-backdrop" data-scene-backdrop style="background-image:url('${htmlEscape(firstSceneSrc)}')"></div>
+        <div class="rev-scene-image-stack">
+          <img class="rev-scene-image is-active" data-scene-layer="a" src="${htmlEscape(firstSceneSrc)}" alt="${htmlEscape(firstArt.alt)}" decoding="async" fetchpriority="high">
+          <img class="rev-scene-image" data-scene-layer="b" alt="" aria-hidden="true" decoding="async">
+        </div>
+        <div class="rev-scene-vignette" aria-hidden="true"></div>
+        <div class="rev-scene-topline"><span>LYS · DOSSIER HISTORIQUE</span><strong><span data-scene-index>01</span><i>/</i>${String(sections.length).padStart(2, '0')}</strong></div>
+        <div class="rev-scene-caption" aria-live="polite">
+          <span class="rev-scene-caption-kicker">DOCUMENT VISUEL</span>
+          <strong data-scene-caption>${htmlEscape(firstArt.title)}</strong>
+          <a data-scene-link href="${htmlEscape(firstSceneHref)}" target="_blank" rel="noopener noreferrer">Voir la provenance ↗</a>
+        </div>
+        <span class="rev-scene-bottom-note" aria-hidden="true">FAIRE DÉFILER POUR AVANCER · REMONTER POUR REVENIR</span>
+      </aside>
+      <div class="rev-story-column">
+        <div class="rev-chapters">${chapters}<section class="rev-illustration-sources"><div class="rev-illustration-sources-inner"><span class="rev-section-label">TRACES &amp; DOCUMENTS</span><h3>Les sources des illustrations</h3><p>Chaque visuel renvoie à sa notice de provenance ou à sa collection de référence.</p><div>${illustrationSources}</div></div></section></div>
+      </div>
+    </section>`;
   }
   const base=sections.map(([h,p,q])=>`<section class="bio-section"><h4>${h}</h4><p>${p}</p><p>${q}</p></section>`).join('');
   const extras=(d.extraSections||[]).map(x=>`<section class="deep-section"><span class="section-kicker">ÉCLAIRAGE</span><h4>${safeText(x.title)}</h4><p>${safeText(x.text)}</p></section>`).join('');
@@ -2433,6 +2450,8 @@ function openTopic(k){
   const resolvedKey = D[k] ? k : Object.keys(D).find(key => normalizeTopicKey(key) === normalizeTopicKey(k));
   const d=resolvedKey ? D[resolvedKey] : null;
   if(!d)return;
+  reader._revSceneObserver?.disconnect?.();
+  reader._revSceneObserver = null;
   k=resolvedKey;
   const typeText=(d.type||'');
   const isEvent=typeText.startsWith('Événement');
@@ -2521,13 +2540,11 @@ function openTopic(k){
             <h2>Révolution<br><em>française</em></h2>
             <p class="rev-cover-deck">Une décennie de ruptures, de promesses politiques et de violences d’État et de rue.</p>
             <div class="rev-cover-bottomline"><span>VERSAILLES</span><span>PARIS</span><span>VENDÉE</span><span>FRANCE</span></div>
+            <a class="rev-cover-scroll" href="#rev-paper-start"><span>FAIRE DÉFILER</span><i aria-hidden="true"></i></a>
           </div>
-          <figure class="rev-cover-art">
-            <img src="assets/revolution-francaise-prise-bastille.jpg" alt="Illustration historique de la prise de la Bastille">
-            <figcaption>La prise de la Bastille · 14 juillet 1789</figcaption>
-          </figure>
         </header>
-        <div class="rev-paper">
+        <div class="rev-paper" id="rev-paper-start">
+          <div class="rev-scroll-progress" aria-hidden="true"><span></span></div>
           <div class="rev-editorial-intro">
             <div>
               <span class="rev-section-label">LA FRANCE AU BORD DE LA RUPTURE</span>
@@ -2546,15 +2563,164 @@ function openTopic(k){
           </section>
         </div>
       </div>`;
-    reader.querySelectorAll('.rev-chapter-figure img').forEach(img => {
-      img.addEventListener('error', () => {
-        img.src = 'assets/versailles-accueil.jpg';
-        img.alt = 'Vue de Versailles — image de remplacement';
-        img.classList.add('is-fallback');
-      }, { once:true });
-    });
     modal.hidden = false;
+    modal.setAttribute('aria-hidden','false');
+    modal.scrollTop = 0;
     document.body.style.overflow = 'hidden';
+    const closeButton = modal.querySelector('.reader > button[data-close]');
+    if (closeButton) {
+      closeButton.setAttribute('aria-label', 'Quitter le dossier et revenir à LYS');
+      closeButton.title = 'Retourner à LYS';
+    }
+
+    // Scrollytelling : le document plein écran (#modal) est l'unique scroller.
+    // Les étapes restent dans le flux normal ; l'image plein écran suit l'étape
+    // la plus proche du centre du viewport et revient naturellement en remontant.
+    const scrolly = reader.querySelector('[data-rev-scrolly]');
+    if (scrolly && 'IntersectionObserver' in window) {
+      const stage = scrolly.querySelector('.rev-scene-stage');
+      const backdrop = scrolly.querySelector('[data-scene-backdrop]');
+      const layers = [...scrolly.querySelectorAll('[data-scene-layer]')];
+      const caption = scrolly.querySelector('[data-scene-caption]');
+      const sourceLink = scrolly.querySelector('.rev-scene-caption a[data-scene-link]');
+      const sceneIndex = scrolly.querySelector('[data-scene-index]');
+      const chapters = [...scrolly.querySelectorAll('.rev-chapter[data-scene-image]')];
+      let activeLayer = layers.find(layer => layer.classList.contains('is-active')) || layers[0];
+      let spareLayer = layers.find(layer => layer !== activeLayer);
+      let activeSrc = activeLayer?.getAttribute('src') || '';
+      let switchToken = 0;
+      const fallbackSrc = 'assets/revolution-francaise-tuileries-accueil.webp';
+      const setPortraitMode = (layer, image) => {
+        if (!layer) return;
+        layer.classList.toggle('is-portrait', !!(image && image.naturalHeight > image.naturalWidth * 1.12));
+      };
+      const applyStageFallback = layer => {
+        if (!layer || layer.dataset.fallbackApplied) return;
+        layer.dataset.fallbackApplied = '1';
+        layer.src = fallbackSrc;
+        layer.alt = 'Palais des Tuileries — image de remplacement du dossier Révolution française';
+        layer.classList.remove('is-portrait');
+        if (layer === activeLayer) {
+          activeSrc = fallbackSrc;
+          if (backdrop) backdrop.style.backgroundImage = `url("${fallbackSrc}")`;
+        }
+      };
+      layers.forEach(layer => {
+        layer.addEventListener('error', () => applyStageFallback(layer));
+        if (layer.complete && !layer.naturalWidth) applyStageFallback(layer);
+        else if (layer.complete && layer.naturalWidth) setPortraitMode(layer, layer);
+      });
+      const updateSceneLabel = chapter => {
+        const captionTitle = caption && caption.querySelector('[data-scene-caption]');
+        if (captionTitle) captionTitle.textContent = chapter.dataset.sceneTitle || '';
+        if (sceneIndex) sceneIndex.textContent = chapter.dataset.scene || '01';
+        if (sourceLink && chapter.dataset.sceneLink) {
+          sourceLink.href = chapter.dataset.sceneLink;
+          sourceLink.hidden = false;
+        }
+      };
+      const showScene = chapter => {
+        if (!chapter || !activeLayer || !spareLayer) return;
+        const nextSrc = chapter.dataset.sceneImage || '';
+        updateSceneLabel(chapter);
+        if (!nextSrc || nextSrc === activeSrc) return;
+        const token = ++switchToken;
+        const preload = new Image();
+        preload.decoding = 'async';
+        preload.onload = () => {
+          if (token !== switchToken) return;
+          spareLayer.src = nextSrc;
+          spareLayer.alt = chapter.dataset.sceneAlt || '';
+          setPortraitMode(spareLayer, preload);
+          spareLayer.removeAttribute('aria-hidden');
+          spareLayer.classList.add('is-active');
+          activeLayer.classList.remove('is-active');
+          activeLayer.setAttribute('aria-hidden', 'true');
+          const oldLayer = activeLayer;
+          activeLayer = spareLayer;
+          spareLayer = oldLayer;
+          activeSrc = nextSrc;
+          if (backdrop) backdrop.style.backgroundImage = `url("${nextSrc.replace(/["\\\\]/g, '')}")`;
+          if (stage) stage.classList.toggle('has-portrait', preload.naturalHeight > preload.naturalWidth * 1.12);
+        };
+        preload.onerror = () => {
+          if (token !== switchToken) return;
+          if (stage) stage.classList.add('has-image-error');
+          const fallback = new Image();
+          fallback.onload = () => {
+            if (token !== switchToken) return;
+            spareLayer.src = fallbackSrc;
+            spareLayer.alt = 'Palais des Tuileries — image de remplacement du dossier Révolution française';
+            spareLayer.classList.remove('is-portrait');
+            spareLayer.removeAttribute('aria-hidden');
+            spareLayer.classList.add('is-active');
+            activeLayer.classList.remove('is-active');
+            activeLayer.setAttribute('aria-hidden', 'true');
+            const oldLayer = activeLayer;
+            activeLayer = spareLayer;
+            spareLayer = oldLayer;
+            activeSrc = fallbackSrc;
+            if (backdrop) backdrop.style.backgroundImage = `url("${fallbackSrc}")`;
+            if (stage) stage.classList.remove('has-portrait');
+          };
+          fallback.src = fallbackSrc;
+        };
+        preload.src = nextSrc;
+      };
+      scrolly.classList.add('is-scrolly-ready');
+      if (chapters[0]) updateSceneLabel(chapters[0]);
+
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => entry.target.classList.toggle('is-visible', entry.isIntersecting));
+      }, { root: modal, rootMargin: '-8% 0px -8% 0px', threshold: 0.01 });
+      chapters.forEach(chapter => revealObserver.observe(chapter));
+
+      let activeChapter = null;
+      let sceneFrame = 0;
+      const updateActiveChapter = () => {
+        sceneFrame = 0;
+        const rootRect = modal.getBoundingClientRect();
+        const centerY = rootRect.top + modal.clientHeight * 0.5;
+        let best = null;
+        let bestDistance = Infinity;
+        for (const chapter of chapters) {
+          const rect = chapter.getBoundingClientRect();
+          const distance = Math.abs((rect.top + rect.bottom) / 2 - centerY);
+          if (distance < bestDistance) { bestDistance = distance; best = chapter; }
+        }
+        if (best && best !== activeChapter) {
+          activeChapter = best;
+          chapters.forEach(chapter => chapter.classList.toggle('is-current', chapter === best));
+          if (stage) stage.classList.toggle('is-copy-right', best.classList.contains('is-reversed'));
+          showScene(best);
+        }
+      };
+      const scheduleSceneUpdate = () => {
+        if (!sceneFrame) sceneFrame = requestAnimationFrame(updateActiveChapter);
+      };
+      modal.addEventListener('scroll', scheduleSceneUpdate, { passive: true });
+      window.addEventListener('resize', scheduleSceneUpdate, { passive: true });
+      reader._revSceneObserver?.disconnect?.();
+      reader._revSceneObserver = revealObserver;
+      reader._revSceneCleanup = () => {
+        modal.removeEventListener('scroll', scheduleSceneUpdate);
+        window.removeEventListener('resize', scheduleSceneUpdate);
+        if (sceneFrame) cancelAnimationFrame(sceneFrame);
+        revealObserver.disconnect();
+        if (modal._revProgressHandler) { modal.removeEventListener('scroll', modal._revProgressHandler); modal._revProgressHandler = null; }
+      };
+      const progressFill = reader.querySelector('.rev-scroll-progress span');
+      const updateProgress = () => {
+        if (!progressFill) return;
+        const max = Math.max(1, modal.scrollHeight - modal.clientHeight);
+        progressFill.style.transform = `scaleX(${Math.min(1, Math.max(0, modal.scrollTop / max))})`;
+      };
+      modal._revProgressHandler && modal.removeEventListener('scroll', modal._revProgressHandler);
+      modal._revProgressHandler = updateProgress;
+      modal.addEventListener('scroll', updateProgress, { passive: true });
+      scheduleSceneUpdate();
+      requestAnimationFrame(() => { scheduleSceneUpdate(); updateProgress(); });
+    }
     return;
   }
   reader.innerHTML=`
@@ -3665,7 +3831,12 @@ decorateRulerPins();
 
 (function(){
   const overlay=document.getElementById('modal');
-  const closeModal=()=>{ if(overlay){overlay.hidden=true;overlay.setAttribute('aria-hidden','true');overlay.scrollTop=0;document.body.style.overflow='';} };
+  const closeModal=()=>{
+    const readerEl=document.getElementById('reader');
+    if(readerEl && readerEl._revSceneCleanup){readerEl._revSceneCleanup();readerEl._revSceneCleanup=null;}
+    if(readerEl && readerEl._revSceneObserver){readerEl._revSceneObserver.disconnect();readerEl._revSceneObserver=null;}
+    if(overlay){overlay.hidden=true;overlay.setAttribute('aria-hidden','true');overlay.scrollTop=0;document.body.style.overflow='';}
+  };
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();closeModal();}));
   if(overlay) overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});

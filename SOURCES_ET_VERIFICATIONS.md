@@ -23,7 +23,7 @@ Ce document accompagne le correctif. Les dates et fonctions sont renseignées lo
 - **Pierre-Yves Rougeyron** : cofondateur / figure dirigeante du Cercle Aristote et rédacteur en chef de Perspectives Libres, selon la présentation officielle du Cercle.
 - **Pierre-Guillaume Mercadal** : les affiliations affichées sont syndicales agricoles (Coordination rurale et antérieurement Confédération paysanne), pas partisanes.
 - **Charbel Lakisse** : la graphie du dossier transmis est conservée. Faute de source suffisamment fiable sur son identité et ses fonctions, aucune affiliation n’est inventée.
-- **Alain Soral** : entrée au Front national en 2005, membre du comité central, puis prise de distance en 2009 ; il est également fondateur d’Égalité et Réconciliation. Cette affiliation historique au FN ne doit pas être confondue avec l’une des deux UDR. Sources : Le Monde, 27 mars 2008 et 8 octobre 2026.
+- **Alain Soral** : membre du comité central du Front national entre 2007 et le 1er février 2009, date de sa démission de cette instance ; il est également fondateur d’Égalité et Réconciliation en 2007. Cette affiliation historique au FN ne doit pas être présentée comme actuelle ni confondue avec l’une des deux UDR. Sources : Le Monde, 27 mars 2008 et 3 février 2009 ; Le Parisien, 21 octobre 2014.
 - **Idriss Aberkane** : ancien chroniqueur / éditorialiste au Point ; la contribution est explicitement datée comme passée et non présentée comme une fonction actuelle.
 - **Marie-France Garaud** : fondatrice et présidente de l’Institut international de géopolitique, selon les notices d’autorité Persée / IdRef et BnF.
 - **Florence Bergeaud-Blackler** : liens distincts vers le CNRS, le CERIF, et ses tribunes / contributions au Figaro et à Front Populaire. La participation éditoriale n’est pas assimilée à un emploi dans la rédaction.
@@ -177,3 +177,40 @@ Le travail a été appliqué à l’archive complète `Lys 2.0.zip` fournie ensu
 ### Limites conservées
 
 Les visuels de Charbel Lakisse et Hilaire Bouyé sont intégrés, mais leurs notices restent prudentes faute d’identification et de fonction corroborées dans les sources du dossier. Les mentions « Autriche » et « Ralliement des droites républicaines » ne sont pas transformées en entrées, car les visuels et éléments transmis ne permettent pas d’établir le nom exact ou la nature de l’organisation.
+
+
+## Complément V203 — repères idéologiques et définition de l’antisionisme (3 décembre 2026)
+
+### Règle éditoriale
+
+- Les bulles représentent des repères associés aux prises de position publiques, aux programmes et aux courants des partis ou mouvements auxquels une personnalité est publiquement rattachée. Elles ne constituent pas systématiquement des auto-descriptions.
+- Les étiquettes sont dédupliquées avant affichage. Pour les personnes qui ne revendiquent pas elles-mêmes cinq étiquettes, les repères complémentaires sont présentés comme des synthèses éditoriales de leurs prises de position publiques, et non comme des auto-descriptions. Les notes individuelles signalent cette distinction.
+- Les notions nouvelles disposent d’une définition dans le dictionnaire LYS : républicanisme, social-démocratie, centrisme, démocratie chrétienne, anticolonialisme, internationalisme, laïcisme, égalitarisme, révolutionnarisme, constitutionnalisme, individualisme, anticapitalisme, écoféminisme, social-écologie, fédéralisme européen, anticléricalisme, autoritarisme, libéralisme économique, progressisme, réalisme politique, multipolarisme, protectionnisme, assimilationnisme et antimondialisme.
+
+### Définition d’« Anti-sionisme »
+
+La définition du dictionnaire est désormais limitée à : « Position politique d’opposition au sionisme. Les motifs et les formes de cette opposition varient selon les courants et les contextes. » Elle ne contient plus de mention de l’antisémitisme.
+
+### Sources complémentaires consultées
+
+- La France Demain — « Notre positionnement politique » : principes revendiqués de souveraineté nationale, patriotisme républicain, justice sociale, responsabilité économique, humanisme, coopération européenne et autorité de l’État. https://www.lafrancedemain.fr/copie-de-nos-valeurs
+- L’Essor — « La nouvelle vie du capitaine Moreau, ex-officier de Gendarmerie et candidat à un siège de député », 2021 : Hervé Moreau se présente comme « gaulliste pur et dur » et de « droite républicaine ». https://lessor.org/societe/la-nouvelle-vie-du-capitaine-herve-moreau-ex-officier-de-gendarmerie-desormais-candidat-a-un-siege-de-depute/
+- L’Essor — « L’ex-capitaine de gendarmerie Hervé Moreau annonce qu’il crée un parti politique », 2025 : création du mouvement Notre Nation et positionnement de son fondateur. https://lessor.org/societe/lex-capitaine-de-gendarmerie-herve-moreau-annonce-quil-cree-un-parti-politique/
+- Reprenons le contrôle ! — « Franc-parler : Tom Benoît » : le portrait éditorial le présente expressément comme libéral et souverainiste. https://reprenonslecontrole.fr/franc-parler-tom-benoit/
+- Front Populaire — entretien avec Florence Bergeaud-Blackler : elle se décrit comme « plutôt souverainiste et libérale » et précise qu’aucun parti ne l’attire. https://florencebergeaudblackler.substack.com/p/florence-bergeaud-blackler-mes-theses
+- Emmanuel Todd — « Bons baisers de Russie » : auto-description comme « libéral de gauche », attaché à la démocratie libérale et à la pluralité des trajectoires culturelles. https://emmanueltodd.substack.com/p/bons-baisers-de-russie
+- Le JDD — entretien avec Marlène Schiappa : entretien sur le caractère progressiste du mouvement En Marche et ses valeurs. https://www.lejdd.fr/politique/marlene-schiappa-au-jdd-je-reflechis-presenter-ma-candidature-la-tete-den-marche-73046
+- La Bibliothèque nationale de France — notice bibliographique de *Comprendre l’Empire* d’Alain Soral : présentation et thèmes de l’ouvrage autour de la domination et de l’hégémonie. https://catalogue.bnf.fr/ark:/12148/cb42436216f
+- PolitiWiki — synthèse des prises de position publiquement recensées de Grégory Tabibian, dont son soutien exprimé à une transformation révolutionnaire. https://politiwiki.fr/wiki/Greg_Tabibian
+
+### Complément éditorial V203 — profils auparavant sous cinq repères
+
+- **Emmanuel Todd** : ajout de souverainisme, protectionnisme, anti-impérialisme et multipolarisme. Son auto-description de « libéral de gauche » est distinguée de ces repères de lecture. Sources : https://emmanueltodd.substack.com/p/souverainetes-nationales-et-divergence (Souverainetés nationales et divergence des populismes) ; https://emmanueltodd.substack.com/p/le-retour-de-la-question-allemande (Le retour de la question allemande).
+- **Florence Bergeaud-Blackler** : ajout de laïcisme, assimilationnisme et républicanisme à partir de ses propos sur la laïcité, l’assimilation, les frontières et la primauté de la démocratie sur la théocratie. Sources : https://www.jeunes-ihedn.org/2025/entretien-de-florence-bergeaud-blackler/ ; https://bergeaud.blackler.eu/biographie/.
+- **Tom Benoit** : ajout d’euroscepticisme, antimondialisme et protectionnisme à partir de ses critiques de la gouvernance européenne, ses appels à restaurer la souveraineté économique et ses analyses de la mondialisation. Sources : https://reprenonslecontrole.fr/franc-parler-tom-benoit/ ; https://cdn.francesoir.fr/videos-l-entretien-essentiel/tom-benoit-les-vrais-sujets-ne-sont-pas-abordes-par-les-candidats-aux ; https://www.youtube.com/watch?v=XXjAYxGP7v4.
+
+### Contrôles techniques
+
+- 124 profils idéologiques examinés ; les 124 disposent désormais d’au moins cinq repères distincts après déduplication. Les étiquettes complémentaires qui ne sont pas des auto-descriptions sont contextualisées dans les notes individuelles.
+- L’anti-sionisme a été défini séparément et aucune mention de l’antisémitisme n’apparaît dans sa définition.
+- JavaScript vérifié avec `node --check` ; script de compléments chargé après les données principales et les biographies (`ideologies-complements.js?v=203`).
