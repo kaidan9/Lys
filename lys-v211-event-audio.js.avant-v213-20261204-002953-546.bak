@@ -1,0 +1,205 @@
+﻿/* LYS V212 — lecteur audio du dossier Revolution francaise, volume initial 15 %. */
+(() => {
+  'use strict';
+  if (window.__LYS_V212_AUDIO__) return;
+  window.__LYS_V212_AUDIO__ = true;
+
+  const eventData = typeof D !== 'undefined' ? D['Révolution française'] : null;
+  if (!eventData || typeof eventData.deepDescriptionHtml !== 'string') {
+    console.error('LYS V212 : dossier Revolution francaise introuvable.');
+    return;
+  }
+
+  const marker = '<div class="rev-scene-topline">';
+  const widgetHtml = `
+    <div class="rev-audio-widget" data-rev-audio-widget>
+      <button class="rev-audio-toggle" type="button" aria-pressed="false" aria-label="Lancer la musique d’ambiance, volume 15 %">
+        <span class="rev-audio-glyph" aria-hidden="true">♫</span>
+        <span class="rev-audio-copy"><strong>Ambiance musicale</strong><small>Assassin’s Creed Unity · 15 %</small></span>
+        <span class="rev-audio-state" data-rev-audio-state>Écouter</span>
+      </button>
+      <audio data-rev-background-audio src="assets/audio/revolution-francaise-ambiance.mp3" preload="auto" loop playsinline></audio>
+    </div>`;
+
+  if (!eventData.deepDescriptionHtml.includes('data-rev-audio-widget')) {
+    if (!eventData.deepDescriptionHtml.includes(marker)) {
+      console.error('LYS V212 : emplacement du lecteur audio introuvable.');
+      return;
+    }
+    eventData.deepDescriptionHtml = eventData.deepDescriptionHtml.replace(marker, widgetHtml + marker);
+  }
+
+  const style = document.createElement('style');
+  style.id = 'lys-v212-event-audio-style';
+  style.textContent = `
+    #modal .reader.reader-revolution-mode .rev-audio-widget{
+      position:absolute!important;z-index:90!important;top:76px!important;right:clamp(20px,5vw,88px)!important;
+      max-width:min(310px,calc(100vw - 40px))!important;pointer-events:auto!important;
+      font-family:"DM Sans",sans-serif!important;
+    }
+    #modal .reader.reader-revolution-mode .rev-audio-toggle{
+      position:relative!important;z-index:91!important;pointer-events:auto!important;touch-action:manipulation!important;
+      display:flex!important;align-items:center!important;gap:11px!important;width:100%!important;min-height:54px!important;
+      padding:9px 13px!important;border:1px solid rgba(224,196,151,.36)!important;border-radius:13px!important;
+      color:#f5ead8!important;background:rgba(7,14,23,.82)!important;backdrop-filter:blur(14px)!important;
+      box-shadow:0 10px 28px rgba(0,0,0,.24)!important;cursor:pointer!important;text-align:left!important;
+      transition:background .2s ease,border-color .2s ease,transform .2s ease!important;
+    }
+    #modal .reader.reader-revolution-mode .rev-audio-toggle:hover{
+      background:rgba(19,31,45,.94)!important;border-color:rgba(231,199,148,.7)!important;transform:translateY(-1px)!important;
+    }
+    #modal .reader.reader-revolution-mode .rev-audio-toggle:focus-visible{outline:2px solid rgba(229,194,141,.9)!important;outline-offset:3px!important}
+    #modal .reader.reader-revolution-mode .rev-audio-glyph{
+      display:grid!important;place-items:center!important;flex:0 0 30px!important;width:30px!important;height:30px!important;
+      border:1px solid rgba(222,190,139,.45)!important;border-radius:50%!important;color:#e5c28d!important;font-size:19px!important;
+    }
+    #modal .reader.reader-revolution-mode .rev-audio-copy{display:flex!important;flex:1!important;min-width:0!important;flex-direction:column!important;gap:3px!important}
+    #modal .reader.reader-revolution-mode .rev-audio-copy strong{font-size:11px!important;line-height:1.2!important;font-weight:700!important;letter-spacing:.04em!important}
+    #modal .reader.reader-revolution-mode .rev-audio-copy small{color:rgba(240,226,204,.72)!important;font-size:9px!important;line-height:1.3!important}
+    #modal .reader.reader-revolution-mode .rev-audio-state{flex:0 0 auto!important;color:#e5c28d!important;font-size:9px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+    #modal .reader.reader-revolution-mode audio[data-rev-background-audio]{display:none!important}
+    @media(max-width:620px){
+      #modal .reader.reader-revolution-mode .rev-audio-widget{top:62px!important;right:14px!important;max-width:215px!important}
+      #modal .reader.reader-revolution-mode .rev-audio-toggle{min-height:46px!important;padding:7px 9px!important;gap:8px!important}
+      #modal .reader.reader-revolution-mode .rev-audio-glyph{width:26px!important;height:26px!important;flex-basis:26px!important}
+      #modal .reader.reader-revolution-mode .rev-audio-copy strong{font-size:10px!important}
+      #modal .reader.reader-revolution-mode .rev-audio-copy small{font-size:8px!important}
+    }
+    @media(prefers-reduced-motion:reduce){#modal .reader.reader-revolution-mode .rev-audio-toggle{transition:none!important}}
+  `;
+  document.head.appendChild(style);
+
+  const modal = document.getElementById('modal');
+  let currentAudio = null;
+  let currentButton = null;
+  let currentWidget = null;
+  const boundAudio = new WeakSet();
+
+  function paint(button, audio, blocked = false) {
+    if (!button || !audio) return;
+    const playing = !audio.paused && !audio.ended;
+    const label = button.querySelector('[data-rev-audio-state]');
+    button.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    button.setAttribute('aria-label', playing
+      ? 'Mettre en pause la musique d’ambiance, volume 15 %'
+      : 'Lancer la musique d’ambiance, volume 15 %');
+    if (label) label.textContent = playing ? 'Pause' : (blocked ? 'Cliquer pour écouter' : 'Écouter');
+  }
+
+  function prepare(widget) {
+    const audio = widget?.querySelector('[data-rev-background-audio]');
+    const button = widget?.querySelector('.rev-audio-toggle');
+    if (!audio || !button) return null;
+    currentWidget = widget;
+    currentAudio = audio;
+    currentButton = button;
+    audio.loop = true;
+    audio.volume = 0.15;
+    audio.preload = 'auto';
+    if (!boundAudio.has(audio)) {
+      boundAudio.add(audio);
+      audio.addEventListener('play', () => paint(button, audio));
+      audio.addEventListener('pause', () => paint(button, audio));
+      audio.addEventListener('ended', () => paint(button, audio));
+      audio.addEventListener('error', () => paint(button, audio, true));
+    }
+    paint(button, audio);
+    return { audio, button };
+  }
+
+  function stopAudio(reset = true) {
+    if (!currentAudio) return;
+    const audio = currentAudio;
+    const button = currentButton;
+    audio.pause();
+    if (reset) {
+      try { audio.currentTime = 0; } catch (_) { /* audio metadata not ready */ }
+    }
+    paint(button, audio);
+    currentAudio = null;
+    currentButton = null;
+    currentWidget = null;
+  }
+
+  function playAudio(widget) {
+    const refs = prepare(widget);
+    if (!refs) return;
+    refs.audio.volume = 0.15;
+    refs.audio.loop = true;
+    try {
+      const promise = refs.audio.play();
+      if (promise && typeof promise.then === 'function') {
+        promise.then(() => paint(refs.button, refs.audio)).catch(() => paint(refs.button, refs.audio, true));
+      }
+    } catch (error) {
+      paint(refs.button, refs.audio, true);
+      console.warn('LYS V212 : le navigateur attend un clic pour lire la musique.', error);
+    }
+  }
+
+  function getCurrentRevolutionWidget() {
+    if (!modal || modal.hidden || modal.getAttribute('aria-hidden') === 'true') return null;
+    const reader = modal.querySelector('.reader.reader-revolution-mode');
+    return reader?.querySelector('[data-rev-audio-widget]') || null;
+  }
+
+  // Un seul gestionnaire de clic centralise le bouton. Il est prioritaire sur les
+  // gestionnaires du lecteur et permet toujours de mettre en pause ou reprendre.
+  document.addEventListener('click', event => {
+    const button = event.target?.closest?.('#modal .reader.reader-revolution-mode .rev-audio-toggle');
+    if (!button) return;
+    const widget = button.closest('[data-rev-audio-widget]');
+    const refs = prepare(widget);
+    if (!refs) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+
+    if (!refs.audio.paused && !refs.audio.ended) {
+      refs.audio.pause();
+      paint(refs.button, refs.audio);
+      return;
+    }
+    refs.audio.volume = 0.15;
+    refs.audio.loop = true;
+    try {
+      const promise = refs.audio.play();
+      if (promise && typeof promise.then === 'function') {
+        promise.then(() => paint(refs.button, refs.audio)).catch(() => paint(refs.button, refs.audio, true));
+      }
+    } catch (error) {
+      paint(refs.button, refs.audio, true);
+      console.warn('LYS V212 : lecture a demarrer apres interaction.', error);
+    }
+  }, true);
+
+  // L'ouverture est appelee par le clic utilisateur sur l'evenement : la tentative
+  // de lecture reste dans le meme geste afin de respecter les regles du navigateur.
+  if (typeof openTopic === 'function' && !openTopic.__lysV212AudioWrapped) {
+    const originalOpenTopic = openTopic;
+    const wrappedOpenTopic = function () {
+      const result = originalOpenTopic.apply(this, arguments);
+      const widget = getCurrentRevolutionWidget();
+      if (widget) playAudio(widget);
+      else stopAudio(true);
+      return result;
+    };
+    wrappedOpenTopic.__lysV212AudioWrapped = true;
+    openTopic = wrappedOpenTopic;
+  }
+
+  if (modal) {
+    const closeObserver = new MutationObserver(() => {
+      if (modal.hidden || modal.getAttribute('aria-hidden') === 'true') stopAudio(true);
+    });
+    closeObserver.observe(modal, { attributes:true, attributeFilter:['hidden','aria-hidden'] });
+  }
+
+  document.addEventListener('click', event => {
+    if (event.target?.closest?.('#modal [data-close]')) stopAudio(true);
+  }, true);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && modal && !modal.hidden) stopAudio(true);
+  }, true);
+  window.addEventListener('pagehide', () => stopAudio(true));
+})();

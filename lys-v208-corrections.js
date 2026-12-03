@@ -294,6 +294,177 @@ body.lys-v208-revolution-open{
   display:none!important;width:0!important;height:0!important;
 }
 
+
+/* ===== LYS V212 · respiration typographique et transitions adoucies ===== */
+/* Couverture : les dates respirent davantage avant le titre et la ligne de contexte. */
+#modal .reader.reader-revolution-mode .rev-cover-copy{
+  width:min(1040px,88vw)!important;max-width:1040px!important;
+}
+#modal .reader.reader-revolution-mode .rev-cover-topline{
+  gap:15px clamp(28px,4vw,58px)!important;
+  margin:0 0 clamp(42px,6.5vh,76px)!important;
+  line-height:1.75!important;
+}
+#modal .reader.reader-revolution-mode .rev-cover-era{
+  display:block!important;width:max-content!important;max-width:100%!important;
+  margin:clamp(54px,8vh,94px) 0 clamp(34px,5.2vh,62px)!important;
+  padding:0!important;line-height:1.22!important;
+  font-size:clamp(38px,4.8vw,66px)!important;letter-spacing:.13em!important;
+}
+#modal .reader.reader-revolution-mode .rev-cover-era i{
+  display:inline-block!important;padding:0 clamp(13px,1.9vw,27px)!important;
+}
+#modal .reader.reader-revolution-mode .rev-cover h2{
+  margin:0 0 clamp(30px,4.2vh,46px)!important;
+  line-height:.98!important;
+}
+#modal .reader.reader-revolution-mode .rev-cover-deck{
+  margin:0 0 clamp(28px,4.2vh,44px)!important;
+  line-height:1.9!important;
+}
+#modal .reader.reader-revolution-mode .rev-cover-bottomline{
+  margin-top:clamp(10px,2vh,20px)!important;padding-top:clamp(20px,3vh,29px)!important;
+  gap:15px 28px!important;line-height:1.75!important;
+}
+
+/* Texte de contexte : on retire complètement le trait vertical bleu et son padding. */
+#modal .reader.reader-revolution-mode .rev-chapter-copy p.rev-chapter-context{
+  display:block!important;box-sizing:border-box!important;
+  margin:clamp(28px,3.8vh,42px) 0 0!important;
+  padding:17px 0 0!important;
+  border:0!important;border-left:0!important;border-inline-start:0!important;
+  border-top:1px solid rgba(207,178,132,.25)!important;
+  border-radius:0!important;background:none!important;background-image:none!important;
+  box-shadow:none!important;color:#d0c3ad!important;
+}
+#modal .reader.reader-revolution-mode .rev-chapter-copy p.rev-chapter-context::before,
+#modal .reader.reader-revolution-mode .rev-chapter-copy p.rev-chapter-context::after{
+  display:none!important;content:none!important;border:0!important;background:none!important;
+}
+
+/* Les encadrés de chapitre gardent leur transparence, mais leur contour se fond dans le fond. */
+#modal .reader.reader-revolution-mode .rev-scrollytelling .rev-chapter-copy{
+  box-sizing:border-box!important;
+  padding:clamp(22px,2.4vw,34px)!important;
+  border:1px solid transparent!important;border-radius:18px!important;
+  background:
+    linear-gradient(145deg,rgba(13,25,39,.32),rgba(7,15,26,.22)) padding-box,
+    linear-gradient(125deg,rgba(224,197,158,.14),rgba(224,197,158,.025) 32%,rgba(224,197,158,.085) 72%,rgba(224,197,158,.018)) border-box!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.15),0 0 24px rgba(190,158,115,.025)!important;
+  backdrop-filter:blur(7px)!important;
+  transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease!important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling .rev-chapter-copy:hover{
+  box-shadow:0 20px 52px rgba(0,0,0,.18),0 0 30px rgba(190,158,115,.045)!important;
+}
+/* Séparation horizontale en dégradé : aucun trait dur d'un bord à l'autre. */
+#modal .reader.reader-revolution-mode .rev-scrollytelling .rev-chapter:not(:first-child):not(:nth-child(5n)){
+  border-top:0!important;border-bottom:0!important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling .rev-chapter:not(:first-child):not(:nth-child(5n))::after{
+  content:""!important;position:absolute!important;z-index:2!important;
+  top:0!important;left:12%!important;width:76%!important;height:1px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(90deg,transparent 0%,rgba(215,190,154,.035) 18%,rgba(215,190,154,.16) 50%,rgba(215,190,154,.035) 82%,transparent 100%)!important;
+  opacity:.75!important;pointer-events:none!important;
+}
+@media(max-width:700px){
+  #modal .reader.reader-revolution-mode .rev-cover-topline{margin-bottom:38px!important;gap:12px 20px!important}
+  #modal .reader.reader-revolution-mode .rev-cover-era{margin:44px 0 29px!important;font-size:clamp(34px,9vw,48px)!important;letter-spacing:.09em!important}
+  #modal .reader.reader-revolution-mode .rev-cover-era i{padding:0 9px!important}
+  #modal .reader.reader-revolution-mode .rev-cover h2{line-height:1.02!important;margin-bottom:26px!important}
+  #modal .reader.reader-revolution-mode .rev-scrollytelling .rev-chapter-copy{padding:20px!important;border-radius:15px!important}
+}
+
+/* ===== LYS V213 · normalisation des chapitres multiples de cinq ===== */
+/* Anciennes règles de l'ancienne mise en page : elles créaient un panneau photo
+   pleine largeur. Le dossier V209 utilise maintenant une seule scène épinglée ;
+   les articles n'ont plus de figure locale. Tous les chapitres doivent donc
+   conserver exactement la même structure, y compris 05, 10, 15, 20, 25, etc. */
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n){
+  position:relative!important;isolation:isolate!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;max-width:none!important;min-height:100svh!important;height:auto!important;
+  box-sizing:border-box!important;margin:0!important;
+  padding:clamp(100px,16vh,180px) clamp(24px,8vw,145px)!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;background-image:none!important;box-shadow:none!important;
+  overflow:visible!important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n).is-reversed{
+  justify-content:flex-end!important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n)::after{
+  content:""!important;display:block!important;position:absolute!important;z-index:2!important;
+  top:0!important;left:12%!important;width:76%!important;height:1px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(90deg,transparent 0%,rgba(215,190,154,.025) 18%,rgba(215,190,154,.13) 50%,rgba(215,190,154,.025) 82%,transparent 100%)!important;
+  opacity:.72!important;pointer-events:none!important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n)::before{
+  content:attr(data-scene)!important;position:absolute!important;z-index:0!important;
+  top:6px!important;bottom:auto!important;left:-.025em!important;right:auto!important;inset:auto!important;
+  color:rgba(205,174,129,.055)!important;
+  font:500 clamp(105px,17vw,230px)/.8 "Cormorant Garamond",serif!important;
+  letter-spacing:-.08em!important;background:none!important;border:0!important;border-radius:0!important;
+  opacity:1!important;pointer-events:none!important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n) > .rev-chapter-copy{
+  position:relative!important;z-index:3!important;display:block!important;
+  width:min(780px,72vw)!important;max-width:780px!important;min-width:0!important;
+  margin:0!important;padding:clamp(22px,2.4vw,34px)!important;
+  border:1px solid transparent!important;border-radius:18px!important;
+  background:linear-gradient(145deg,rgba(13,25,39,.32),rgba(7,15,26,.22)) padding-box,
+             linear-gradient(125deg,rgba(224,197,158,.14),rgba(224,197,158,.025) 32%,rgba(224,197,158,.085) 72%,rgba(224,197,158,.018)) border-box!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.15),0 0 24px rgba(190,158,115,.025)!important;
+  backdrop-filter:blur(7px)!important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n).is-reversed > .rev-chapter-copy{
+  margin-left:auto!important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n) .rev-chapter-copy h4{
+  max-width:780px!important;margin:0 0 25px!important;color:#fff4e5!important;
+  font:500 clamp(44px,5.1vw,78px)/.92 "Cormorant Garamond",serif!important;
+  letter-spacing:-.025em!important;text-shadow:0 4px 24px rgba(0,0,0,.55)!important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n) .rev-chapter-copy p{
+  max-width:760px!important;margin:0 0 16px!important;color:#f0ede7!important;
+  font:400 clamp(15px,1.12vw,18px)/1.85 "DM Sans",sans-serif!important;text-shadow:0 2px 12px rgba(0,0,0,.84)!important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n) .rev-chapter-copy p.rev-chapter-context{
+  max-width:700px!important;margin:26px 0 0!important;padding:17px 0 0!important;
+  border:0!important;border-top:1px solid rgba(207,178,132,.25)!important;
+  color:#d0c3ad!important;font-size:13px!important;line-height:1.8!important;
+  background:none!important;box-shadow:none!important;
+}
+#modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n) .rev-chapter-figure{
+  display:none!important;
+}
+@media(max-width:900px){
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n){
+    display:flex!important;min-height:100svh!important;height:auto!important;margin:0!important;
+    padding:clamp(92px,14vh,150px) clamp(22px,6vw,48px)!important;
+  }
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n) > .rev-chapter-copy{
+    width:min(780px,88vw)!important;max-width:780px!important;padding:20px!important;
+  }
+}
+@media(max-width:600px){
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n){
+    min-height:100svh!important;margin:0!important;padding:88px 18px 96px!important;border-radius:0!important;
+  }
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n) > .rev-chapter-copy{
+    width:100%!important;max-width:100%!important;padding:20px!important;border-radius:15px!important;
+  }
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n) .rev-chapter-copy h4{
+    font-size:36px!important;line-height:1.02!important;
+  }
+  #modal .reader.reader-revolution-mode .rev-scrollytelling.is-scrolly-ready .rev-chapters > .rev-chapter:nth-child(5n) .rev-chapter-copy p{
+    font-size:11px!important;line-height:1.85!important;
+  }
+}
+
+
 `;
 
   function installStyle(){
