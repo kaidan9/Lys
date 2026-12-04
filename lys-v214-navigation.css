@@ -1,0 +1,231 @@
+/* LYS V214 — Navigation moderne, claire et lumineuse au survol.
+   Cette feuille est chargee apres style.css pour neutraliser les anciens effets superposes. */
+
+@property --lys-v214-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Barre superieure : composition sobre, sans grande capsule autour des rubriques. */
+header {
+  gap: clamp(12px, 1.2vw, 22px) !important;
+}
+
+header nav {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  gap: clamp(4px, .42vw, 8px) !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  scrollbar-width: none !important;
+  overscroll-behavior-x: contain !important;
+}
+header nav::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Les rubriques deviennent des onglets compacts, plus plats et plus raffinés. */
+header nav a {
+  position: relative !important;
+  z-index: 0 !important;
+  isolation: isolate !important;
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  min-height: 40px !important;
+  height: 40px !important;
+  padding: 0 clamp(10px, .78vw, 15px) !important;
+  border: 1px solid rgba(133, 164, 194, .20) !important;
+  border-radius: 11px !important;
+  color: #b9c8d7 !important;
+  background: linear-gradient(180deg, rgba(20, 34, 50, .78), rgba(11, 23, 36, .72)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 2px 8px rgba(0,0,0,.10) !important;
+  font: 600 clamp(9px, .56vw, 10.5px)/1 "DM Sans", sans-serif !important;
+  letter-spacing: .025em !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  transform: translateY(0) !important;
+  transition: color .22s ease, background .22s ease, border-color .22s ease,
+    box-shadow .22s ease, transform .22s ease !important;
+}
+
+/* Le halo orbital est porte par la bordure elle-meme : aucune superposition de pseudo-elements. */
+header nav a {
+  border: 1px solid rgba(133, 164, 194, .20) !important;
+  background: linear-gradient(180deg, rgba(20, 34, 50, .92), rgba(11, 23, 36, .90)) padding-box,
+    linear-gradient(135deg, rgba(133, 164, 194, .24), rgba(133, 164, 194, .10)) border-box !important;
+  background-clip: padding-box, border-box !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 2px 8px rgba(0,0,0,.10) !important;
+}
+header nav a::before,
+header nav a::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+}
+
+header nav a:hover,
+header nav a:focus-visible {
+  z-index: 2 !important;
+  color: #fff1d2 !important;
+  border-width: 2px !important;
+  border-color: transparent !important;
+  background: linear-gradient(145deg, rgba(47, 51, 47, .98), rgba(15, 39, 57, .98)) padding-box,
+    conic-gradient(from var(--lys-v214-angle),
+      transparent 0deg 252deg,
+      rgba(198, 157, 96, .28) 268deg,
+      rgba(221, 185, 125, 1) 294deg,
+      rgba(255, 247, 226, 1) 312deg,
+      rgba(126, 190, 220, 1) 331deg,
+      rgba(126, 190, 220, .30) 348deg,
+      transparent 359deg 360deg
+    ) border-box !important;
+  background-clip: padding-box, border-box !important;
+  box-shadow: 0 0 0 1px rgba(203, 164, 102, .07),
+    0 5px 16px rgba(0,0,0,.20),
+    0 0 16px rgba(197, 155, 91, .20),
+    0 0 7px rgba(126, 190, 220, .10),
+    inset 0 1px 0 rgba(255,255,255,.075) !important;
+  transform: translateY(-1px) !important;
+  animation: lysV214BorderTurn 2.45s linear infinite !important;
+  outline: none !important;
+}
+@keyframes lysV214BorderTurn {
+  to { --lys-v214-angle: 360deg; }
+}
+
+/* Rubrique active : dorure mate, sans halo parasite. */
+header nav a[aria-current="page"] {
+  z-index: 1 !important;
+  color: #211b12 !important;
+  border-color: rgba(222, 194, 139, .95) !important;
+  background: linear-gradient(140deg, #e4cc99 0%, #d2ae70 56%, #bd9254 100%) padding-box,
+    linear-gradient(140deg, #f0d9a7, #bd9254) border-box !important;
+  background-clip: padding-box, border-box !important;
+  box-shadow: 0 3px 12px rgba(181, 138, 75, .17),
+    inset 0 1px 0 rgba(255,255,255,.48),
+    inset 0 -1px 0 rgba(95,65,28,.10) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.18) !important;
+  animation: none !important;
+}
+header nav a[aria-current="page"]:hover,
+header nav a[aria-current="page"]:focus-visible {
+  border-width: 2px !important;
+  border-color: transparent !important;
+  background: linear-gradient(140deg, #e4cc99 0%, #d2ae70 56%, #bd9254 100%) padding-box,
+    conic-gradient(from var(--lys-v214-angle), transparent 0deg 252deg,
+      rgba(198,157,96,.28) 268deg, rgba(221,185,125,1) 294deg,
+      rgba(255,247,226,1) 312deg, rgba(126,190,220,1) 331deg,
+      rgba(126,190,220,.30) 348deg, transparent 359deg 360deg) border-box !important;
+  background-clip: padding-box, border-box !important;
+  animation: lysV214BorderTurn 2.45s linear infinite !important;
+}
+header nav a[href="#don"] { color: #e1c58d !important; }
+header nav a[href="#don"][aria-current="page"] { color: #211b12 !important; }
+
+/* Mode clair. */
+body.light-mode header nav { background: transparent !important; }
+body.light-mode header nav a {
+  color: #526158 !important;
+  border-color: rgba(65, 81, 70, .16) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(244,245,239,.86)) padding-box,
+    linear-gradient(135deg, rgba(65,81,70,.18), rgba(65,81,70,.08)) border-box !important;
+  background-clip: padding-box, border-box !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.92), 0 2px 8px rgba(35,45,38,.045) !important;
+}
+body.light-mode header nav a:hover,
+body.light-mode header nav a:focus-visible {
+  color: #352b1d !important;
+  border-color: transparent !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.99), rgba(241,232,210,.94)) padding-box,
+    conic-gradient(from var(--lys-v214-angle), transparent 0deg 270deg,
+      rgba(198,157,96,.20) 286deg, rgba(176,132,71,.94) 310deg,
+      rgba(255,246,224,1) 326deg, rgba(126,190,220,.76) 343deg,
+      transparent 359deg 360deg) border-box !important;
+  background-clip: padding-box, border-box !important;
+  box-shadow: 0 5px 14px rgba(40,47,38,.08), 0 0 12px rgba(181,138,75,.09) !important;
+}
+body.light-mode header nav a[aria-current="page"] {
+  color: #211b12 !important;
+  border-color: #c6a36a !important;
+  background: linear-gradient(140deg, #ead7aa, #c9a66c) padding-box,
+    linear-gradient(140deg, #e7cd99, #c09a5e) border-box !important;
+  background-clip: padding-box, border-box !important;
+  animation: none !important;
+}
+
+/* Ecrans intermédiaires : navigation scrollable sans ecraser les libelles. */
+@media (min-width: 801px) and (max-width: 1250px) {
+  header { gap: 10px !important; padding-left: 22px !important; padding-right: 22px !important; }
+  header nav { justify-content: flex-start !important; gap: 4px !important; }
+  header nav a { min-height: 38px !important; height: 38px !important; padding: 0 9px !important; font-size: 9px !important; }
+  .header-search { width: 174px !important; }
+}
+
+/* Mobile : onglets horizontaux, avec une zone tactile confortable. */
+@media (max-width: 800px) {
+  header nav {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    padding: 2px 1px !important;
+  }
+  header nav a {
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 0 12px !important;
+    border-radius: 10px !important;
+    font-size: 10px !important;
+  }
+}
+
+@media (hover: none) {
+  header nav a::before { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  header nav a, header nav a::before { transition: none !important; animation: none !important; }
+  header nav a:hover, header nav a:focus-visible { transform: none !important; }
+}
+
+/* V214 final override : la bordure animee utilise les fonds empiles, pas de pseudo-elements. */
+header nav a::before, header nav a::after { content: none !important; display: none !important; animation: none !important; }
+@media (hover: none) { header nav a { animation: none !important; } }
+/* Desactive explicitement les anciennes animations de pseudo-elements (regles historiques plus specifiques). */
+header nav a:hover::before,
+header nav a:focus-visible::before,
+header nav a:hover::after,
+header nav a:focus-visible::after,
+header nav a[aria-current="page"]::before,
+header nav a[aria-current="page"]::after {
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  animation: none !important;
+}

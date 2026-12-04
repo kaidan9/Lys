@@ -1,0 +1,19 @@
+/* LYS V215 — retire le masque horizontal superpose au halo sur grand ecran.
+   Aucun changement des boutons, couleurs, dimensions ou de l'animation V214. */
+@media (min-width: 1400px) {
+  header {
+    overflow: visible !important;
+  }
+  header nav {
+    overflow: visible !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    clip-path: none !important;
+    contain: none !important;
+  }
+  header nav a,
+  header nav a:hover,
+  header nav a:focus-visible {
+    overflow: visible !important;
+  }
+}

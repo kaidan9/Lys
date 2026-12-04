@@ -1,0 +1,34 @@
+LYS V215 - DEGAGEMENT DU HALO DE NAVIGATION
+===========================================
+
+Cette mise a jour corrige uniquement le masque qui coupait le halo V214 au bord
+superieur de la navigation sur grand ecran.
+
+CE QUI CHANGE
+-------------
+- Le conteneur de navigation et l'en-tete autorisent le halo a depasser librement
+  au-dessus et au-dessous des boutons sur les ecrans larges (1400 px et plus).
+- Le contour anime V214 est conserve tel quel.
+- Les boutons, leur taille, les espacements, la couleur doree de la rubrique active,
+  les couleurs et la vitesse du halo restent inchanges.
+- Le comportement defilant horizontal sur tablette et mobile reste inchange.
+
+INSTALLATION
+------------
+1. Fais une sauvegarde de ton dossier LYS.
+2. Extrais le dossier INSTALLATION_V215 a la racine du site, a cote de index.html.
+3. Lance INSTALLER_V215.bat.
+4. Publie index.html et lys-v215-nav-glow-clearance.css avec GitHub Desktop.
+5. Recharge le site avec Ctrl + F5.
+
+SAUVEGARDE
+----------
+Une copie horodatee de index.html est creee avant modification.
+L'installation exige la presence de la feuille V214 et ajoute une seule reference V215.
+
+CONTROLE
+--------
+Le rendu a ete teste sous Chromium sur grand ecran et mobile.
+Sur grand ecran, les deux axes de debordement du conteneur sont visibles afin que
+le contour lumineux ne soit plus coupe par le haut de la navigation.
+Sur mobile, le comportement horizontal de V214 est conserve.
