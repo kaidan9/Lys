@@ -1,0 +1,27 @@
+LYS V226 — Correctif d’alignement des bulles « Croyances »
+
+MODIFICATIONS VISUELLES
+- Les pictogrammes de croyance et leurs libellés sont désormais alignés horizontalement et centrés verticalement dans toutes les fiches politiques.
+- La correction cible les styles de la bulle « CROYANCES » et neutralise les règles génériques qui forçaient les textes sous les pictogrammes.
+
+PERSONNALITÉS
+- Emmanuel Macron conserve la mention « Agnostique » et reçoit en complément le pictogramme de franc-maçonnerie, accompagné du libellé « Franc-maçonnerie ».
+- Jacques Attali conserve « Judaïsme » ; son pictogramme complémentaire est accompagné du libellé « Invité pour conférence ».
+- Bernard-Henri Lévy reste inchangé : « Judaïsme » et pictogramme complémentaire accompagné de « Invitation pour conférence ».
+
+INSTALLATION
+Version complète : extraire l’archive dans un nouveau dossier et ouvrir index.html.
+Correctif seul :
+1. Faire une sauvegarde du dossier LYS.
+2. Remplacer index.html et style.css.
+3. Remplacer croyances-complements.js.
+4. Fusionner le dossier assets/croyances avec celui du site.
+5. Recharger le site en vidant le cache du navigateur (Ctrl+F5 ou équivalent).
+
+Le fichier script.js n’a pas été modifié dans cette version et n’a pas besoin d’être remplacé.
+
+VÉRIFICATIONS
+- Syntaxe JavaScript vérifiée avec Node.js.
+- Intégrité des archives ZIP vérifiée.
+- Les fichiers du correctif incluent index.html, style.css, croyances-complements.js, le présent LISEZ-MOI et les pictogrammes de croyance.
+- Le rendu visuel complet dans un navigateur n’a pas pu être testé dans cet environnement.

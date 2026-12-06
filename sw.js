@@ -1,4 +1,4 @@
-const CACHE="lys-v200-definition-navigation-and-eu-ideology-tags";
+const CACHE="lys-v223-croyances-biographies";
 self.addEventListener("install",event=>self.skipWaiting());
 self.addEventListener("activate",event=>event.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",event=>{if(event.request.method!=="GET")return;event.respondWith(fetch(event.request).catch(()=>caches.match(event.request))) });

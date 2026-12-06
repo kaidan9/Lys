@@ -1,0 +1,18 @@
+LYS V227 — complément des bulles « Croyances »
+
+Ce correctif ajoute les indications communiquées par le propriétaire du site dans la bulle Croyances.
+Il ne modifie pas les textes, dates, unions, formations, fonctions, mandats ou autres données biographiques.
+
+Fichiers à remplacer / ajouter à la racine du site :
+- index.html
+- croyances-complements.js
+- assets/croyances/bouddhisme.png (fourni pour le pictogramme bouddhiste)
+
+Le paramètre de cache du script est passé à v=7. Après installation, effectuer un rechargement forcé (Ctrl+F5).
+
+Correspondances de noms avec les fiches du site :
+- « Claude Cahours » est rattaché à « Claude Pompidou (née Cahour) ».
+- « Daniel Mitterrand » est rattaché à « Danielle Mitterrand (née Gouze) ».
+- « Anne Mone Giscard d’Estaing » est rattaché à « Anne-Aymone Giscard d’Estaing ».
+- « Marie-France Garreau » est rattaché à « Marie-France Garaud ».
+- « Greg Tabibian » est rattaché à « Grégory Tabibian ».
