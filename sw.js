@@ -1,4 +1,4 @@
-const CACHE="lys-v233-classements";
+const CACHE="lys-v234-tierlist-images";
 self.addEventListener("install",event=>self.skipWaiting());
 self.addEventListener("activate",event=>event.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",event=>{if(event.request.method!=="GET")return;event.respondWith(fetch(event.request).catch(()=>caches.match(event.request))) });

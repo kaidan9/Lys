@@ -17024,3 +17024,75 @@ body.light-mode #modal .reader .reader-media-affiliation-link span{color:#53677d
   .rankings-section .tier-items.is-extra-dense .rank-item,.rankings-section .ranking-items-source.is-extra-dense .rank-item{width:78px!important;min-height:80px!important;}
   .rankings-section .tier-items.is-extra-dense .rank-item img,.rankings-section .ranking-items-source.is-extra-dense .rank-item img{width:60px!important;height:45px!important;}
 }
+
+
+/* V234 — classement en images carrées uniquement.
+   Le recadrage est visuel et local à #classements : les portraits d'origine restent intacts. */
+#classements .rank-item{
+  box-sizing:border-box!important;
+  position:relative!important;
+  display:block!important;
+  flex:0 0 124px!important;
+  width:124px!important;
+  height:124px!important;
+  min-width:124px!important;
+  min-height:124px!important;
+  max-width:124px!important;
+  max-height:124px!important;
+  aspect-ratio:1 / 1!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  border-radius:12px!important;
+  background:rgba(8,14,24,.92)!important;
+  box-shadow:0 7px 16px rgba(0,0,0,.2)!important;
+  line-height:0!important;
+}
+#classements .rank-item>img{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  aspect-ratio:1 / 1!important;
+  object-fit:cover!important;
+  object-position:center 35%!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:inherit!important;
+  background:rgba(255,255,255,.035)!important;
+}
+#classements .rank-item[data-kind="partis"]>img,
+#classements .rank-item[data-kind="medias"]>img{
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:9px!important;
+  background:rgba(255,255,255,.055)!important;
+}
+#classements .rank-item-name,
+#classements .rank-item-type{display:none!important;}
+#classements .rank-item:hover{transform:translateY(-2px)!important;border-color:rgba(224,191,124,.58)!important;}
+#classements .rank-item.is-rank-selected{outline:3px solid rgba(230,193,111,.98)!important;outline-offset:3px!important;}
+#classements .tier-items.is-dense .rank-item,
+#classements .ranking-items-source.is-dense .rank-item{
+  flex-basis:100px!important;width:100px!important;height:100px!important;min-width:100px!important;min-height:100px!important;max-width:100px!important;max-height:100px!important;
+}
+#classements .tier-items.is-extra-dense .rank-item,
+#classements .ranking-items-source.is-extra-dense .rank-item{
+  flex-basis:82px!important;width:82px!important;height:82px!important;min-width:82px!important;min-height:82px!important;max-width:82px!important;max-height:82px!important;
+}
+@media(max-width:900px){
+  #classements .rank-item{flex-basis:110px!important;width:110px!important;height:110px!important;min-width:110px!important;min-height:110px!important;max-width:110px!important;max-height:110px!important;}
+  #classements .tier-items.is-dense .rank-item,#classements .ranking-items-source.is-dense .rank-item{flex-basis:92px!important;width:92px!important;height:92px!important;min-width:92px!important;min-height:92px!important;max-width:92px!important;max-height:92px!important;}
+  #classements .tier-items.is-extra-dense .rank-item,#classements .ranking-items-source.is-extra-dense .rank-item{flex-basis:76px!important;width:76px!important;height:76px!important;min-width:76px!important;min-height:76px!important;max-width:76px!important;max-height:76px!important;}
+}
+@media(max-width:620px){
+  #classements .rank-item{flex-basis:92px!important;width:92px!important;height:92px!important;min-width:92px!important;min-height:92px!important;max-width:92px!important;max-height:92px!important;}
+  #classements .tier-items.is-dense .rank-item,#classements .ranking-items-source.is-dense .rank-item{flex-basis:78px!important;width:78px!important;height:78px!important;min-width:78px!important;min-height:78px!important;max-width:78px!important;max-height:78px!important;}
+  #classements .tier-items.is-extra-dense .rank-item,#classements .ranking-items-source.is-extra-dense .rank-item{flex-basis:66px!important;width:66px!important;height:66px!important;min-width:66px!important;min-height:66px!important;max-width:66px!important;max-height:66px!important;}
+}

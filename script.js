@@ -5469,8 +5469,8 @@ function hashString(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.c
     const count=zone.querySelectorAll('.rank-item').length;
     if(!count){zone.classList.toggle('is-dense',false);zone.classList.toggle('is-extra-dense',false);return;}
     const viewport=window.innerWidth||1200;
-    const baseWidth=viewport<=620?108:(viewport<=900?122:132);
-    const denseWidth=viewport<=620?88:(viewport<=900?98:106);
+    const baseWidth=viewport<=620?92:(viewport<=900?110:124);
+    const denseWidth=viewport<=620?78:(viewport<=900?92:100);
     const gap=10;
     const width=zone.clientWidth||900;
     const baseColumns=Math.max(1,Math.floor((width+gap)/(baseWidth+gap)));
@@ -5484,11 +5484,17 @@ function hashString(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.c
     updateZoneDensity(source);
   }
   function makeItem(item){
-    const b=document.createElement('button'); b.type='button'; b.className='rank-item'; b.draggable=true; b.dataset.rankId=item.id; b.dataset.kind=item.kind; b.title=`${item.name} — ${item.type}`; b.setAttribute('aria-label',`Classer ${item.name}`);
-    const im=document.createElement('img'); im.src=item.src; im.alt=item.name; im.loading='lazy';
-    const name=document.createElement('span'); name.className='rank-item-name'; name.textContent=item.name;
-    const typ=document.createElement('span'); typ.className='rank-item-type'; typ.textContent=item.type;
-    b.append(im,name,typ); return b;
+    // Dans le classement, chaque élément est uniquement un portrait/logo carré.
+    // Le nom reste dans les attributs accessibles, jamais sous l'image ni en infobulle.
+    const b=document.createElement('button');
+    b.type='button'; b.className='rank-item'; b.draggable=true;
+    b.dataset.rankId=item.id; b.dataset.kind=item.kind;
+    b.dataset.rankName=item.name; b.dataset.rankType=item.type;
+    b.setAttribute('aria-label',`Classer ${item.name} — ${item.type}`);
+    const im=document.createElement('img');
+    im.src=item.src; im.alt=''; im.loading='eager'; im.decoding='async';
+    b.append(im);
+    return b;
   }
   function render(key){
     selectedRankItem=null;
@@ -5584,37 +5590,36 @@ function hashString(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.c
     r=Math.min(r,w/2,h/2);
     ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
   }
-  document.getElementById('rankExport')?.addEventListener('click',()=>{
+  document.getElementById('rankExport')?.addEventListener('click',async()=>{
     const key=activeKey();
     const title={partis:'Partis politiques',personnalites:'Personnalités politiques',rois:'Rois',medias:'Médias',presidents:'Présidents'}[key]||key;
     const W=2400;
     const colors={S:'#2879d5',Superbe:'#47af62',Japprouve:'#e4c447',Indifferent:'#df8a35',Desapprouve:'#d84c4c',Impossible:'#7c4bd8',Inconnu:'#e49ad7'};
-    const labels={S:'S',Superbe:'Superbe',Japprouve:"J’approuve",Indifferent:'Indifférent',Desapprouve:'Désapprouve',Impossible:'Impossible',Inconnu:'Inconnu'};
+    const labels={S:'S',Superbe:'Superbe',Japprouve:'J’approuve',Indifferent:'Indifférent',Desapprouve:'Désapprouve',Impossible:'Impossible',Inconnu:'Inconnu'};
     const x0=60,y0=150,labelW=250,totalW=W-120,rightEdge=W-58;
     const startX=x0+labelW+18;
     const sizes=[
-      {w:170,h:145,imgW:110,imgH:82,font:15,gap:10},
-      {w:145,h:124,imgW:94,imgH:70,font:13,gap:9},
-      {w:122,h:106,imgW:78,imgH:58,font:11.5,gap:8},
-      {w:104,h:94,imgW:64,imgH:48,font:10,gap:7}
+      {size:168,gap:12},
+      {size:146,gap:10},
+      {size:126,gap:9},
+      {size:108,gap:8}
     ];
     const layouts=tiers.map(tier=>{
       const nodes=[...(panel.querySelector(`.tier-items[data-drop-tier="${tier}"]`)?.querySelectorAll('.rank-item')||[])];
       let sizeIndex=0;
       const measure=()=>{
         const s=sizes[sizeIndex];
-        const columns=Math.max(1,Math.floor((rightEdge-startX+s.gap)/(s.w+s.gap)));
+        const columns=Math.max(1,Math.floor((rightEdge-startX+s.gap)/(s.size+s.gap)));
         const rows=nodes.length?Math.ceil(nodes.length/columns):0;
         return {s,columns,rows};
       };
       let measured=measure();
-      // Si les cartes déborderaient sur une deuxième ligne, on réduit d'abord
-      // légèrement leur taille. Pour trois lignes ou plus, on compacte encore.
+      // On conserve de grands carrés lorsque c'est possible, puis on compacte les rangées chargées.
       if(measured.rows>1 && sizeIndex<sizes.length-1){sizeIndex=1;measured=measure();}
       while(measured.rows>2 && sizeIndex<sizes.length-1){sizeIndex++;measured=measure();}
       const {s,columns,rows}=measured;
-      const rowH=Math.max(188, rows?16+rows*s.h+(rows-1)*s.gap+18:188);
-      return {tier,nodes,size:s,columns,rows,rowH};
+      const rowH=Math.max(188,rows?16+rows*s.size+(rows-1)*s.gap+18:188);
+      return {tier,nodes,size:s.size,gap:s.gap,columns,rows,rowH};
     });
     const gapY=10;
     const totalRowsHeight=layouts.reduce((sum,item)=>sum+item.rowH,0)+gapY*(layouts.length-1);
@@ -5626,9 +5631,18 @@ function hashString(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.c
     ctx.fillStyle='#f5efe4';ctx.font='600 54px Georgia,serif';ctx.fillText('LYS — '+title,70,82);
     ctx.fillStyle='#9ca8b7';ctx.font='500 22px Arial,sans-serif';ctx.fillText('Classement personnel',72,118);
     const roundRect=(x,y,w,h,r)=>{ctx.beginPath();r=Math.min(r,w/2,h/2);ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();};
+    // Attendre le chargement des portraits des niveaux, y compris ceux hors écran.
+    const allTierNodes=layouts.flatMap(layout=>layout.nodes);
+    await Promise.all(allTierNodes.map(node=>{
+      const img=node.querySelector('img');
+      if(!img) return Promise.resolve();
+      if(img.complete && img.naturalWidth) return Promise.resolve();
+      if(typeof img.decode==='function') return img.decode().catch(()=>{});
+      return new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});});
+    }));
     let y=y0;
     layouts.forEach(layout=>{
-      const {tier,nodes,size,columns,rowH}=layout;
+      const {tier,nodes,size,gap,columns,rowH}=layout;
       ctx.fillStyle='rgba(255,255,255,.035)';roundRect(x0,y,totalW,rowH,18);ctx.fill();
       ctx.fillStyle=colors[tier];roundRect(x0,y,labelW,rowH,18);ctx.fill();ctx.fillRect(x0+labelW-10,y,10,rowH);
       ctx.fillStyle=(tier==='Desapprouve'||tier==='Impossible')?'#fff':'#09101a';ctx.font='700 27px Arial,sans-serif';ctx.fillText(labels[tier],x0+22,y+48);
@@ -5636,41 +5650,43 @@ function hashString(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.c
       nodes.forEach((node,index)=>{
         const col=index%columns;
         const row=Math.floor(index/columns);
-        const x=startX+col*(size.w+size.gap);
-        const yy=y+16+row*(size.h+size.gap);
-        const cardW=size.w,cardH=size.h;
-        ctx.fillStyle='rgba(4,9,17,.82)';roundRect(x,yy,cardW,cardH,Math.max(10,Math.round(cardW*.09)));ctx.fill();
+        const x=startX+col*(size+gap);
+        const yy=y+16+row*(size+gap);
+        const radius=Math.max(8,Math.round(size*.075));
         const img=node.querySelector('img');
-        const src=img?.currentSrc||img?.src||'';
-        const boxW=size.imgW,boxH=size.imgH;
-        let imageDrawn=false;
-        if(img?.complete && img.naturalWidth){
-          try{
-            const u=new URL(src,location.href);
-            if(u.origin===location.origin){
-              const ratio=Math.min(boxW/img.naturalWidth,boxH/img.naturalHeight);
-              const iw=img.naturalWidth*ratio,ih=img.naturalHeight*ratio;
-              ctx.drawImage(img,x+(cardW-iw)/2,yy+7+(boxH-ih)/2,iw,ih);imageDrawn=true;
-            }
-          }catch(e){}
+        const kind=node.dataset.kind||'';
+        // Le cadre est carré. Les portraits sont recadrés au centre ; logos et médias restent entiers.
+        ctx.save();
+        roundRect(x,yy,size,size,radius);ctx.clip();
+        ctx.fillStyle='rgba(255,255,255,.07)';ctx.fillRect(x,yy,size,size);
+        let sameOrigin=false;
+        try{sameOrigin=!!img && new URL(img.currentSrc||img.src,location.href).origin===location.origin;}catch(e){}
+        if(img?.complete && img.naturalWidth && sameOrigin){
+          const nw=img.naturalWidth,nh=img.naturalHeight;
+          if(kind==='partis'||kind==='medias'){
+            const ratio=Math.min((size-18)/nw,(size-18)/nh);
+            const dw=nw*ratio,dh=nh*ratio;
+            ctx.drawImage(img,x+(size-dw)/2,yy+(size-dh)/2,dw,dh);
+          }else{
+            const side=Math.min(nw,nh);
+            const sx=(nw-side)/2;
+            const sy=(nh-side)*.35;
+            ctx.drawImage(img,sx,sy,side,side,x,yy,size,size);
+          }
+        }else{
+          // Remplacement neutre sans nom ni initiale si une image est absente.
+          const cx=x+size/2, headY=yy+size*.37, headR=size*.12;
+          ctx.fillStyle='rgba(190,205,220,.34)';
+          ctx.beginPath();ctx.arc(cx,headY,headR,0,Math.PI*2);ctx.fill();
+          ctx.beginPath();ctx.ellipse(cx,yy+size*.83,size*.27,size*.23,0,Math.PI,0);ctx.fill();
         }
-        if(!imageDrawn){
-          const personName=node.querySelector('.rank-item-name')?.textContent?.trim()||node.textContent.trim();
-          const initial=(personName.match(/[A-Za-zÀ-ÖØ-öø-ÿ]/)||['?'])[0].toUpperCase();
-          ctx.fillStyle='rgba(181,138,75,.16)';roundRect(x+(cardW-boxW)/2,yy+7,boxW,boxH,Math.min(14,cardW*.08));ctx.fill();
-          ctx.fillStyle='#d8b77a';ctx.font=`600 ${Math.max(24,Math.round(boxH*.48))}px Georgia,serif`;ctx.textAlign='center';ctx.fillText(initial,x+cardW/2,yy+7+boxH*.67);ctx.textAlign='start';
-        }
-        const name=node.querySelector('.rank-item-name')?.textContent?.trim()||node.textContent.trim();
-        ctx.fillStyle='#eef2f6';ctx.font=`700 ${size.font}px Arial,sans-serif`;
-        let displayName=name;
-        while(displayName.length>5 && ctx.measureText(displayName).width>cardW-16) displayName=displayName.slice(0,-2)+'…';
-        ctx.fillText(displayName,x+8,yy+cardH-25);
-        ctx.fillStyle='#9aa6b5';ctx.font=`500 ${Math.max(8,size.font*.67)}px Arial,sans-serif`;
-        ctx.fillText((node.querySelector('.rank-item-type')?.textContent||'').slice(0,26),x+8,yy+cardH-10);
+        ctx.restore();
+        ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=2;
+        roundRect(x,yy,size,size,radius);ctx.stroke();
       });
       y+=rowH+gapY;
     });
-    let dataUrl;try{dataUrl=canvas.toDataURL('image/png');}catch(e){alert('Impossible de générer le PNG sur ce navigateur. Réessayez après le chargement complet des épingles.');return;}
+    let dataUrl;try{dataUrl=canvas.toDataURL('image/png');}catch(e){alert('Impossible de générer le PNG sur ce navigateur. Réessayez après le chargement complet des images.');return;}
     const a=document.createElement('a');a.href=dataUrl;a.download=`LYS-classement-${key}.png`;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
   });
 
@@ -5717,7 +5733,7 @@ function hashString(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.c
       if(selected===item){hideQuick();return;}
       selected?.classList.remove('is-rank-selected');
       selected=item; item.classList.add('is-rank-selected');
-      if(quick){quick.hidden=false; if(quickName) quickName.textContent=`Classer : ${item.title.split(' — ')[0]}`;}
+      if(quick){quick.hidden=false; if(quickName) quickName.textContent=`Classer : ${item.dataset.rankName||item.getAttribute('aria-label')||'élément'}`;}
       return;
     }
     const button=e.target.closest('[data-quick-tier]');
