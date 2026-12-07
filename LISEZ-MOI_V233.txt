@@ -1,0 +1,17 @@
+LYS V233 — CORRECTIF DES TIER LISTS
+
+Cette version corrige les classements personnels (tier lists) :
+- Les rangées peuvent grandir automatiquement sur deux, trois lignes ou davantage.
+- Les épingles gardent leur grand format lorsque la rangée est peu remplie.
+- Lorsqu'une rangée devient dense, les épingles passent automatiquement à un format réduit, puis compact si nécessaire.
+- Le PNG téléchargé calcule maintenant la hauteur de chaque niveau et la hauteur totale de l'image. Les épingles ne débordent plus dans le niveau suivant et ne sont plus coupées.
+- Les tailles d'images, les noms et les libellés restent dans le même style visuel.
+- Les classements sauvegardés dans le navigateur (localStorage) sont conservés.
+
+INSTALLATION DU CORRECTIF SUR LYS V232
+1. Faire une copie de sauvegarde du dossier du site.
+2. Remplacer à la racine : index.html, script.js, style.css et sw.js.
+3. Conserver les autres fichiers et dossiers, notamment assets/, reines-v232.js et reines-v232.css.
+4. Recharger le site avec Ctrl+F5. Sur mobile, fermer puis rouvrir l'onglet du site.
+
+Aucune donnée de classement enregistrée dans le navigateur n'est supprimée.

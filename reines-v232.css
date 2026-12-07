@@ -1,0 +1,150 @@
+/* LYS V232 — sélection exclusive rois / reines ; mêmes épingles et dimensions. */
+.sovereigns-mode-switch{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 28px;padding:8px;width:max-content;max-width:100%;border:1px solid rgba(181,138,75,.28);border-radius:16px;background:rgba(15,23,34,.72);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.sovereigns-mode-button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:9px 16px;border:1px solid transparent;border-radius:11px;background:transparent;color:#e8e2d7;font:600 14px/1.1 "DM Sans",sans-serif;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.sovereigns-mode-button:hover,.sovereigns-mode-button:focus-visible{border-color:rgba(201,171,113,.65);outline:none;transform:translateY(-1px)}
+.sovereigns-mode-button.is-active{background:rgba(201,171,113,.18);border-color:rgba(201,171,113,.65);color:#f7e9ca}
+.sovereigns-mode-button small{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 6px;border-radius:99px;background:rgba(255,255,255,.1);font:600 11px "DM Sans",sans-serif;color:inherit}
+.queens-history-note{margin:0 0 18px;padding:12px 15px;border-left:3px solid #b58a4b;background:rgba(181,138,75,.08);color:#b8c0ca;font:400 12px/1.6 "DM Sans",sans-serif;letter-spacing:0}
+
+
+/* Le sélecteur remplace les grilles, il ne les empile jamais.
+   La règle !important est nécessaire car .dynasty-groups est défini en display:grid
+   dans style.css et sinon peut neutraliser l'attribut HTML hidden. */
+#souverains .dynasty-groups[hidden] { display: none !important; }
+#souverains .dynasty-groups:not([hidden]) { display: grid !important; }
+
+/* Reines : mêmes colonnes, proportions 3:4, dimensions, marges et respirations que .ruler. */
+#souverains .queen-ruler-list {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+#souverains .queen-sovereign-pin {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  aspect-ratio: 3 / 4 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(161,180,203,.20) !important;
+  border-radius: 16px !important;
+  background: rgba(13,21,32,.55) !important;
+  box-shadow: 0 14px 34px rgba(0,0,0,.23) !important;
+  isolation: isolate;
+  cursor: default !important;
+}
+#souverains .queen-sovereign-pin > img.queen-portrait {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 18% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+#souverains .queen-sovereign-pin > .queen-ruler-insignia {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  z-index: 2 !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  opacity: .78 !important;
+  pointer-events: none !important;
+}
+#souverains .queen-sovereign-pin > .queen-ruler-caption {
+  position: absolute !important;
+  left: 15px !important;
+  right: 15px !important;
+  bottom: 14px !important;
+  z-index: 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  opacity: 0 !important;
+  transform: translateY(7px) !important;
+  transition: opacity .22s ease, transform .22s ease !important;
+  text-align: left !important;
+  pointer-events: none !important;
+}
+#souverains .queen-sovereign-pin .queen-ruler-caption strong {
+  position: static !important;
+  display: block !important;
+  inset: auto !important;
+  margin: 0 !important;
+  color: #fff !important;
+  font: 600 clamp(21px,2vw,28px)/1.02 "Cormorant Garamond",serif !important;
+  text-shadow: 0 3px 16px rgba(0,0,0,.55) !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+#souverains .queen-sovereign-pin .queen-ruler-caption em {
+  position: static !important;
+  display: block !important;
+  margin: 0 !important;
+  color: #e8c995 !important;
+  font: 600 10px/1.2 "DM Sans",sans-serif !important;
+  letter-spacing: .11em !important;
+  text-transform: uppercase !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+#souverains .queen-sovereign-pin::after {
+  z-index: 1 !important;
+}
+#souverains .queen-sovereign-pin:hover .queen-ruler-caption,
+#souverains .queen-sovereign-pin:focus-visible .queen-ruler-caption {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+#souverains .queen-sovereign-pin.is-placeholder::before {
+  content: "Portrait non identifié";
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  top: 12px;
+  padding: 5px 7px;
+  border-radius: 5px;
+  background: rgba(5,9,14,.62);
+  color: #e4d7c2;
+  font: 600 8px/1.2 "DM Sans",sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+#souverains .queen-sovereign-pin:focus-visible {
+  outline: 2px solid rgba(196,159,99,.95) !important;
+  outline-offset: -4px !important;
+}
+@media (max-width: 1050px) {
+  #souverains .queen-ruler-list { grid-template-columns: repeat(3,minmax(0,1fr)) !important; }
+}
+@media (max-width: 760px) {
+  #souverains .queen-ruler-list { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 12px !important; }
+  #souverains .queen-sovereign-pin { border-radius: 13px !important; }
+}
+@media (max-width: 420px) {
+  #souverains .queen-ruler-list { gap: 10px !important; }
+}
+@media (max-width: 460px) {
+  #souverains .queen-ruler-list { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 360px) {
+  #souverains .queen-sovereign-pin { max-width: 270px; margin-inline: auto; }
+}
+@media (hover: none) {
+  #souverains .queen-sovereign-pin::after { opacity: 1 !important; }
+  #souverains .queen-sovereign-pin .queen-ruler-caption { opacity: 1 !important; transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #souverains .queen-sovereign-pin > .queen-ruler-caption { transition: none !important; }
+}

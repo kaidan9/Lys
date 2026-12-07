@@ -1,4 +1,4 @@
-const CACHE="lys-v223-croyances-biographies";
+const CACHE="lys-v233-classements";
 self.addEventListener("install",event=>self.skipWaiting());
 self.addEventListener("activate",event=>event.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",event=>{if(event.request.method!=="GET")return;event.respondWith(fetch(event.request).catch(()=>caches.match(event.request))) });

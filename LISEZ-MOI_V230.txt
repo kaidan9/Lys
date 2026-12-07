@@ -1,0 +1,27 @@
+LYS V230 — Ajout de 10 peintures au carrousel de l’accueil
+
+Le carrousel de la page d’accueil passe de 9 à 19 œuvres.
+Les 9 images déjà présentes sont conservées ; les 10 nouvelles sont ajoutées à la suite.
+Chaque œuvre possède son propre bouton de navigation et une légende (titre + repère).
+
+Installation du correctif sur un site V229 :
+1. Faire une sauvegarde du dossier actuel.
+2. Remplacer index.html par celui de l’archive.
+3. Copier les 10 fichiers .webp dans assets/home-tableaux/ (créer le dossier si besoin).
+4. Recharger le site avec Ctrl+F5.
+
+La galerie utilise le moteur de carrousel déjà présent dans script.js ; celui-ci prend
+automatiquement en compte les 19 diapositives et leurs 19 boutons. Aucun changement
+n’est requis dans script.js ni style.css.
+
+Images ajoutées :
+- Les Tuileries
+- Louis XVI dans son atelier
+- L’Opéra Garnier
+- Le château de Pierrefonds
+- La première ligne de train
+- Le procès de Marie-Antoinette
+- Le couronnement de Charlemagne
+- Le couronnement de Philippe Auguste
+- L’Assemblée nationale
+- Le paquebot Normandie
