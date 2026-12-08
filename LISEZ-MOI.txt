@@ -1,0 +1,26 @@
+LYS V239 — FINITION DU GRAPHIQUE COMMERCE & ÉNERGIE
+===================================================
+
+Ce patch améliore uniquement le module Commerce déjà installé (V237/V238).
+
+AMÉLIORATIONS
+- La carte de France métropolitaine et de Corse est affichée au centre du médaillon.
+- Les contours départementaux sont agrandis, dorés et mieux contrastés.
+- Les secteurs radiaux sont légèrement élargis et plus lisibles.
+- Les repères emoji sont placés dans des pastilles circulaires.
+- Les anneaux et l'arrière-plan du graphique sont affinés.
+- Le dessin de la carte attend le chargement du GeoJSON embarqué dans index.html.
+- Les chiffres, graphiques énergétiques, tableaux et sources ne sont pas modifiés.
+
+INSTALLATION
+1. Extraire tout le ZIP dans un dossier séparé du site.
+2. Double-cliquer sur Installer_MAJ_LYS_Commerce.bat.
+3. Choisir le dossier racine de LYS contenant index.html.
+4. Attendre la confirmation, puis recharger le site avec Ctrl + F5.
+
+SÉCURITÉ
+Le programme crée des copies de sauvegarde horodatées de index.html,
+commerce-france.js et commerce-france.css avant remplacement.
+Il ne supprime aucune image, fiche ou autre fichier du site.
+
+Ce patch nécessite Commerce V237 et la correction de navigation V238.

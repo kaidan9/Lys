@@ -1,0 +1,19 @@
+LYS V238 — CORRECTION DE LA NAVIGATION COMMERCE
+
+CAUSE DU BUG
+Le module Commerce etait charge apres le routeur principal. Le routeur avait donc deja construit la liste des rubriques sans la section Commerce. De plus, la section Commerce etait inseree a cote de Politique au lieu d'etre ajoutee comme section directe de <main>.
+
+CORRECTION
+- Commerce est ajoute comme enfant direct de <main>, au meme niveau que Accueil (hors main), Souverains, Politique, Carte, etc.
+- commerce-france.js est charge juste avant le script qui initialise la navigation.
+- Le lien Commerce est present quand le routeur recense les liens du menu.
+- L'ancien chargement de commerce-france.js en fin de page est retire pour eviter un doublon.
+
+INSTALLATION
+1. Extrais tout le ZIP dans un dossier separé du site.
+2. Lance Installer_MAJ_LYS_Commerce.bat.
+3. Choisis le dossier racine de ton site (celui qui contient index.html).
+4. Une sauvegarde datee de index.html et des fichiers Commerce existants est creee.
+5. Recharge le site avec Ctrl + F5.
+
+Ce patch ne remplace pas les autres fichiers du site et ne supprime aucune donnee.

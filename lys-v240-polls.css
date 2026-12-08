@@ -1,0 +1,142 @@
+/* LYS V240 — Présentation du baromètre présidentiel actualisé au 03/12/2026 */
+.lys-v240-poll-kpis article:nth-child(3) strong { color: #80c9bd; }
+.lys-v240-poll-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+.lys-v240-poll-highlight {
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(164, 186, 205, .15);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+}
+.lys-v240-poll-highlight span,
+.lys-v240-poll-highlight small { display: block; color: #a7b6c4; }
+.lys-v240-poll-highlight span { font-size: .69rem; font-weight: 700; }
+.lys-v240-poll-highlight strong {
+  display: block; margin: 5px 0 3px; color: #eff3f7;
+  font: 700 1.55rem/1.1 Georgia, "Times New Roman", serif;
+  font-variant-numeric: tabular-nums;
+}
+.lys-v240-poll-highlight small { font-size: .63rem; line-height: 1.45; }
+.lys-v240-poll-highlight.is-upr {
+  border-color: rgba(67, 170, 154, .42);
+  background: linear-gradient(145deg, rgba(37, 127, 116, .18), rgba(255,255,255,.02));
+}
+.lys-v240-poll-highlight.is-upr strong { color: #8ad2c5; }
+.lys-v240-poll-legend {
+  display: flex; flex-wrap: wrap; gap: 7px;
+  margin: 0 0 14px;
+}
+.lys-v240-poll-legend span {
+  --party: #8a9aaa;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 8px; border: 1px solid color-mix(in srgb, var(--party) 38%, transparent);
+  border-radius: 999px; color: #c4cfda;
+  background: color-mix(in srgb, var(--party) 9%, transparent);
+  font-size: .64rem; font-weight: 700;
+}
+.lys-v240-poll-legend span::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--party); box-shadow: 0 0 8px color-mix(in srgb, var(--party) 35%, transparent);
+}
+.lys-v240-poll-row[data-party="rn"], .lys-v240-poll-legend [data-party="rn"] { --party: #637080; }
+.lys-v240-poll-row[data-party="lfi"], .lys-v240-poll-legend [data-party="lfi"] { --party: #e05b62; }
+.lys-v240-poll-row[data-party="horizons"], .lys-v240-poll-legend [data-party="horizons"] { --party: #d7b84f; }
+.lys-v240-poll-row[data-party="pp"], .lys-v240-poll-legend [data-party="pp"] { --party: #d46b9a; }
+.lys-v240-poll-row[data-party="nonpartisan"], .lys-v240-poll-legend [data-party="nonpartisan"] { --party: #a0adba; }
+.lys-v240-poll-row[data-party="newenergy"], .lys-v240-poll-legend [data-party="newenergy"] { --party: #6c9ac4; }
+.lys-v240-poll-row[data-party="ps"], .lys-v240-poll-legend [data-party="ps"] { --party: #d87c91; }
+.lys-v240-poll-row[data-party="re"], .lys-v240-poll-legend [data-party="re"] { --party: #d6bd62; }
+.lys-v240-poll-row[data-party="lr"], .lys-v240-poll-legend [data-party="lr"] { --party: #5178bc; }
+.lys-v240-poll-row[data-party="reconquete"], .lys-v240-poll-legend [data-party="reconquete"] { --party: #536f9e; }
+.lys-v240-poll-row[data-party="le"], .lys-v240-poll-legend [data-party="le"] { --party: #6caa7d; }
+.lys-v240-poll-row[data-party="debout"], .lys-v240-poll-legend [data-party="debout"] { --party: #b48b60; }
+.lys-v240-poll-row[data-party="pcf"], .lys-v240-poll-legend [data-party="pcf"] { --party: #d45454; }
+.lys-v240-poll-row[data-party="dlf"], .lys-v240-poll-legend [data-party="dlf"] { --party: #8e78bc; }
+.lys-v240-poll-row[data-party="lfh"], .lys-v240-poll-legend [data-party="lfh"] { --party: #70a9c5; }
+.lys-v240-poll-row[data-party="polony"], .lys-v240-poll-legend [data-party="polony"] { --party: #bd9674; }
+.lys-v240-poll-row[data-party="upr"], .lys-v240-poll-legend [data-party="upr"] { --party: #36a895; }
+.lys-v240-poll-row[data-party="lo"], .lys-v240-poll-legend [data-party="lo"] { --party: #c36c59; }
+.lys-v240-poll-list {
+  display: grid; gap: 7px; max-height: min(60vh, 680px);
+  overflow: auto; padding: 2px 5px 3px 1px; overscroll-behavior: contain;
+}
+.lys-v240-poll-row {
+  --party: #8a9aaa;
+  display: grid;
+  grid-template-columns: minmax(195px, 1.25fr) minmax(90px, 1fr) 65px;
+  align-items: center; gap: 12px; min-width: 0;
+  padding: 8px 11px;
+  border: 1px solid rgba(156, 179, 197, .11);
+  border-left: 3px solid var(--party);
+  border-radius: 9px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--party) 8%, rgba(12,23,36,.75)), rgba(255,255,255,.018));
+}
+.lys-v240-poll-person { min-width: 0; }
+.lys-v240-poll-person strong {
+  display: block; color: #e7edf3; font-size: .77rem; line-height: 1.2;
+}
+.lys-v240-poll-person small {
+  display: block; margin-top: 3px; color: #8fa0af;
+  font-size: .61rem; line-height: 1.3;
+}
+.lys-v240-poll-track {
+  height: 8px; min-width: 0; overflow: hidden;
+  border-radius: 99px; background: rgba(150, 170, 188, .12);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.2);
+}
+.lys-v240-poll-track i {
+  display: block; height: 100%; width: 0;
+  border-radius: inherit; background: var(--party);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--party) 36%, transparent);
+}
+.lys-v240-poll-value {
+  color: #edf2f6; font-size: .78rem; font-variant-numeric: tabular-nums;
+  text-align: right; white-space: nowrap;
+}
+.lys-v240-status {
+  display: inline-block; margin-left: 6px; padding: 2px 5px;
+  border: 1px solid rgba(205, 166, 112, .3); border-radius: 999px;
+  color: #d4b28b; font-size: .53rem; font-style: normal; font-weight: 700;
+  vertical-align: 1px; text-transform: uppercase; letter-spacing: .04em;
+}
+.lys-v240-status.is-upr {
+  color: #8ad2c5; border-color: rgba(78, 180, 161, .32);
+}
+.lys-v240-poll-notes {
+  display: grid; gap: 8px; margin-top: 14px;
+}
+.lys-v240-poll-notes p {
+  margin: 0; padding: 10px 12px;
+  border-left: 2px solid rgba(157, 177, 194, .28);
+  border-radius: 0 8px 8px 0;
+  color: #9eafbf; background: rgba(255,255,255,.025);
+  font-size: .68rem; line-height: 1.55;
+}
+.lys-v240-poll-notes strong { color: #dbe3eb; }
+@media (max-width: 760px) {
+  .lys-v240-poll-highlight-grid { grid-template-columns: 1fr; }
+  .lys-v240-poll-highlight { padding: 10px 12px; }
+  .lys-v240-poll-row { grid-template-columns: minmax(0, 1fr) 58px; gap: 5px 9px; }
+  .lys-v240-poll-track { grid-column: 1; grid-row: 2; width: 100%; }
+  .lys-v240-poll-value { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+.lys-v240-poll-highlight .lys-v240-poll-secondary {
+  display: block;
+  margin-top: 5px;
+  color: #b6c4d2;
+  font-size: .68rem;
+  line-height: 1.35;
+  opacity: .9;
+}
+
+/* V240 — lignes non mesurées : visibles, mais jamais assimilées à zéro */
+.lys-v240-poll-row.is-unmeasured { opacity: .78; border-style: dashed; }
+.lys-v240-poll-row.is-unmeasured .lys-v240-poll-track { background: repeating-linear-gradient(135deg, rgba(151,169,185,.12) 0 5px, rgba(151,169,185,.035) 5px 10px); }
+.lys-v240-poll-row.is-unmeasured .lys-v240-poll-value { color: #a7b3bf; letter-spacing: .08em; }
+.lys-v240-poll-legend [data-party="newforce"] { --party: #8998a7; border-style: dashed; }

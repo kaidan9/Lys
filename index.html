@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Lys — Encyclopédie des savoirs</title><link href="style.css?v=234" rel="stylesheet"/>
 <link href="lys-v214-navigation.css?v=214" rel="stylesheet">
@@ -7,6 +7,474 @@
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico?v=211">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=211">
 <link href="reines-v232.css?v=232" rel="stylesheet"/>
+<link rel="stylesheet" href="commerce-france.css?v=238">
+
+<style id='lys-polls-v242-inline'>
+/* LYS V240 — Présentation du baromètre présidentiel actualisé au 03/12/2026 */
+.lys-v240-poll-kpis article:nth-child(3) strong { color: #80c9bd; }
+.lys-v240-poll-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+.lys-v240-poll-highlight {
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(164, 186, 205, .15);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+}
+.lys-v240-poll-highlight span,
+.lys-v240-poll-highlight small { display: block; color: #a7b6c4; }
+.lys-v240-poll-highlight span { font-size: .69rem; font-weight: 700; }
+.lys-v240-poll-highlight strong {
+  display: block; margin: 5px 0 3px; color: #eff3f7;
+  font: 700 1.55rem/1.1 Georgia, "Times New Roman", serif;
+  font-variant-numeric: tabular-nums;
+}
+.lys-v240-poll-highlight small { font-size: .63rem; line-height: 1.45; }
+.lys-v240-poll-highlight.is-upr {
+  border-color: rgba(67, 170, 154, .42);
+  background: linear-gradient(145deg, rgba(37, 127, 116, .18), rgba(255,255,255,.02));
+}
+.lys-v240-poll-highlight.is-upr strong { color: #8ad2c5; }
+.lys-v240-poll-legend {
+  display: flex; flex-wrap: wrap; gap: 7px;
+  margin: 0 0 14px;
+}
+.lys-v240-poll-legend span {
+  --party: #8a9aaa;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 8px; border: 1px solid color-mix(in srgb, var(--party) 38%, transparent);
+  border-radius: 999px; color: #c4cfda;
+  background: color-mix(in srgb, var(--party) 9%, transparent);
+  font-size: .64rem; font-weight: 700;
+}
+.lys-v240-poll-legend span::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--party); box-shadow: 0 0 8px color-mix(in srgb, var(--party) 35%, transparent);
+}
+.lys-v240-poll-row[data-party="rn"], .lys-v240-poll-legend [data-party="rn"] { --party: #637080; }
+.lys-v240-poll-row[data-party="lfi"], .lys-v240-poll-legend [data-party="lfi"] { --party: #e05b62; }
+.lys-v240-poll-row[data-party="horizons"], .lys-v240-poll-legend [data-party="horizons"] { --party: #d7b84f; }
+.lys-v240-poll-row[data-party="pp"], .lys-v240-poll-legend [data-party="pp"] { --party: #d46b9a; }
+.lys-v240-poll-row[data-party="nonpartisan"], .lys-v240-poll-legend [data-party="nonpartisan"] { --party: #a0adba; }
+.lys-v240-poll-row[data-party="newenergy"], .lys-v240-poll-legend [data-party="newenergy"] { --party: #6c9ac4; }
+.lys-v240-poll-row[data-party="ps"], .lys-v240-poll-legend [data-party="ps"] { --party: #d87c91; }
+.lys-v240-poll-row[data-party="re"], .lys-v240-poll-legend [data-party="re"] { --party: #d6bd62; }
+.lys-v240-poll-row[data-party="lr"], .lys-v240-poll-legend [data-party="lr"] { --party: #5178bc; }
+.lys-v240-poll-row[data-party="reconquete"], .lys-v240-poll-legend [data-party="reconquete"] { --party: #536f9e; }
+.lys-v240-poll-row[data-party="le"], .lys-v240-poll-legend [data-party="le"] { --party: #6caa7d; }
+.lys-v240-poll-row[data-party="debout"], .lys-v240-poll-legend [data-party="debout"] { --party: #b48b60; }
+.lys-v240-poll-row[data-party="pcf"], .lys-v240-poll-legend [data-party="pcf"] { --party: #d45454; }
+.lys-v240-poll-row[data-party="dlf"], .lys-v240-poll-legend [data-party="dlf"] { --party: #8e78bc; }
+.lys-v240-poll-row[data-party="lfh"], .lys-v240-poll-legend [data-party="lfh"] { --party: #70a9c5; }
+.lys-v240-poll-row[data-party="polony"], .lys-v240-poll-legend [data-party="polony"] { --party: #bd9674; }
+.lys-v240-poll-row[data-party="upr"], .lys-v240-poll-legend [data-party="upr"] { --party: #36a895; }
+.lys-v240-poll-row[data-party="lo"], .lys-v240-poll-legend [data-party="lo"] { --party: #c36c59; }
+.lys-v240-poll-list {
+  display: grid; gap: 7px; max-height: min(60vh, 680px);
+  overflow: auto; padding: 2px 5px 3px 1px; overscroll-behavior: contain;
+}
+.lys-v240-poll-row {
+  --party: #8a9aaa;
+  display: grid;
+  grid-template-columns: minmax(195px, 1.25fr) minmax(90px, 1fr) 65px;
+  align-items: center; gap: 12px; min-width: 0;
+  padding: 8px 11px;
+  border: 1px solid rgba(156, 179, 197, .11);
+  border-left: 3px solid var(--party);
+  border-radius: 9px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--party) 8%, rgba(12,23,36,.75)), rgba(255,255,255,.018));
+}
+.lys-v240-poll-person { min-width: 0; }
+.lys-v240-poll-person strong {
+  display: block; color: #e7edf3; font-size: .77rem; line-height: 1.2;
+}
+.lys-v240-poll-person small {
+  display: block; margin-top: 3px; color: #8fa0af;
+  font-size: .61rem; line-height: 1.3;
+}
+.lys-v240-poll-track {
+  height: 8px; min-width: 0; overflow: hidden;
+  border-radius: 99px; background: rgba(150, 170, 188, .12);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.2);
+}
+.lys-v240-poll-track i {
+  display: block; height: 100%; width: 0;
+  border-radius: inherit; background: var(--party);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--party) 36%, transparent);
+}
+.lys-v240-poll-value {
+  color: #edf2f6; font-size: .78rem; font-variant-numeric: tabular-nums;
+  text-align: right; white-space: nowrap;
+}
+.lys-v240-status {
+  display: inline-block; margin-left: 6px; padding: 2px 5px;
+  border: 1px solid rgba(205, 166, 112, .3); border-radius: 999px;
+  color: #d4b28b; font-size: .53rem; font-style: normal; font-weight: 700;
+  vertical-align: 1px; text-transform: uppercase; letter-spacing: .04em;
+}
+.lys-v240-status.is-upr {
+  color: #8ad2c5; border-color: rgba(78, 180, 161, .32);
+}
+.lys-v240-poll-notes {
+  display: grid; gap: 8px; margin-top: 14px;
+}
+.lys-v240-poll-notes p {
+  margin: 0; padding: 10px 12px;
+  border-left: 2px solid rgba(157, 177, 194, .28);
+  border-radius: 0 8px 8px 0;
+  color: #9eafbf; background: rgba(255,255,255,.025);
+  font-size: .68rem; line-height: 1.55;
+}
+.lys-v240-poll-notes strong { color: #dbe3eb; }
+@media (max-width: 760px) {
+  .lys-v240-poll-highlight-grid { grid-template-columns: 1fr; }
+  .lys-v240-poll-highlight { padding: 10px 12px; }
+  .lys-v240-poll-row { grid-template-columns: minmax(0, 1fr) 58px; gap: 5px 9px; }
+  .lys-v240-poll-track { grid-column: 1; grid-row: 2; width: 100%; }
+  .lys-v240-poll-value { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+.lys-v240-poll-highlight .lys-v240-poll-secondary {
+  display: block;
+  margin-top: 5px;
+  color: #b6c4d2;
+  font-size: .68rem;
+  line-height: 1.35;
+  opacity: .9;
+}
+
+/* V240 — lignes non mesurées : visibles, mais jamais assimilées à zéro */
+.lys-v240-poll-row.is-unmeasured { opacity: .78; border-style: dashed; }
+.lys-v240-poll-row.is-unmeasured .lys-v240-poll-track { background: repeating-linear-gradient(135deg, rgba(151,169,185,.12) 0 5px, rgba(151,169,185,.035) 5px 10px); }
+.lys-v240-poll-row.is-unmeasured .lys-v240-poll-value { color: #a7b3bf; letter-spacing: .08em; }
+.lys-v240-poll-legend [data-party="newforce"] { --party: #8998a7; border-style: dashed; }
+
+/* LYS V241 — Deux lectures distinctes des données Votons 2027 */
+.lys-v241-poll-kpis article:nth-child(2) strong { color: #80c9bd; }
+.lys-v241-poll-kpis article:nth-child(3) strong { color: #d7bd64; }
+.lys-v241-poll-summary-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 16px;
+}
+.lys-v241-poll-summary-grid article {
+  min-width:0; padding:13px 15px; border:1px solid rgba(164,186,205,.15); border-radius:12px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+}
+.lys-v241-poll-summary-grid article.is-upr { border-color:rgba(67,170,154,.4); background:linear-gradient(145deg,rgba(37,127,116,.18),rgba(255,255,255,.02)); }
+.lys-v241-poll-summary-grid span,.lys-v241-poll-summary-grid small { display:block; color:#a7b6c4; }
+.lys-v241-poll-summary-grid span { font-size:.68rem; font-weight:700; }
+.lys-v241-poll-summary-grid strong { display:block; margin:5px 0 3px; color:#eff3f7; font:700 1.45rem/1.1 Georgia,serif; font-variant-numeric:tabular-nums; }
+.lys-v241-poll-summary-grid .is-upr strong { color:#8ad2c5; }
+.lys-v241-poll-summary-grid small { font-size:.62rem; line-height:1.4; }
+.lys-v241-poll-list { max-height:min(65vh,760px); }
+.lys-v241-poll-list .lys-v240-poll-row { grid-template-columns:minmax(190px,1.25fr) minmax(100px,1fr) 68px; }
+.lys-v241-poll-list .lys-v240-poll-row.is-upr { border-color:rgba(67,170,154,.38); background:linear-gradient(90deg,rgba(37,127,116,.16),rgba(255,255,255,.02)); }
+.lys-v241-poll-list .lys-v240-poll-row.is-upr .lys-v240-poll-value { color:#8ad2c5; }
+.lys-v241-latest-study { display:grid; grid-template-columns:minmax(220px,.9fr) minmax(0,1.1fr); gap:14px; margin:14px 0; padding:14px; border:1px solid rgba(164,186,205,.16); border-radius:12px; background:rgba(255,255,255,.028); }
+.lys-v241-latest-study strong,.lys-v241-latest-study small { display:block; }
+.lys-v241-latest-study strong { margin:5px 0; color:#e7edf3; font-size:.82rem; }
+.lys-v241-latest-study small { color:#9eafbf; font-size:.65rem; line-height:1.45; }
+.lys-v241-latest-values { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; align-content:center; }
+.lys-v241-latest-values span { display:flex; justify-content:space-between; gap:8px; padding:6px 8px; border-radius:7px; color:#aebdca; background:rgba(255,255,255,.035); font-size:.65rem; }
+.lys-v241-latest-values b { color:#eef3f7; font-variant-numeric:tabular-nums; }
+.lys-v241-live-hero { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(180px,.75fr); gap:12px; margin:14px 0; }
+.lys-v241-live-main,.lys-v241-live-total { min-width:0; padding:17px 19px; border:1px solid rgba(164,186,205,.16); border-radius:13px; background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); }
+.lys-v241-live-main { border-color:rgba(67,170,154,.42); background:linear-gradient(135deg,rgba(37,127,116,.2),rgba(255,255,255,.025)); }
+.lys-v241-live-main strong { display:block; margin:5px 0 1px; color:#91d8cb; font:700 clamp(2.4rem,6vw,3.8rem)/1 Georgia,serif; font-variant-numeric:tabular-nums; }
+.lys-v241-live-main b { display:block; color:#edf5f2; font-size:1rem; }
+.lys-v241-live-main small,.lys-v241-live-total small { display:block; margin-top:7px; color:#a7b6c4; font-size:.67rem; line-height:1.45; }
+.lys-v241-live-total span { display:block; color:#a7b6c4; font-size:.68rem; font-weight:700; }
+.lys-v241-live-total strong { display:block; margin-top:9px; color:#f0d477; font:700 2rem/1 Georgia,serif; font-variant-numeric:tabular-nums; }
+.lys-v241-live-ranking { display:grid; gap:8px; margin:14px 0; }
+.lys-v241-live-row { display:grid; grid-template-columns:minmax(170px,1fr) minmax(80px,1.2fr) 64px; align-items:center; gap:12px; padding:11px 13px; border:1px solid rgba(156,179,197,.12); border-radius:10px; background:rgba(255,255,255,.025); }
+.lys-v241-live-row.is-upr { border-color:rgba(67,170,154,.42); background:rgba(37,127,116,.1); }
+.lys-v241-live-row strong,.lys-v241-live-row small { display:block; }
+.lys-v241-live-row strong { color:#e7edf3; font-size:.77rem; }
+.lys-v241-live-row small { margin-top:3px; color:#91a2b1; font-size:.62rem; }
+.lys-v241-live-track { display:block; height:9px; overflow:hidden; border-radius:99px; background:rgba(150,170,188,.12); }
+.lys-v241-live-track i { display:block; height:100%; border-radius:inherit; background:#6bb7c9; }
+.lys-v241-live-row.is-upr .lys-v241-live-track i { background:#53b6a4; }
+.lys-v241-live-row b { color:#edf2f6; font-size:.78rem; text-align:right; font-variant-numeric:tabular-nums; }
+.lys-v241-live-caveat { margin:14px 0; padding:12px 14px; border-left:3px solid #d5b85c; border-radius:0 9px 9px 0; background:rgba(213,184,92,.07); color:#b8c2cc; font-size:.69rem; line-height:1.55; }
+.lys-v241-live-caveat strong { color:#eadb9d; }
+.lys-v241-method-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0; }
+.lys-v241-method-grid article { padding:14px; border:1px solid rgba(164,186,205,.15); border-radius:11px; background:rgba(255,255,255,.025); }
+.lys-v241-method-grid h4 { margin:6px 0 8px; color:#edf2f6; font:700 1.05rem Georgia,serif; }
+.lys-v241-method-grid p { color:#a8b7c5; font-size:.68rem; line-height:1.55; }
+.lys-v241-method-grid p strong { color:#e9f1f3; }
+@media (max-width:760px) {
+  .lys-v241-poll-summary-grid,.lys-v241-live-hero,.lys-v241-method-grid,.lys-v241-latest-study { grid-template-columns:1fr; }
+  .lys-v241-poll-list .lys-v240-poll-row { grid-template-columns:minmax(0,1fr) 60px; gap:5px 9px; }
+  .lys-v241-poll-list .lys-v240-poll-track { grid-column:1; grid-row:2; width:100%; }
+  .lys-v241-poll-list .lys-v240-poll-value { grid-column:2; grid-row:1 / span 2; }
+  .lys-v241-live-row { grid-template-columns:minmax(0,1fr) 60px; gap:5px 9px; }
+  .lys-v241-live-track { grid-column:1; grid-row:2; width:100%; }
+  .lys-v241-live-row b { grid-column:2; grid-row:1 / span 2; }
+  .lys-v241-latest-values { grid-template-columns:1fr; }
+}
+.lys-v241-live-subhead { margin-top:18px; }
+.lys-v241-live-subhead h4 { margin:5px 0 0; color:#edf2f6; font:700 1.05rem Georgia,serif; }
+.lys-v241-live-subhead p { font-size:.65rem; }
+.lys-v241-live-list { max-height:min(65vh,760px); }
+.lys-v241-live-list .lys-v241-live-poll-row { grid-template-columns:minmax(190px,1.25fr) minmax(100px,1fr) 78px; }
+.lys-v241-live-list .lys-v241-live-poll-row.is-upr { border-color:rgba(67,170,154,.42); background:linear-gradient(90deg,rgba(37,127,116,.16),rgba(255,255,255,.02)); }
+.lys-v241-live-list .lys-v241-live-poll-row.is-upr .lys-v240-poll-value { color:#8ad2c5; }
+.lys-v241-vote-count { display:block; margin-top:3px; color:#93a3b2; font-size:.56rem; font-weight:500; text-align:right; white-space:nowrap; }
+@media (max-width:760px) {
+  .lys-v241-live-list .lys-v241-live-poll-row { grid-template-columns:minmax(0,1fr) 72px; gap:5px 9px; }
+  .lys-v241-live-list .lys-v241-live-poll-row .lys-v240-poll-track { grid-column:1; grid-row:2; width:100%; }
+  .lys-v241-live-list .lys-v241-live-poll-row .lys-v240-poll-value { grid-column:2; grid-row:1 / span 2; }
+}
+
+
+/* LYS V242 — presentation inspirée des graphiques Apparitions dans les medias */
+#surveyDataOverlay {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+#surveyDataOverlay .lys-data-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  height: min(94dvh, 980px) !important;
+  max-height: 94dvh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  padding: clamp(18px, 2.4vw, 30px) !important;
+}
+#surveyDataOverlay .lys-data-close {
+  position: absolute !important;
+  top: 18px !important;
+  right: 18px !important;
+  float: none !important;
+  margin: 0 !important;
+}
+#surveyDataOverlay .lys-data-header {
+  flex: 0 0 auto !important;
+  max-width: none !important;
+  margin: 0 54px 16px 0 !important;
+  padding-bottom: 15px !important;
+}
+#surveyDataOverlay .lys-data-header h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem) !important;
+}
+#surveyDataOverlay .lys-data-header p {
+  max-width: 880px !important;
+  font-size: .82rem !important;
+}
+#surveyDataOverlay .lys-data-content {
+  display: block !important;
+  flex: 1 1 0 !important;
+  width: 100% !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  padding: 0 10px 16px 0 !important;
+  overscroll-behavior: contain !important;
+  scrollbar-width: thin !important;
+}
+#surveyDataOverlay .lys-data-content::-webkit-scrollbar { width: 8px !important; }
+#surveyDataOverlay .lys-data-content::-webkit-scrollbar-thumb { border-radius: 20px !important; background: rgba(153,184,213,.42) !important; }
+#surveyDataOverlay .lys-v240-poll-list,
+#surveyDataOverlay .lys-v241-live-list {
+  display: grid !important;
+  gap: 8px !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 2px 0 !important;
+  margin: 0 !important;
+  overscroll-behavior: auto !important;
+}
+#surveyDataOverlay .lys-v242-poll-chart,
+#surveyDataOverlay .lys-v242-live-chart,
+#surveyDataOverlay .lys-v242-age-chart {
+  margin-top: 12px !important;
+  padding: 18px !important;
+  border-color: rgba(168,190,213,.17) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, rgba(20,35,52,.86), rgba(7,16,27,.76)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 12px 30px rgba(0,0,0,.12) !important;
+}
+#surveyDataOverlay .lys-v242-poll-chart .lys-data-chart-title,
+#surveyDataOverlay .lys-v242-live-chart .lys-data-chart-title,
+#surveyDataOverlay .lys-v242-age-chart .lys-data-chart-title {
+  align-items: flex-start !important;
+  margin-bottom: 10px !important;
+}
+#surveyDataOverlay .lys-v242-poll-chart .lys-data-chart-title > span,
+#surveyDataOverlay .lys-v242-live-chart .lys-data-chart-title > span,
+#surveyDataOverlay .lys-v242-age-chart .lys-data-chart-title > span {
+  flex: 0 0 auto !important;
+  max-width: 150px !important;
+  padding: 6px 9px !important;
+  border: 1px solid rgba(255,255,255,.11) !important;
+  border-radius: 9px !important;
+  color: #c4cfdb !important;
+  font-size: .63rem !important;
+  line-height: 1.35 !important;
+  text-align: center !important;
+}
+#surveyDataOverlay .lys-media-chart-intro {
+  margin: 0 0 14px !important;
+  color: #9fb0c2 !important;
+  font-size: .69rem !important;
+  line-height: 1.5 !important;
+}
+#surveyDataOverlay .lys-v240-poll-legend {
+  margin: 0 0 13px !important;
+  padding: 10px 0 12px !important;
+  border-bottom: 1px solid rgba(255,255,255,.08) !important;
+}
+#surveyDataOverlay .lys-v240-poll-row {
+  grid-template-columns: minmax(170px, 245px) minmax(55px, 1fr) minmax(66px, 78px) !important;
+  gap: 12px !important;
+  min-height: 43px !important;
+  padding: 9px 11px !important;
+  border: 1px solid rgba(255,255,255,.075) !important;
+  border-left: 3px solid var(--party, #8394a7) !important;
+  border-radius: 10px !important;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--party, #8394a7) 7%, rgba(12,23,36,.86)), rgba(255,255,255,.018)) !important;
+}
+#surveyDataOverlay .lys-v240-poll-person strong {
+  color: #edf2f7 !important;
+  font-size: .76rem !important;
+  line-height: 1.2 !important;
+}
+#surveyDataOverlay .lys-v240-poll-person small {
+  color: #98aabc !important;
+  font-size: .62rem !important;
+  line-height: 1.3 !important;
+}
+#surveyDataOverlay .lys-v240-poll-track {
+  height: 10px !important;
+  border: 1px solid rgba(255,255,255,.045) !important;
+  background: rgba(255,255,255,.075) !important;
+}
+#surveyDataOverlay .lys-v240-poll-track i {
+  box-shadow: 0 0 10px color-mix(in srgb, var(--party, #8394a7) 25%, transparent) !important;
+}
+#surveyDataOverlay .lys-v240-poll-value {
+  color: #f0f3f7 !important;
+  font-size: .78rem !important;
+  font-weight: 800 !important;
+  text-align: right !important;
+}
+#surveyDataOverlay .lys-v240-poll-row.is-upr,
+#surveyDataOverlay .lys-v241-live-poll-row.is-upr {
+  border-color: rgba(67,170,154,.4) !important;
+  border-left-color: #54b7a5 !important;
+  background: linear-gradient(90deg, rgba(37,127,116,.15), rgba(255,255,255,.02)) !important;
+}
+#surveyDataOverlay .lys-v240-poll-row.is-upr .lys-v240-poll-value,
+#surveyDataOverlay .lys-v241-live-poll-row.is-upr .lys-v240-poll-value { color: #9bd9ce !important; }
+#surveyDataOverlay .lys-v241-live-list .lys-v241-live-poll-row {
+  grid-template-columns: minmax(170px, 245px) minmax(55px, 1fr) minmax(72px, 88px) !important;
+}
+#surveyDataOverlay .lys-v241-live-hero {
+  gap: 12px !important;
+  margin: 14px 0 12px !important;
+}
+#surveyDataOverlay .lys-v241-live-main,
+#surveyDataOverlay .lys-v241-live-total {
+  border-radius: 14px !important;
+  padding: 17px 19px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.03) !important;
+}
+#surveyDataOverlay .lys-v241-live-main strong {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: -.025em !important;
+}
+#surveyDataOverlay .lys-v242-age-summary {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0,1fr)) !important;
+  gap: 11px !important;
+  margin: 14px 0 !important;
+}
+#surveyDataOverlay .lys-v242-age-summary article {
+  min-width: 0 !important;
+  padding: 14px 15px !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  border-radius: 13px !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018)) !important;
+}
+#surveyDataOverlay .lys-v242-age-summary span,
+#surveyDataOverlay .lys-v242-age-summary small { display:block !important; color:#aab8c7 !important; font-size:.66rem !important; line-height:1.4 !important; }
+#surveyDataOverlay .lys-v242-age-summary strong { display:block !important; margin:5px 0 3px !important; color:#f1e2c2 !important; font:700 1.55rem/1.05 "Cormorant Garamond", Georgia, serif !important; font-variant-numeric:tabular-nums !important; }
+#surveyDataOverlay .lys-v242-age-bars { gap:12px !important; }
+#surveyDataOverlay .lys-v242-age-bars .lys-data-bar-row { grid-template-columns:minmax(105px,160px) minmax(55px,1fr) minmax(88px,105px) !important; gap:12px !important; }
+#surveyDataOverlay .lys-v242-age-bars .lys-data-label { color:#dce5ee !important; font-size:.74rem !important; }
+#surveyDataOverlay .lys-v242-age-bars .lys-data-track { height:13px !important; background:rgba(255,255,255,.08) !important; }
+#surveyDataOverlay .lys-v242-age-bars .lys-data-track i { background:linear-gradient(90deg,#9b8052,#e3c47d) !important; box-shadow:0 0 12px rgba(215,187,130,.18) !important; }
+#surveyDataOverlay .lys-v242-age-bars .lys-data-bar-row > strong { color:#f0dfb8 !important; font-size:.76rem !important; }
+#surveyDataOverlay .lys-v242-age-bars .lys-data-bar-row > strong small { display:block !important; margin-top:2px !important; color:#879bad !important; font-size:.56rem !important; font-weight:500 !important; }
+#surveyDataOverlay .lys-v242-age-footnote { margin:13px 0 0 !important; color:#94a7ba !important; font-size:.67rem !important; line-height:1.5 !important; }
+#surveyDataOverlay .lys-v242-age-method { margin:16px 0 !important; padding:16px 18px !important; border:1px solid rgba(214,183,125,.18) !important; border-radius:14px !important; background:rgba(255,255,255,.035) !important; }
+#surveyDataOverlay .lys-v242-age-method h4 { margin:6px 0 7px !important; color:#f0dfbd !important; font:700 1.2rem "Cormorant Garamond", Georgia, serif !important; }
+#surveyDataOverlay .lys-v242-age-method p { margin:0 !important; color:#bac7d5 !important; font-size:.77rem !important; line-height:1.6 !important; }
+#surveyDataOverlay .lys-v241-latest-study { border-radius:13px !important; }
+#surveyDataOverlay .lys-data-tabs { position:sticky !important; top:0 !important; z-index:5 !important; padding:9px 0 12px !important; margin:0 0 16px !important; background:linear-gradient(180deg,#14263a 72%,rgba(20,38,58,0)) !important; backdrop-filter:blur(8px) !important; }
+#surveyDataOverlay .lys-data-tab { border-radius:9px !important; padding:9px 13px !important; font-size:.73rem !important; }
+#surveyDataOverlay .lys-data-tab.is-active { box-shadow:inset 0 0 0 1px rgba(214,183,125,.11), 0 4px 12px rgba(0,0,0,.14) !important; }
+@media (max-width: 760px) {
+  #surveyDataOverlay { padding:8px !important; }
+  #surveyDataOverlay .lys-data-panel { height:96dvh !important; max-height:96dvh !important; padding:16px 12px !important; border-radius:16px !important; }
+  #surveyDataOverlay .lys-data-header { margin:0 42px 12px 0 !important; padding-bottom:12px !important; }
+  #surveyDataOverlay .lys-data-header h2 { font-size:1.8rem !important; }
+  #surveyDataOverlay .lys-data-header p { font-size:.73rem !important; line-height:1.45 !important; }
+  #surveyDataOverlay .lys-data-kpis { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:6px !important; margin-bottom:12px !important; }
+  #surveyDataOverlay .lys-data-kpis article { padding:9px 8px !important; }
+  #surveyDataOverlay .lys-data-kpis span { font-size:.56rem !important; }
+  #surveyDataOverlay .lys-data-kpis strong { font-size:1.18rem !important; }
+  #surveyDataOverlay .lys-data-kpis small { font-size:.52rem !important; }
+  #surveyDataOverlay .lys-data-tabs { gap:6px !important; flex-wrap:nowrap !important; overflow-x:auto !important; white-space:nowrap !important; scrollbar-width:none !important; }
+  #surveyDataOverlay .lys-data-tabs::-webkit-scrollbar { display:none !important; }
+  #surveyDataOverlay .lys-data-tab { flex:0 0 auto !important; padding:8px 10px !important; font-size:.66rem !important; }
+  #surveyDataOverlay .lys-data-kpis,
+  #surveyDataOverlay .lys-v241-poll-summary-grid { grid-template-columns:1fr !important; gap:7px !important; }
+  #surveyDataOverlay .lys-data-kpis article,
+  #surveyDataOverlay .lys-v241-poll-summary-grid article {
+    display:grid !important; grid-template-columns:minmax(0,1fr) auto !important; align-items:center !important;
+    gap:2px 12px !important; padding:10px 12px !important;
+  }
+  #surveyDataOverlay .lys-data-kpis article > span,
+  #surveyDataOverlay .lys-v241-poll-summary-grid article > span { grid-column:1 !important; grid-row:1 !important; }
+  #surveyDataOverlay .lys-data-kpis article > strong,
+  #surveyDataOverlay .lys-v241-poll-summary-grid article > strong {
+    grid-column:2 !important; grid-row:1 / span 2 !important; margin:0 !important; font-size:1.28rem !important; text-align:right !important;
+  }
+  #surveyDataOverlay .lys-data-kpis article > small,
+  #surveyDataOverlay .lys-v241-poll-summary-grid article > small { grid-column:1 !important; grid-row:2 !important; }
+  #surveyDataOverlay .lys-v240-poll-row,
+  #surveyDataOverlay .lys-v241-live-list .lys-v241-live-poll-row { grid-template-columns:minmax(0,1fr) 68px !important; gap:5px 9px !important; }
+  #surveyDataOverlay .lys-v240-poll-row .lys-v240-poll-track,
+  #surveyDataOverlay .lys-v241-live-list .lys-v241-live-poll-row .lys-v240-poll-track { grid-column:1 !important; grid-row:2 !important; width:100% !important; }
+  #surveyDataOverlay .lys-v240-poll-row .lys-v240-poll-value,
+  #surveyDataOverlay .lys-v241-live-list .lys-v241-live-poll-row .lys-v240-poll-value { grid-column:2 !important; grid-row:1 / span 2 !important; }
+  #surveyDataOverlay .lys-v242-poll-chart,
+  #surveyDataOverlay .lys-v242-live-chart,
+  #surveyDataOverlay .lys-v242-age-chart { padding:13px 11px !important; }
+  #surveyDataOverlay .lys-v242-poll-chart .lys-data-chart-title,
+  #surveyDataOverlay .lys-v242-live-chart .lys-data-chart-title,
+  #surveyDataOverlay .lys-v242-age-chart .lys-data-chart-title { display:block !important; }
+  #surveyDataOverlay .lys-v242-poll-chart .lys-data-chart-title > span,
+  #surveyDataOverlay .lys-v242-live-chart .lys-data-chart-title > span,
+  #surveyDataOverlay .lys-v242-age-chart .lys-data-chart-title > span { display:inline-block !important; margin-top:8px !important; max-width:none !important; }
+  #surveyDataOverlay .lys-v242-age-summary { grid-template-columns:1fr !important; gap:7px !important; }
+  #surveyDataOverlay .lys-v242-age-summary article { display:grid !important; grid-template-columns:1fr auto !important; align-items:center !important; padding:10px 12px !important; }
+  #surveyDataOverlay .lys-v242-age-summary span { grid-column:1 !important; }
+  #surveyDataOverlay .lys-v242-age-summary strong { grid-column:2 !important; grid-row:1 / span 2 !important; margin:0 !important; }
+  #surveyDataOverlay .lys-v242-age-summary small { grid-column:1 !important; }
+  #surveyDataOverlay .lys-v242-age-bars .lys-data-bar-row { grid-template-columns:minmax(80px,110px) minmax(38px,1fr) 78px !important; gap:8px !important; }
+  #surveyDataOverlay .lys-v242-age-bars .lys-data-label { font-size:.66rem !important; }
+  #surveyDataOverlay .lys-v242-age-bars .lys-data-bar-row > strong { font-size:.68rem !important; }
+}
+
+</style>
 </head><body>
 <header><a aria-label="Accueil" class="logo" href="#accueil"><img alt="Logo Lys" src="assets/Lys.png"/><span>LYS<small>ENCYCLOPÉDIE DES SAVOIRS</small></span></a><nav aria-label="Navigation principale"><a href="#souverains">Souverains</a><a href="#politique">Politique</a><a href="#carte">Carte</a><a href="#definitions">Définitions</a><a href="#media">Média</a><a href="#classements">Classements</a><a href="#dynasties">Dynasties</a><a href="#monuments">Monuments</a><a href="#evenements">Événements</a><a href="#method">À propos</a><a href="#don">Dons</a></nav><div class="header-actions"><form class="header-search" id="headerSearchForm" role="search"><span aria-hidden="true" class="header-search-icon">⌕</span><input aria-label="Rechercher dans Lys" autocomplete="off" id="headerSearch" placeholder="Rechercher…" type="search"/><button aria-label="Lancer la recherche" type="submit">↵</button><div aria-live="polite" class="header-search-results" id="headerSearchResults"></div></form></div></header>
 <section aria-label="Accueil" class="hero" id="accueil">
@@ -1420,6 +1888,7 @@ ILLUSTRÉES</small></div>
   });
 })();
 </script>
+<script src="commerce-france.js?v=238"></script>
 <script>
 (function(){
   const home = document.getElementById('accueil');
@@ -1730,35 +2199,234 @@ ILLUSTRÉES</small></div>
 <div aria-hidden="true" class="lys-data-overlay" hidden="" id="surveyDataOverlay">
 <section aria-labelledby="surveyDataTitle" aria-modal="true" class="lys-data-panel" role="dialog">
 <button aria-label="Fermer" class="lys-data-close" data-lys-close="" type="button">×</button>
-<header class="lys-data-header"><span class="lys-data-kicker">LYS · OBSERVATOIRE ÉLECTORAL</span><h2 id="surveyDataTitle">Sondages &amp; âges électoraux · 2027</h2><p>Une moyenne multi-enquêtes pour situer les intentions de vote, complétée par la structure d’âge des échantillons. Les sondages ne sont ni des résultats électoraux ni des prédictions.</p></header>
+<header class="lys-data-header"><span class="lys-data-kicker">LYS · OBSERVATOIRE ÉLECTORAL</span><h2 id="surveyDataTitle">Sondages &amp; âges électoraux · 2027</h2><p>Deux mesures complémentaires de la présidentielle 2027 : le baromètre des instituts et le vote participatif de Votons. Leurs populations et leurs méthodes restent distinctes.</p></header>
 <div class="lys-data-content">
-<div class="lys-data-kpis"><article><span>Enquêtes agrégées</span><strong>37</strong><small>8 instituts · 120 derniers jours</small></article><article><span>Dernier terrain recensé</span><strong>19 nov.</strong><small>Vérification des données : 26 nov. 2026</small></article><article><span>Dernier grand échantillon</span><strong>2 378</strong><small>Harris Interactive · 18–19 nov.</small></article></div>
-<nav aria-label="Rubriques sondages" class="lys-data-tabs"><button aria-selected="true" class="lys-data-tab is-active" data-lys-tab="vote" type="button">Intentions de vote</button><button aria-selected="false" class="lys-data-tab" data-lys-tab="age" type="button">Tranches d’âge</button><button aria-selected="false" class="lys-data-tab" data-lys-tab="method" type="button">Méthode &amp; limites</button></nav>
-<section class="lys-data-tab-panel is-active" data-lys-tab-panel="vote"><div class="lys-data-section-heading"><div><span class="lys-data-eyebrow">MOYENNE MULTI-SONDAGES · 22 JUILLET–19 NOVEMBRE 2026</span><h3>Intentions de vote au premier tour</h3></div><p>Moyenne de 37 enquêtes réalisées par 8 instituts. Ce n’est pas un sondage unique et les candidatures testées varient selon les scénarios.</p></div>
-<div aria-label="Code couleur des formations politiques" class="lys-party-legend">
-<span><i data-party="rn"></i> RN</span><span><i data-party="lfi"></i> LFI</span><span><i data-party="horizons"></i> Horizons</span><span><i data-party="pp"></i> Place publique</span><span><i data-party="re"></i> Renaissance</span><span><i data-party="ps"></i> PS</span><span><i data-party="lr"></i> LR</span><span><i data-party="newenergy"></i> Nouvelle Énergie</span><span><i data-party="reconquete"></i> Reconquête</span><span><i data-party="nonpartisan"></i> Sans étiquette</span><span><i data-party="le"></i> Écologistes</span><span><i data-party="debout"></i> Debout !</span><span><i data-party="pcf"></i> PCF</span><span><i data-party="dlf"></i> DLF</span><span><i data-party="lfh"></i> La France humaniste</span><span><i data-party="lo"></i> LO</span>
+<div class="lys-data-kpis lys-v240-poll-kpis lys-v241-poll-kpis">
+<article><span>Baromètre présidentiel</span><strong>15</strong><small>Enquêtes publiées · moyenne sur 45 jours</small></article>
+<article><span>François Asselineau · UPR</span><strong>1,4 %</strong><small>Baromètre des instituts · 2 mesures Cluster17</small></article>
+<article><span>Vote participatif Votons</span><strong>21,2 %</strong><small>9 455 votes pour Asselineau · 44 603 votes au total</small></article>
 </div>
-<div class="lys-election-poll-list">
-<div class="lys-election-poll-row" data-party="rn"><span>Marine Le Pen · RN</span><i><b style="width:34%"></b></i><strong>34,0 %</strong></div>
-<div class="lys-election-poll-row" data-party="lfi"><span>Jean-Luc Mélenchon · LFI</span><i><b style="width:17.2%"></b></i><strong>17,2 %</strong></div>
-<div class="lys-election-poll-row" data-party="horizons"><span>Édouard Philippe · Horizons</span><i><b style="width:15.1%"></b></i><strong>15,1 %</strong></div>
-<div class="lys-election-poll-row" data-party="pp"><span>Raphaël Glucksmann · Place publique</span><i><b style="width:11.9%"></b></i><strong>11,9 %</strong></div>
-<div class="lys-election-poll-row" data-party="re"><span>Gabriel Attal · Renaissance</span><i><b style="width:9.4%"></b></i><strong>9,4 %</strong></div>
-<div class="lys-election-poll-row" data-party="ps"><span>François Hollande · PS</span><i><b style="width:7.8%"></b></i><strong>7,8 %</strong></div>
-<div class="lys-election-poll-row" data-party="lr"><span>Bruno Retailleau · LR</span><i><b style="width:7.5%"></b></i><strong>7,5 %</strong></div>
-<div class="lys-election-poll-row" data-party="newenergy"><span>David Lisnard · Nouvelle Énergie</span><i><b style="width:7.2%"></b></i><strong>7,2 %</strong></div>
-<div class="lys-election-poll-row" data-party="ps"><span>Olivier Faure · PS</span><i><b style="width:4.4%"></b></i><strong>4,4 %</strong></div>
-<div class="lys-election-poll-row" data-party="reconquete"><span>Éric Zemmour · Reconquête</span><i><b style="width:3.8%"></b></i><strong>3,8 %</strong></div>
-<div class="lys-election-poll-row" data-party="nonpartisan"><span>Teddy Riner · non suivi</span><i><b style="width:3.6%"></b></i><strong>3,6 %</strong></div>
-<div class="lys-election-poll-row" data-party="le"><span>Marine Tondelier · Les Écologistes</span><i><b style="width:3.1%"></b></i><strong>3,1 %</strong></div>
-<div class="lys-election-poll-row" data-party="debout"><span>François Ruffin · Debout !</span><i><b style="width:2.7%"></b></i><strong>2,7 %</strong></div>
-<div class="lys-election-poll-row" data-party="pcf"><span>Fabien Roussel · PCF</span><i><b style="width:2.2%"></b></i><strong>2,2 %</strong></div>
-<div class="lys-election-poll-row" data-party="dlf"><span>Nicolas Dupont-Aignan · DLF</span><i><b style="width:2.1%"></b></i><strong>2,1 %</strong></div>
-<div class="lys-election-poll-row" data-party="lfh"><span>Dominique de Villepin · LFH</span><i><b style="width:2%"></b></i><strong>2,0 %</strong></div>
-<div class="lys-election-poll-row" data-party="lo"><span>Nathalie Arthaud · LO</span><i><b style="width:.8%"></b></i><strong>0,8 %</strong></div>
-</div><p class="lys-data-callout">Les personnalités testées dans moins de trois enquêtes sur la période ne sont pas affichées. Les scores dépendent des hypothèses de candidatures et ne peuvent pas être additionnés comme des résultats par parti.</p></section>
-<section class="lys-data-tab-panel" data-lys-tab-panel="age" hidden=""><div class="lys-data-section-heading"><div><span class="lys-data-eyebrow">STRUCTURE D’UN ÉCHANTILLON IFOP · NOVEMBRE 2026</span><h3>Répartition des personnes interrogées par âge</h3></div><p>Cette répartition décrit la composition de l’échantillon, pas les intentions de vote propres à chaque âge.</p></div><div class="lys-election-age-grid"><article><strong>18–24 ans</strong><b>10,3 %</b></article><article><strong>25–34 ans</strong><b>14,8 %</b></article><article><strong>35–49 ans</strong><b>24,0 %</b></article><article><strong>50–64 ans</strong><b>24,4 %</b></article><article><strong>65–74 ans</strong><b>14,0 %</b></article><article><strong>75 ans et +</strong><b>12,5 %</b></article></div><p class="lys-data-callout">Pour connaître les intentions de vote par tranche d’âge, il faut exploiter les tableaux croisés de chaque notice de sondage. Les pourcentages ci-dessus ne doivent pas être interprétés comme des préférences politiques par âge.</p></section>
-<section class="lys-data-tab-panel" data-lys-tab-panel="method" hidden=""><div class="lys-data-section-heading"><div><span class="lys-data-eyebrow">FIABILITÉ &amp; TRANSPARENCE</span><h3>Pourquoi retenir cette série ?</h3></div></div><ul class="lys-data-method-list"><li>37 enquêtes retenues sur 120 jours et 8 instituts : cela réduit la dépendance à un seul institut.</li><li>Le dernier terrain Harris Interactive s’est déroulé les 18 et 19 novembre 2026 auprès de 2 378 personnes interrogées.</li><li>Les notices déposées auprès de la Commission des sondages détaillent méthode, échantillon et marges d’erreur.</li><li>Les marges d’erreur varient selon les scores : quelques points d’écart ne constituent pas nécessairement une évolution significative.</li><li>Les scénarios ne testent pas toujours les mêmes candidats. Les moyennes sont donc des repères, pas une prévision du scrutin.</li></ul><footer class="lys-data-sources"><strong>Sources &amp; vérification</strong><a href="https://www.france-vote.fr/sondages" rel="noopener noreferrer" target="_blank">France‑Vote · agrégation de 37 enquêtes, vérifiée le 26 novembre 2026 ↗</a><a href="https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10352-pres-iv-ifop-3-novembre.pdf" rel="noopener noreferrer" target="_blank">Notice IFOP · structure d’âge de l’échantillon, novembre 2026 (PDF) ↗</a><a href="https://www.commission-des-sondages.fr/" rel="noopener noreferrer" target="_blank">Commission des sondages · notices et contrôles ↗</a><a href="https://www.sondax.fr/sondages.html" rel="noopener noreferrer" target="_blank">Sondax · tableau des enquêtes et échantillons ↗</a></footer></section>
+<nav aria-label="Rubriques sondages" class="lys-data-tabs">
+<button aria-selected="true" class="lys-data-tab is-active" data-lys-tab="vote" type="button">Baromètre présidentiel</button>
+<button aria-selected="false" class="lys-data-tab" data-lys-tab="votons-live" type="button">Vote Votons</button>
+<button aria-selected="false" class="lys-data-tab" data-lys-tab="age" type="button">Âge de l’échantillon</button>
+<button aria-selected="false" class="lys-data-tab" data-lys-tab="method" type="button">Méthode &amp; sources</button>
+</nav>
+<section class="lys-data-tab-panel is-active" data-lys-tab-panel="vote">
+<div class="lys-data-section-heading">
+<div><span class="lys-data-eyebrow">VOTONS 2027 · MOYENNE DES INSTITUTS · 45 JOURS</span><h3>Baromètre des intentions de vote</h3></div>
+<p>Moyenne glissante publiée par Votons le 8 décembre 2026. Elle agrège les enquêtes des instituts disponibles ; ce n’est pas un sondage unique commandé par Votons.</p>
+</div>
+<div class="lys-v241-poll-summary-grid">
+<article><span>Enquêtes recensées</span><strong>15</strong><small>Sur la fenêtre glissante de 45 jours</small></article>
+<article class="is-upr"><span>François Asselineau · UPR</span><strong>1,4 %</strong><small>Moyenne sur 2 mesures Cluster17</small></article>
+<article><span>Dernière enquête publiée</span><strong>7 déc.</strong><small>Toluna Harris Interactive · terrain 2–3 décembre · 2 103 personnes</small></article>
+</div><section class="lys-media-chart-card lys-v242-poll-chart"><div class="lys-data-chart-title"><div><span class="lys-data-eyebrow">BAROMÈTRE · MOYENNE DES INSTITUTS · 45 JOURS</span><h3>Intentions de vote au premier tour</h3></div><span>Actualisé · 8 déc. 2026</span></div><p class="lys-media-chart-intro">Chaque barre représente la moyenne publiée par Votons pour une candidature. Les formations sont identifiées par leur couleur ; les valeurs restent indépendantes et ne constituent pas un classement des partis.</p><div aria-label="Légende des formations et affiliations" class="lys-v240-poll-legend lys-v241-party-legend">
+<span data-party="rn">RN</span><span data-party="lfi">LFI</span><span data-party="newenergy">Nouvelle Énergie</span><span data-party="pp">Place publique</span><span data-party="horizons">Horizons</span><span data-party="re">Renaissance</span><span data-party="lr">LR</span><span data-party="reconquete">Reconquête</span><span data-party="nonpartisan">Sans étiquette / bannière</span><span data-party="lfh">La France humaniste</span><span data-party="dlf">Debout la France</span><span data-party="pcf">PCF</span><span data-party="polony">Nous sommes la France</span><span data-party="upr">UPR</span><span data-party="lo">LO</span>
+</div><div aria-label="Moyenne Votons des intentions de vote au premier tour" class="lys-v240-poll-list lys-v241-poll-list">
+<div class="lys-v240-poll-row" data-party="rn" title="Marine Le Pen · Rassemblement national · moyenne Votons : 32,0 %."><div class="lys-v240-poll-person"><strong>Marine Le Pen</strong><small>Rassemblement national (RN)</small></div><div aria-hidden="true" class="lys-v240-poll-track"><i style="width:100%"></i></div><strong class="lys-v240-poll-value">32,0 %</strong></div>
+<div class="lys-v240-poll-row" data-party="lfi" title="Jean-Luc Mélenchon · La France insoumise · moyenne Votons : 17,7 %."><div class="lys-v240-poll-person"><strong>Jean-Luc Mélenchon</strong><small>La France insoumise (LFI)</small></div><div aria-hidden="true" class="lys-v240-poll-track"><i style="width:55.3%"></i></div><strong class="lys-v240-poll-value">17,7 %</strong></div>
+<div class="lys-v240-poll-row" data-party="newenergy" title="David Lisnard · Nouvelle Énergie · moyenne Votons : 11,6 %."><div class="lys-v240-poll-person"><strong>David Lisnard</strong><small>Nouvelle Énergie</small></div><div aria-hidden="true" class="lys-v240-poll-track"><i style="width:36.3%"></i></div><strong class="lys-v240-poll-value">11,6 %</strong></div>
+<div class="lys-v240-poll-row" data-party="pp" title="Raphaël Glucksmann · Place publique · moyenne Votons : 9,8 %."><div class="lys-v240-poll-person"><strong>Raphaël Glucksmann</strong><small>Place publique</small></div><div aria-hidden="true" class="lys-v240-poll-track"><i style="width:30.6%"></i></div><strong class="lys-v240-poll-value">9,8 %</strong></div>
+<div class="lys-v240-poll-row" data-party="horizons" title="Édouard Philippe · Horizons · moyenne Votons : 9,4 %."><div class="lys-v240-poll-person"><strong>Édouard Philippe</strong><small>Horizons</small></div><div aria-hidden="true" class="lys-v240-poll-track"><i style="width:29.4%"></i></div><strong class="lys-v240-poll-value">9,4 %</strong></div>
+<div class="lys-v240-poll-row" data-party="re" title="Gabriel Attal · Renaissance · moyenne Votons : 4,9 %."><div class="lys-v240-poll-person"><strong>Gabriel Attal</strong><small>Renaissance</small></div><div aria-hidden="true" class="lys-v240-poll-track"><i style="width:15.3%"></i></div><strong class="lys-v240-poll-value">4,9 %</strong></div>
+<div class="lys-v240-poll-row" data-party="lr" title="Bruno Retailleau · Les Républicains · moyenne Votons : 4,7 %."><div class="lys-v240-poll-person"><strong>Bruno Retailleau</strong><small>Les Républicains (LR)</small></div><div aria-hidden="true" class="lys-v240-poll-track"><i style="width:14.7%"></i></div><strong class="lys-v240-poll-value">4,7 %</strong></div>
+<div class="lys-v240-poll-row" data-party="reconquete" title="Éric Zemmour · Reconquête · moyenne Votons : 3,3 %."><div class="lys-v240-poll-person"><strong>Éric Zemmour</strong><small>Reconquête</small></div><div aria-hidden="true" class="lys-v240-poll-track"><i style="width:10.3%"></i></div><strong class="lys-v240-poll-value">3,3 %</strong></div>
+<div class="lys-v240-poll-row" data-party="nonpartisan" title="Teddy Riner · La France qu’on veut · moyenne Votons : 2,5 %."><div class="lys-v240-poll-person"><strong>Teddy Riner</strong><small>La France qu’on veut (LFQV)</small></div><div aria-hidden="true" class="lys-v240-poll-track"><i style="width:7.8%"></i></div><strong class="lys-v240-poll-value">2,5 %</strong></div>
+<div class="lys-v240-poll-row" data-party="lfh" title="Dominique de Villepin · La France humaniste · moyenne Votons : 1,9 %."><div class="lys-v240-poll-person"><strong>Dominique de Villepin</strong><small>La France humaniste (LFH)</small></div><div aria-hidden="true" class="lys-v240-poll-track"><i style="width:5.9%"></i></div><strong class="lys-v240-poll-value">1,9 %</strong></div>
+<div class="lys-v240-poll-row" data-party="dlf" title="Nicolas Dupont-Aignan · Debout la France · moyenne Votons : 1,5 %."><div class="lys-v240-poll-person"><strong>Nicolas Dupont-Aignan</strong><small>Debout la France (DLF)</small></div><div aria-hidden="true" class="lys-v240-poll-track"><i style="width:4.7%"></i></div><strong class="lys-v240-poll-value">1,5 %</strong></div>
+<div class="lys-v240-poll-row" data-party="pcf" title="Fabien Roussel · Parti communiste français · moyenne Votons : 1,5 %."><div class="lys-v240-poll-person"><strong>Fabien Roussel</strong><small>Parti communiste français (PCF)</small></div><div aria-hidden="true" class="lys-v240-poll-track"><i style="width:4.7%"></i></div><strong class="lys-v240-poll-value">1,5 %</strong></div>
+<div class="lys-v240-poll-row" data-party="polony" title="Natacha Polony · Nous sommes la France · moyenne Votons : 1,5 %."><div class="lys-v240-poll-person"><strong>Natacha Polony</strong><small>Nous sommes la France</small></div><div aria-hidden="true" class="lys-v240-poll-track"><i style="width:4.7%"></i></div><strong class="lys-v240-poll-value">1,5 %</strong></div>
+<div class="lys-v240-poll-row is-upr" data-party="upr" title="François Asselineau · Union populaire républicaine · moyenne Votons : 1,4 % sur deux mesures Cluster17."><div class="lys-v240-poll-person"><strong>François Asselineau</strong><small>Union populaire républicaine (UPR) · 2 mesures Cluster17</small></div><div aria-hidden="true" class="lys-v240-poll-track"><i style="width:4.4%"></i></div><strong class="lys-v240-poll-value">1,4 %</strong></div>
+<div class="lys-v240-poll-row" data-party="lo" title="Nathalie Arthaud · Lutte ouvrière · moyenne Votons : 0,8 %."><div class="lys-v240-poll-person"><strong>Nathalie Arthaud</strong><small>Lutte ouvrière (LO)</small></div><div aria-hidden="true" class="lys-v240-poll-track"><i style="width:2.5%"></i></div><strong class="lys-v240-poll-value">0,8 %</strong></div>
+</div></section>
+
+
+<p class="lys-data-callout">Le baromètre ne correspond pas à un scrutin ni à un sondage unique. Les scores sont des moyennes calculées à partir de publications d’instituts et de scénarios de candidatures qui peuvent varier. Les 15 enquêtes de la fenêtre ne testent pas nécessairement les 15 personnalités dans une même hypothèse.</p>
+<div class="lys-v241-latest-study"><div><span class="lys-data-eyebrow">DERNIÈRE ENQUÊTE PUBLIÉE · 7 DÉCEMBRE 2026</span><strong>Toluna Harris Interactive · M6, RTL et L’Express</strong><small>Terrain du 2 au 3 décembre · 2 103 personnes · hypothèse 1 sur 6</small></div><div class="lys-v241-latest-values"><span>Marine Le Pen <b>31 %</b></span><span>Jean-Luc Mélenchon <b>17 %</b></span><span>David Lisnard <b>16 %</b></span><span>Raphaël Glucksmann <b>9 %</b></span><span>Édouard Philippe <b>6 %</b></span><span>Gabriel Attal <b>5 %</b></span></div></div>
+<footer class="lys-data-sources"><strong>Source principale</strong><a href="https://votons-2027.fr/sondages" rel="noopener noreferrer" target="_blank">Votons 2027 · baromètre présidentiel, mise à jour du 8 décembre 2026 ↗</a></footer>
+</section>
+<section class="lys-data-tab-panel" data-lys-tab-panel="votons-live" hidden="">
+<div class="lys-data-section-heading">
+<div><span class="lys-data-eyebrow">VOTE PARTICIPATIF · VOTONS 2027</span><h3>Le sondage Votons</h3></div>
+<p>Un vote ouvert aux visiteurs de la plateforme : chacun peut choisir un candidat et modifier son choix. Les résultats décrivent les votes actifs sur Votons, pas les intentions de l’ensemble de la population française.</p>
+</div>
+<div class="lys-v241-live-hero">
+<div class="lys-v241-live-main"><span class="lys-data-eyebrow">FRANÇOIS ASSELINEAU · UPR · EN TÊTE</span><strong>21,2 %</strong><b>9 455 votes</b><small>Relevé détaillé du vote participatif consulté le 8 décembre 2026.</small></div>
+<div class="lys-v241-live-total"><span>Votes exprimés affichés</span><strong>44 603</strong><small>Total du tableau détaillé au même relevé.</small></div>
+</div>
+<div class="lys-data-section-heading lys-v241-live-subhead"><div><span class="lys-data-eyebrow">CLASSEMENT PARTICIPATIF · 23 CANDIDATS</span><h4>Répartition des votes enregistrés</h4></div><p>Le pourcentage et le nombre de voix sont affichés pour chaque candidat. Les deux premiers ont des scores arrondis identiques ; le nombre de voix les départage.</p></div><section class="lys-media-chart-card lys-v242-live-chart"><div class="lys-data-chart-title"><div><span class="lys-data-eyebrow">CLASSEMENT PARTICIPATIF · 23 CANDIDATS</span><h3>Répartition des votes enregistrés</h3></div><span>Relevé · 8 déc. 2026</span></div><p class="lys-media-chart-intro">Les barres sont proportionnelles à la part des votes affichée par la plateforme. Le nombre de voix est précisé sous le pourcentage.</p><div aria-label="Résultats détaillés du vote participatif Votons, 8 décembre 2026" class="lys-v240-poll-list lys-v241-live-list">
+<div class="lys-v240-poll-row lys-v241-live-poll-row is-upr" data-party="upr" title="François Asselineau · UPR · 21,2 % · 9 455 votes.">
+<div class="lys-v240-poll-person"><strong>François Asselineau</strong><small>UPR</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:100.0%"></i></div>
+<strong class="lys-v240-poll-value">21,2 %<small class="lys-v241-vote-count">9 455 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="lfi" title="Jean-Luc Mélenchon · La France insoumise · LFI · 21,2 % · 9 446 votes.">
+<div class="lys-v240-poll-person"><strong>Jean-Luc Mélenchon</strong><small>La France insoumise · LFI</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:100.0%"></i></div>
+<strong class="lys-v240-poll-value">21,2 %<small class="lys-v241-vote-count">9 446 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="newenergy" title="David Lisnard · Nouvelle Énergie · 17,2 % · 7 652 votes.">
+<div class="lys-v240-poll-person"><strong>David Lisnard</strong><small>Nouvelle Énergie</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:81.1%"></i></div>
+<strong class="lys-v240-poll-value">17,2 %<small class="lys-v241-vote-count">7 652 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="rn" title="Marine Le Pen · Rassemblement national · RN · 13,2 % · 5 894 votes.">
+<div class="lys-v240-poll-person"><strong>Marine Le Pen</strong><small>Rassemblement national · RN</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:62.3%"></i></div>
+<strong class="lys-v240-poll-value">13,2 %<small class="lys-v241-vote-count">5 894 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="polony" title="Natacha Polony · Nous sommes la France · NSLF · 5,8 % · 2 590 votes.">
+<div class="lys-v240-poll-person"><strong>Natacha Polony</strong><small>Nous sommes la France · NSLF</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:27.4%"></i></div>
+<strong class="lys-v240-poll-value">5,8 %<small class="lys-v241-vote-count">2 590 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="pp" title="Raphaël Glucksmann · Place publique · 4,9 % · 2 202 votes.">
+<div class="lys-v240-poll-person"><strong>Raphaël Glucksmann</strong><small>Place publique</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:23.1%"></i></div>
+<strong class="lys-v240-poll-value">4,9 %<small class="lys-v241-vote-count">2 202 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="horizons" title="Édouard Philippe · Horizons · 2,7 % · 1 208 votes.">
+<div class="lys-v240-poll-person"><strong>Édouard Philippe</strong><small>Horizons</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:12.7%"></i></div>
+<strong class="lys-v240-poll-value">2,7 %<small class="lys-v241-vote-count">1 208 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="nonpartisan" title="Teddy Riner · La France qu’on veut · LFQV · 2,5 % · 1 107 votes.">
+<div class="lys-v240-poll-person"><strong>Teddy Riner</strong><small>La France qu’on veut · LFQV</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:11.8%"></i></div>
+<strong class="lys-v240-poll-value">2,5 %<small class="lys-v241-vote-count">1 107 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="lfh" title="Dominique de Villepin · La France humaniste · LFH · 2,0 % · 880 votes.">
+<div class="lys-v240-poll-person"><strong>Dominique de Villepin</strong><small>La France humaniste · LFH</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:9.4%"></i></div>
+<strong class="lys-v240-poll-value">2,0 %<small class="lys-v241-vote-count">880 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="reconquete" title="Éric Zemmour · Reconquête · 1,4 % · 645 votes.">
+<div class="lys-v240-poll-person"><strong>Éric Zemmour</strong><small>Reconquête</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:6.6%"></i></div>
+<strong class="lys-v240-poll-value">1,4 %<small class="lys-v241-vote-count">645 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="nonpartisan" title="Antoine Mikolajczak · Équinoxe · EQX · 1,2 % · 554 votes.">
+<div class="lys-v240-poll-person"><strong>Antoine Mikolajczak</strong><small>Équinoxe · EQX</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:5.7%"></i></div>
+<strong class="lys-v240-poll-value">1,2 %<small class="lys-v241-vote-count">554 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="lr" title="Bruno Retailleau · Les Républicains · LR · 1,0 % · 429 votes.">
+<div class="lys-v240-poll-person"><strong>Bruno Retailleau</strong><small>Les Républicains · LR</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:4.7%"></i></div>
+<strong class="lys-v240-poll-value">1,0 %<small class="lys-v241-vote-count">429 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="nonpartisan" title="Juan Branco · Les Ruches · 1,0 % · 427 votes.">
+<div class="lys-v240-poll-person"><strong>Juan Branco</strong><small>Les Ruches</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:4.7%"></i></div>
+<strong class="lys-v240-poll-value">1,0 %<small class="lys-v241-vote-count">427 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="re" title="Gabriel Attal · Renaissance · 0,8 % · 351 votes.">
+<div class="lys-v240-poll-person"><strong>Gabriel Attal</strong><small>Renaissance</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:3.8%"></i></div>
+<strong class="lys-v240-poll-value">0,8 %<small class="lys-v241-vote-count">351 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="pcf" title="Fabien Roussel · Parti communiste français · PCF · 0,6 % · 285 votes.">
+<div class="lys-v240-poll-person"><strong>Fabien Roussel</strong><small>Parti communiste français · PCF</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:2.8%"></i></div>
+<strong class="lys-v240-poll-value">0,6 %<small class="lys-v241-vote-count">285 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="nonpartisan" title="Selma Labib · Nouveau Parti anticapitaliste · NPA · 0,6 % · 256 votes.">
+<div class="lys-v240-poll-person"><strong>Selma Labib</strong><small>Nouveau Parti anticapitaliste · NPA</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:2.8%"></i></div>
+<strong class="lys-v240-poll-value">0,6 %<small class="lys-v241-vote-count">256 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="nonpartisan" title="Florian Philippot · Les Patriotes · 0,4 % · 200 votes.">
+<div class="lys-v240-poll-person"><strong>Florian Philippot</strong><small>Les Patriotes</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:1.9%"></i></div>
+<strong class="lys-v240-poll-value">0,4 %<small class="lys-v241-vote-count">200 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="le" title="Delphine Batho · Génération Écologie · GE · 0,4 % · 194 votes.">
+<div class="lys-v240-poll-person"><strong>Delphine Batho</strong><small>Génération Écologie · GE</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:1.9%"></i></div>
+<strong class="lys-v240-poll-value">0,4 %<small class="lys-v241-vote-count">194 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="dlf" title="Nicolas Dupont-Aignan · Debout la France · DLF · 0,4 % · 178 votes.">
+<div class="lys-v240-poll-person"><strong>Nicolas Dupont-Aignan</strong><small>Debout la France · DLF</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:1.9%"></i></div>
+<strong class="lys-v240-poll-value">0,4 %<small class="lys-v241-vote-count">178 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="nonpartisan" title="Xavier Bertrand · Étiquette indiquée « NF » par Votons · 0,4 % · 172 votes.">
+<div class="lys-v240-poll-person"><strong>Xavier Bertrand</strong><small>Étiquette indiquée « NF » par Votons</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:1.9%"></i></div>
+<strong class="lys-v240-poll-value">0,4 %<small class="lys-v241-vote-count">172 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="nonpartisan" title="Emmanuel Dubuisson · Étiquette indiquée « LG » par Votons · 0,4 % · 172 votes.">
+<div class="lys-v240-poll-person"><strong>Emmanuel Dubuisson</strong><small>Étiquette indiquée « LG » par Votons</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:1.9%"></i></div>
+<strong class="lys-v240-poll-value">0,4 %<small class="lys-v241-vote-count">172 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="nonpartisan" title="Anasse Kazib · Révolution permanente · RP · 0,4 % · 162 votes.">
+<div class="lys-v240-poll-person"><strong>Anasse Kazib</strong><small>Révolution permanente · RP</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:1.9%"></i></div>
+<strong class="lys-v240-poll-value">0,4 %<small class="lys-v241-vote-count">162 voix</small></strong>
+</div>
+<div class="lys-v240-poll-row lys-v241-live-poll-row" data-party="lo" title="Nathalie Arthaud · Lutte ouvrière · LO · 0,3 % · 144 votes.">
+<div class="lys-v240-poll-person"><strong>Nathalie Arthaud</strong><small>Lutte ouvrière · LO</small></div>
+<div aria-hidden="true" class="lys-v240-poll-track"><i style="width:1.4%"></i></div>
+<strong class="lys-v240-poll-value">0,3 %<small class="lys-v241-vote-count">144 voix</small></strong>
+</div>
+</div></section>
+
+<p class="lys-data-callout">Votons précise : un vote par visiteur ; le participant peut changer d’avis, et son vote précédent est remplacé plutôt qu’ajouté. Le classement peut donc évoluer. Il s’agit d’une consultation volontaire en ligne, sans échantillon aléatoire ni quotas représentatifs : elle ne constitue pas un sondage d’institut.</p>
+<footer class="lys-data-sources"><strong>Source du vote participatif</strong><a href="https://votons-2027.fr/" rel="noopener noreferrer" target="_blank">Votons 2027 · « Le sondage Votons » · résultats détaillés consultés le 8 décembre 2026 ↗</a></footer>
+</section>
+<section class="lys-data-tab-panel" data-lys-tab-panel="age" hidden="">
+<div class="lys-data-section-heading">
+<div><span class="lys-data-eyebrow">VOTONS 2027 · DERNIER SONDAGE PUBLIÉ · DÉCEMBRE 2026</span><h3>Âge des personnes interrogées</h3></div>
+<p>Composition redressée de l’échantillon du sondage Toluna Harris Interactive repris par Votons, et non répartition des votes par âge.</p>
+</div>
+<div class="lys-v242-age-summary">
+<article><span>Personnes inscrites sur les listes électorales</span><strong>2 103</strong><small>Échantillon analysé</small></article>
+<article><span>Terrain de l’enquête</span><strong>2–3 déc.</strong><small>Publication · 7 décembre 2026</small></article>
+<article><span>Redressement</span><strong>5 critères</strong><small>Sexe, âge, PCS, région et vote antérieur</small></article>
+</div>
+<section class="lys-media-chart-card lys-v242-age-chart">
+<div class="lys-data-chart-title">
+<div><span class="lys-data-eyebrow">STRUCTURE D’ÂGE · DONNÉES REDRESSÉES</span><h3>Répartition de l’échantillon par tranche d’âge</h3></div>
+<span>En % · 2026</span>
+</div>
+<p class="lys-media-chart-intro">Parts redressées de l’échantillon représentatif des personnes inscrites sur les listes électorales. Les barres sont mises à l’échelle sur le groupe le plus représenté (25 %).</p>
+<div aria-label="Répartition de l’échantillon par âge" class="lys-data-bars lys-media-bars lys-v242-age-bars">
+<div class="lys-data-bar-row"><span class="lys-data-label">18–24 ans</span><span class="lys-data-track"><i style="width:40%"></i></span><strong>10 % <small>brut : 10 %</small></strong></div>
+<div class="lys-data-bar-row"><span class="lys-data-label">25–34 ans</span><span class="lys-data-track"><i style="width:60%"></i></span><strong>15 % <small>brut : 15 %</small></strong></div>
+<div class="lys-data-bar-row"><span class="lys-data-label">35–49 ans</span><span class="lys-data-track"><i style="width:100%"></i></span><strong>25 % <small>brut : 24 %</small></strong></div>
+<div class="lys-data-bar-row"><span class="lys-data-label">50–64 ans</span><span class="lys-data-track"><i style="width:100%"></i></span><strong>25 % <small>brut : 26 %</small></strong></div>
+<div class="lys-data-bar-row"><span class="lys-data-label">65 ans et plus</span><span class="lys-data-track"><i style="width:100%"></i></span><strong>25 % <small>brut : 25 %</small></strong></div>
+</div>
+<p class="lys-v242-age-footnote">La notice publie les parts brutes et les parts redressées. Les valeurs principales du graphique utilisent les parts redressées, qui totalisent 100 %.</p>
+</section>
+<p class="lys-data-callout"><strong>Important :</strong> ces chiffres décrivent l’échantillon du sondage d’institut. Ils ne décrivent pas l’âge des visiteurs qui votent dans la consultation participative du site Votons et ne donnent pas les intentions de vote propres à chaque tranche d’âge.</p>
+<footer class="lys-data-sources">
+<strong>Sources &amp; relevé</strong>
+<a href="https://votons-2027.fr/sondages" rel="noopener noreferrer" target="_blank">Votons 2027 · baromètre présidentiel et dernier sondage publié le 7 décembre 2026 ↗</a>
+<a href="https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf" rel="noopener noreferrer" target="_blank">Commission des sondages · notice Toluna Harris Interactive pour M6, RTL et L’Express · terrain 2–3 décembre 2026 · page 6, données socio-démographiques ↗</a>
+</footer>
+</section>
+<section class="lys-data-tab-panel" data-lys-tab-panel="method" hidden="">
+<div class="lys-data-section-heading"><div><span class="lys-data-eyebrow">MÉTHODE · PÉRIMÈTRE · LIMITES</span><h3>Deux mesures différentes, présentées séparément</h3></div></div>
+<div class="lys-v241-method-grid">
+<article><span class="lys-data-eyebrow">A · BAROMÈTRE PRÉSIDENTIEL</span><h4>Moyenne des instituts</h4><p>Votons reprend les sondages de premier tour publiés par des instituts (Ifop, Ipsos, Elabe, Harris Interactive, OpinionWay, Cluster17, YouGov…). La moyenne est calculée sur une fenêtre glissante de 45 jours ; les enquêtes récentes et les échantillons plus importants pèsent davantage selon la méthode publiée par Votons.</p><p>Au 8 décembre 2026, François Asselineau est à <strong>1,4 %</strong> sur <strong>2 mesures Cluster17</strong> recensées dans la fenêtre. La page détaille notamment les résultats du 26 novembre (1,5 %) et du 10 novembre (1,0 %).</p></article>
+<article><span class="lys-data-eyebrow">B · VOTE PARTICIPATIF</span><h4>Votes des visiteurs</h4><p>Le vote participatif recueille les choix des visiteurs qui décident de participer. Au relevé consulté le 8 décembre 2026, François Asselineau y est affiché à <strong>21,2 %</strong>, soit <strong>9 455 votes</strong>, sur un compteur total de <strong>44 603 votes</strong>.</p><p>Votons précise qu’un vote par visiteur peut être modifié : le choix précédent est remplacé, il n’est pas ajouté. Cette consultation ouverte ne suit pas une méthode d’échantillonnage représentatif. Elle décrit les suffrages exprimés sur la plateforme et ne doit pas être présentée comme une intention de vote mesurée dans la population française.</p></article>
+</div>
+<ul class="lys-data-method-list">
+<li>Les chiffres de 1,4 % et de 21,2 % ne sont ni fusionnés ni comparés comme s’ils provenaient de la même enquête : leurs populations, leurs méthodes et leurs objectifs sont différents.</li>
+<li>Le baromètre présidentiel Votons est une agrégation de sondages d’instituts, actualisée le 8 décembre 2026, sur 45 jours. La page annonce une incertitude indicative de ± 2,8 points.</li>
+<li>Le vote participatif est dynamique : son nombre de voix et les pourcentages peuvent évoluer à chaque nouveau vote. Les valeurs affichées dans LYS constituent un relevé daté du 8 décembre 2026, pas un compteur synchronisé en direct.</li>
+<li>Pour François Asselineau, le nombre de mesures dans le baromètre est faible (deux) ; la moyenne doit être lue avec prudence.</li>
+<li>Les instituts ne testent pas toujours les mêmes candidatures ni les mêmes hypothèses. Les lignes du baromètre ne s’additionnent donc pas nécessairement à 100 %.</li>
+</ul>
+<article class="lys-v242-age-method"><span class="lys-data-eyebrow">C · STRUCTURE D’ÂGE DE L’ÉCHANTILLON</span><h4>Composition du sondage le plus récent</h4><p>Les tranches d’âge proviennent de la notice Toluna Harris Interactive pour M6, RTL et L’Express, terrain du 2 au 3 décembre 2026. La base analysée compte 2 103 personnes inscrites sur les listes électorales. Le graphique utilise les parts redressées : 10 % (18–24 ans), 15 % (25–34 ans), 25 % (35–49 ans), 25 % (50–64 ans) et 25 % (65 ans et plus). Il s’agit de la structure de l’échantillon, pas de l’âge des visiteurs du vote participatif Votons.</p></article><footer class="lys-data-sources">
+<strong>Sources &amp; consultation</strong>
+<a href="https://votons-2027.fr/sondages" rel="noopener noreferrer" target="_blank">Votons 2027 · classement, moyenne sur 45 jours et méthode · actualisation du 8 décembre 2026 ↗</a>
+<a href="https://votons-2027.fr/" rel="noopener noreferrer" target="_blank">Votons 2027 · vote participatif et compteur consulté le 8 décembre 2026 ↗</a>
+<a href="https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf" rel="noopener noreferrer" target="_blank">Commission des sondages · notice Toluna Harris Interactive · échantillon et données socio-démographiques · décembre 2026 ↗</a></footer>
+</section>
 </div>
 </section>
 </div>
@@ -2885,5 +3553,6 @@ for (const [beliefPersonName, beliefData] of Object.entries(LYS_BELIEF_BUBBLES_V
 <script src="croyances-complements.js?v=9"></script>
 <script src="reines-v232.js?v=232"></script>
 <script src="politique-correctifs-v236.js?v=236"></script>
+
 </body></html>
 

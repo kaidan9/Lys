@@ -1,0 +1,33 @@
+LYS V242 — MISE A JOUR SONDAGES ET AGES
+
+Ce patch met a jour la fenetre Sondages directement dans le fichier index.html existant.
+Il ne contient aucune page HTML et ne copie aucun fichier HTML ou CSS dans le site.
+
+CONTENU :
+- Derniere structure d'age du sondage Toluna Harris Interactive, terrain des 2-3 decembre 2026.
+- Cinq tranches d'age, avec parts brutes et redressees.
+- Refonte visuelle inspiree de la fenetre Apparitions dans les medias.
+- Correction des defilements imbriques : une seule barre de defilement dans la fenetre Sondages.
+- Conservation du barometre Votons et du vote participatif deja integres a V241.
+
+INSTALLATION :
+1. Extraire le ZIP dans un dossier separe du site.
+2. Lancer Installer_MAJ_LYS_V242.bat.
+3. Choisir le dossier racine de LYS contenant index.html.
+4. Recharger le site avec Ctrl + F5.
+
+Avant ecriture, le script cree une sauvegarde index.html.sauvegarde-v242-date-heure.
+Le patch remplace uniquement le bloc surveyDataOverlay dans index.html et ajoute un bloc de styles integre dans head.
+Il fonctionne que la fenetre soit encore en V240 ou deja en V241.
+
+REPARTITION REDRESSEE :
+18-24 ans : 10 % (brut 10 %)
+25-34 ans : 15 % (brut 15 %)
+35-49 ans : 25 % (brut 24 %)
+50-64 ans : 25 % (brut 26 %)
+65 ans et plus : 25 % (brut 25 %)
+
+Source : notice Toluna Harris Interactive pour M6, RTL et L'Express, terrain 2-3 decembre 2026, 2 103 personnes inscrites sur les listes electorales. La repartition decrit l'echantillon, pas les votes par age ni les utilisateurs du vote participatif Votons.
+
+
+Correctif installateur : le contrôle des 23 lignes du vote Votons compte désormais la classe HTML complète réellement présente sur chaque ligne. Le contrôle précédent cherchait une classe en début d'attribut et refusait à tort un classement valide.

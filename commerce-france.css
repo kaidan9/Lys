@@ -1,0 +1,294 @@
+/* LYS · Commerce & énergie */
+.lys-commerce-section {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(54px, 7vw, 100px) clamp(16px, 4vw, 52px);
+  color: #e9eef5;
+  background:
+    radial-gradient(ellipse at 18% 22%, rgba(35, 91, 126, .18), transparent 38%),
+    radial-gradient(ellipse at 86% 76%, rgba(180, 145, 41, .12), transparent 40%),
+    linear-gradient(145deg, #091321 0%, #0c1726 48%, #101a28 100%);
+  overflow: hidden;
+}
+.lys-commerce-section::before,
+.lys-commerce-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(151, 174, 193, .08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.lys-commerce-section::before { width: 720px; height: 720px; right: -310px; top: -360px; }
+.lys-commerce-section::after { width: 520px; height: 520px; left: -250px; bottom: -270px; }
+.lys-commerce-inner { width: min(1540px, 100%); margin: 0 auto; position: relative; }
+.lys-commerce-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin: 0 0 28px; }
+.lys-commerce-kicker, .lys-commerce-overline { display: inline-block; color: #d3bb65; letter-spacing: .16em; font-size: .68rem; font-weight: 800; text-transform: uppercase; }
+.lys-commerce-heading h2 { margin: 9px 0 10px; color: #f3f5f7; font: 700 clamp(2rem, 4vw, 3.8rem)/1.02 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+.lys-commerce-intro { max-width: 780px; margin: 0; color: #aab8c6; font-size: .98rem; line-height: 1.7; }
+.lys-commerce-date-stamp { min-width: 158px; padding: 14px 17px; border-left: 2px solid #c7a949; background: rgba(255,255,255,.035); display: grid; gap: 4px; }
+.lys-commerce-date-stamp span { color: #8799aa; font-size: .6rem; letter-spacing: .15em; font-weight: 800; }
+.lys-commerce-date-stamp strong { color: #f2df9b; font-size: 1.2rem; letter-spacing: .04em; }
+.lys-commerce-date-stamp small { color: #8d9ba9; font-size: .72rem; }
+.lys-commerce-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; }
+.lys-commerce-kpi { min-width: 0; padding: 18px 20px; border: 1px solid rgba(178,195,211,.13); border-radius: 13px; background: linear-gradient(135deg, rgba(255,255,255,.065), rgba(255,255,255,.018)); box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+.lys-commerce-kpi span { display: block; color: #aab8c6; font-size: .78rem; font-weight: 700; }
+.lys-commerce-kpi strong { display: block; margin: 6px 0 3px; color: #eef4fa; font: 700 clamp(1.7rem, 3vw, 2.35rem)/1.05 Georgia, "Times New Roman", serif; font-variant-numeric: tabular-nums; }
+.lys-commerce-kpi small { color: #8192a3; font-size: .7rem; }
+.lys-commerce-kpi.is-export { border-top: 2px solid #66b9d5; }
+.lys-commerce-kpi.is-import { border-top: 2px solid #d4b44c; }
+.lys-commerce-kpi.is-balance { border-top: 2px solid #b77c71; }
+.lys-commerce-main-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, .82fr); align-items: start; gap: 16px; }
+.lys-commerce-panel { min-width: 0; border: 1px solid rgba(174,194,211,.14); border-radius: 17px; background: linear-gradient(145deg, rgba(20,33,49,.95), rgba(12,23,36,.96)); box-shadow: 0 18px 45px rgba(0,0,0,.18); }
+.lys-commerce-radial-panel, .lys-commerce-energy-panel, .lys-commerce-trend-panel { padding: clamp(15px, 2vw, 25px); }
+.lys-commerce-panel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 15px; margin: 0 0 12px; }
+.lys-commerce-panel-head h3 { margin: 5px 0 0; color: #f0f3f6; font: 700 clamp(1.2rem, 2vw, 1.7rem)/1.15 Georgia, "Times New Roman", serif; }
+.lys-commerce-direction-legend, .lys-commerce-trend-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: #aab8c6; font-size: .72rem; }
+.lys-commerce-direction-legend span, .lys-commerce-trend-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.lys-commerce-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.lys-commerce-dot.export { background: #64b6d2; box-shadow: 0 0 10px rgba(100,182,210,.35); }
+.lys-commerce-dot.import { background: #d6b642; box-shadow: 0 0 10px rgba(214,182,66,.3); }
+.lys-commerce-radial-wrap { width: 100%; position: relative; overflow: hidden; border-radius: 13px; background: radial-gradient(ellipse at 50% 50%, rgba(62,91,117,.2), transparent 54%), linear-gradient(180deg, rgba(3,10,18,.26), rgba(4,11,19,.05)); }
+.lys-commerce-radial { display: block; width: 100%; height: auto; min-height: 320px; }
+.lys-commerce-rings circle { fill: none; stroke: rgba(163,187,207,.15); stroke-width: 1; stroke-dasharray: 2 7; }
+.lys-commerce-rings path { fill: none; stroke: rgba(163,187,207,.09); stroke-width: 1; stroke-dasharray: 3 8; }
+.lys-commerce-side-label { font: 800 13px/1 Arial, sans-serif; letter-spacing: .17em; }
+.lys-commerce-side-label.export-label { fill: #8dd3e7; }
+.lys-commerce-side-label.import-label { fill: #ead37b; }
+.lys-commerce-sector { stroke: rgba(7,15,24,.82); stroke-width: 1.5; opacity: .94; cursor: help; transition: opacity .16s ease, filter .16s ease, stroke-width .16s ease; }
+.lys-commerce-sector:hover, .lys-commerce-sector:focus { opacity: 1; stroke: #f4f3e7; stroke-width: 2.3; filter: url(#lysCommerceGlow); outline: none; }
+.lys-commerce-sector-emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 18px; pointer-events: none; filter: drop-shadow(0 1px 3px rgba(0,0,0,.85)); }
+.lys-commerce-france-department { fill: #d8c77d; fill-opacity: .92; stroke: #786d45; stroke-width: .42; vector-effect: non-scaling-stroke; }
+.lys-commerce-map-title { fill: #f3e6ae; font: 800 16px/1 Arial, sans-serif; letter-spacing: .25em; }
+.lys-commerce-map-subtitle { fill: #a7b5c3; font: 700 7px/1 Arial, sans-serif; letter-spacing: .18em; }
+.lys-commerce-center-note { fill: #8fa0b0; font: 600 10px/1 Arial, sans-serif; letter-spacing: .06em; }
+.lys-commerce-tooltip { position: absolute; z-index: 4; width: min(245px, 85%); white-space: pre-line; padding: 10px 12px; border: 1px solid rgba(220,205,147,.45); border-radius: 9px; color: #edf2f7; background: rgba(7,15,25,.96); font-size: .72rem; line-height: 1.55; box-shadow: 0 10px 24px rgba(0,0,0,.35); pointer-events: none; }
+.lys-commerce-tooltip[hidden] { display: none; }
+.lys-commerce-category-table { display: grid; gap: 0; margin-top: 9px; border: 1px solid rgba(167,189,207,.13); border-radius: 10px; overflow: hidden; }
+.lys-commerce-table-head, .lys-commerce-table-row { display: grid; grid-template-columns: minmax(230px, 1.7fr) minmax(78px, .65fr) minmax(78px, .65fr) minmax(78px, .65fr); align-items: center; gap: 8px; padding: 9px 12px; }
+.lys-commerce-table-head { color: #a9bac8; background: rgba(255,255,255,.045); font-size: .66rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.lys-commerce-table-row { border-top: 1px solid rgba(167,189,207,.09); color: #dce5ed; font-size: .73rem; font-variant-numeric: tabular-nums; }
+.lys-commerce-table-row:nth-child(odd) { background: rgba(255,255,255,.018); }
+.lys-commerce-table-row strong { text-align: right; white-space: nowrap; }
+.lys-commerce-table-row .positive { color: #82cfaa; }
+.lys-commerce-table-row .negative { color: #e5a29a; }
+.lys-commerce-product-name { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.lys-commerce-product-name b { width: 25px; flex: 0 0 25px; font-size: 1.15rem; text-align: center; }
+.lys-commerce-product-name > span { min-width: 0; }
+.lys-commerce-product-name small { display: block; margin-top: 2px; color: #8496a7; font-size: .61rem; line-height: 1.4; font-weight: 400; }
+.lys-commerce-chart-note { margin: 10px 2px 0; color: #8192a2; font-size: .67rem; line-height: 1.6; }
+.lys-commerce-energy-mark { color: #e6d17b; font-size: 2rem; filter: drop-shadow(0 0 12px rgba(230,209,123,.2)); }
+.lys-commerce-energy-intro { margin: 0 0 15px; color: #9eafbf; font-size: .82rem; line-height: 1.6; }
+.lys-commerce-flow-list { display: grid; gap: 8px; }
+.lys-commerce-flow-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 11px; background: rgba(255,255,255,.035); border-left: 3px solid transparent; }
+.lys-commerce-flow-item.produced { border-left-color: #7ebc97; }
+.lys-commerce-flow-item.received { border-left-color: #d4ad4c; }
+.lys-commerce-flow-item.sent { border-left-color: #6aafd0; }
+.lys-commerce-flow-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; border-radius: 10px; background: rgba(255,255,255,.06); font-size: 1.25rem; }
+.lys-commerce-flow-item small { display: block; color: #94a5b4; font-size: .68rem; }
+.lys-commerce-flow-item strong { display: block; margin: 2px 0; color: #f1f3f5; font: 700 1.45rem/1.1 Georgia, "Times New Roman", serif; font-variant-numeric: tabular-nums; }
+.lys-commerce-flow-item em { display: block; color: #8293a3; font-size: .62rem; font-style: normal; }
+.lys-commerce-energy-legend { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 12px 1px 17px; color: #8fa0b0; font-size: .63rem; }
+.lys-commerce-energy-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.lys-commerce-energy-legend i { width: 7px; height: 7px; border-radius: 50%; }
+.lys-commerce-energy-legend i.produced { background: #7ebc97; }
+.lys-commerce-energy-legend i.received { background: #d4ad4c; }
+.lys-commerce-energy-legend i.sent { background: #6aafd0; }
+.lys-commerce-electricity-callout { padding: 14px; border: 1px solid rgba(216,192,103,.23); border-radius: 12px; background: linear-gradient(135deg, rgba(167,135,39,.14), rgba(24,43,59,.25)); }
+.lys-commerce-electricity-head { display: flex; justify-content: space-between; gap: 8px; color: #cbb96d; font-size: .6rem; font-weight: 800; letter-spacing: .1em; }
+.lys-commerce-electricity-head strong { color: #99adbf; }
+.lys-commerce-electricity-total { display: flex; align-items: baseline; gap: 8px; margin: 7px 0 10px; }
+.lys-commerce-electricity-total strong { color: #f0e2a8; font: 700 2rem/1 Georgia, "Times New Roman", serif; }
+.lys-commerce-electricity-total span { color: #91a2b1; font-size: .72rem; }
+.lys-commerce-electricity-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lys-commerce-electricity-stats div { padding-top: 8px; border-top: 1px solid rgba(216,192,103,.18); }
+.lys-commerce-electricity-stats b { display: block; color: #e5eaf0; font-size: 1.04rem; font-variant-numeric: tabular-nums; }
+.lys-commerce-electricity-stats small { display: block; margin-top: 3px; color: #8496a5; font-size: .58rem; line-height: 1.3; }
+.lys-commerce-electricity-mix { margin-top: 17px; }
+.lys-commerce-electricity-mix > span { display: block; margin-bottom: 7px; font-size: .58rem; }
+.lys-commerce-electricity-mix > div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 1px; border-bottom: 1px solid rgba(167,189,207,.09); color: #aab9c5; font-size: .71rem; }
+.lys-commerce-electricity-mix b { color: #e4e9ef; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lys-commerce-trend-panel { margin-top: 16px; }
+.lys-commerce-trend-subtitle { margin: 6px 0 0; color: #8799a9; font-size: .75rem; }
+.lys-commerce-trend-legend i { width: 17px; height: 3px; display: inline-block; border-radius: 2px; }
+.lys-commerce-trend-legend i.decarb { background: #e5c85f; }
+.lys-commerce-trend-legend i.renewable { background: #69c5aa; }
+.lys-commerce-trend-legend i.nondecarb { background: #d47e6f; border-top: 1px dashed #d47e6f; background: transparent; }
+.lys-commerce-trend-legend i.fossil { background: #e58b59; }
+.lys-commerce-line-wrap { margin-top: 7px; padding: 8px 10px 2px; border-radius: 12px; background: rgba(2,9,16,.22); }
+.lys-commerce-line { display: block; width: 100%; height: auto; }
+.lys-commerce-gridline { stroke: rgba(161,181,198,.16); stroke-width: 1; stroke-dasharray: 3 6; }
+.lys-commerce-axis-label { fill: #8093a4; font: 11px/1 Arial, sans-serif; }
+.lys-commerce-axis-right { fill: #d99a70; }
+.lys-commerce-chart-unit { fill: #a9b8c5; font: 700 10px/1 Arial, sans-serif; letter-spacing: .13em; }
+.lys-commerce-line-path { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.lys-commerce-line-path.decarb { stroke: #e5c85f; }
+.lys-commerce-line-path.renewable { stroke: #69c5aa; }
+.lys-commerce-line-path.nondecarb { stroke: #d47e6f; stroke-width: 2.4; stroke-dasharray: 7 6; }
+.lys-commerce-line-path.fossil { stroke: #e58b59; stroke-width: 3.2; }
+.lys-commerce-line-dot { stroke: #101b29; stroke-width: 2; cursor: help; }
+.lys-commerce-line-dot.decarb { fill: #e5c85f; }
+.lys-commerce-line-dot.renewable { fill: #69c5aa; }
+.lys-commerce-line-dot.nondecarb { fill: #d47e6f; }
+.lys-commerce-line-dot.fossil { fill: #e58b59; }
+.lys-commerce-line-dot:focus { stroke: #fff; stroke-width: 3; outline: none; }
+.lys-commerce-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; color: #8ea0af; font-size: .68rem; }
+.lys-commerce-sources > span { color: #d1bd72; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.lys-commerce-sources a { color: #9dcadd; text-decoration: none; border-bottom: 1px solid rgba(157,202,221,.32); }
+.lys-commerce-sources a:hover { color: #e4f6ff; border-color: currentColor; }
+.lys-commerce-sources small { flex: 1 0 100%; max-width: 1200px; color: #788a9a; font-size: .64rem; line-height: 1.55; }
+.lys-commerce-arrived .lys-commerce-panel { animation: lysCommerceIn .45s ease both; }
+@keyframes lysCommerceIn { from { opacity: .7; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1100px) {
+  .lys-commerce-main-grid { grid-template-columns: minmax(0, 1fr); }
+  .lys-commerce-energy-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+  .lys-commerce-energy-panel > .lys-commerce-panel-head,
+  .lys-commerce-energy-panel > .lys-commerce-energy-intro,
+  .lys-commerce-energy-panel > .lys-commerce-flow-list,
+  .lys-commerce-energy-panel > .lys-commerce-energy-legend { grid-column: 1 / -1; }
+  .lys-commerce-electricity-callout, .lys-commerce-electricity-mix { align-self: stretch; }
+}
+@media (max-width: 700px) {
+  .lys-commerce-heading { align-items: flex-start; flex-direction: column; }
+  .lys-commerce-date-stamp { min-width: 0; padding: 9px 12px; }
+  .lys-commerce-kpis { grid-template-columns: 1fr; gap: 8px; }
+  .lys-commerce-kpi { padding: 13px 15px; }
+  .lys-commerce-kpi strong { font-size: 1.75rem; }
+  .lys-commerce-panel-head { align-items: flex-start; flex-direction: column; }
+  .lys-commerce-direction-legend, .lys-commerce-trend-legend { gap: 8px 12px; }
+  .lys-commerce-radial { min-height: 0; }
+  .lys-commerce-table-head, .lys-commerce-table-row { grid-template-columns: minmax(0, 1.45fr) minmax(65px, .7fr) minmax(65px, .7fr); gap: 6px; padding: 8px; }
+  .lys-commerce-table-head span:last-child, .lys-commerce-table-row > strong:last-child { display: none; }
+  .lys-commerce-table-row { font-size: .66rem; }
+  .lys-commerce-product-name small { display: none; }
+  .lys-commerce-product-name { gap: 5px; }
+  .lys-commerce-product-name b { width: 21px; flex-basis: 21px; font-size: 1rem; }
+  .lys-commerce-energy-panel { display: block; }
+  .lys-commerce-energy-panel > * { margin-bottom: 12px; }
+  .lys-commerce-electricity-stats { gap: 5px; }
+  .lys-commerce-electricity-stats b { font-size: .9rem; }
+  .lys-commerce-electricity-stats small { font-size: .54rem; }
+  .lys-commerce-line-wrap { overflow-x: auto; }
+  .lys-commerce-line { min-width: 590px; }
+  .lys-commerce-sources { gap: 9px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lys-commerce-arrived .lys-commerce-panel { animation: none; }
+  .lys-commerce-sector { transition: none; }
+}
+
+
+/* LYS V239 — finition de l'infographie radiale et carte centrale */
+.lys-commerce-radial-wrap {
+  border: 1px solid rgba(139, 171, 194, .10);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(93, 132, 160, .17) 0, rgba(33, 64, 88, .10) 23%, transparent 48%),
+    radial-gradient(circle at 50% 50%, transparent 0 30%, rgba(116, 148, 171, .025) 30.2% 48%, transparent 48.2%),
+    linear-gradient(180deg, rgba(4, 12, 21, .46), rgba(7, 17, 28, .18));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), inset 0 -25px 55px rgba(0,0,0,.10);
+}
+.lys-commerce-radial { min-height: 0; overflow: visible; }
+.lys-commerce-rings circle { stroke: rgba(165, 190, 210, .16); stroke-width: 1; stroke-dasharray: 2 8; }
+.lys-commerce-rings circle:first-child { stroke: rgba(222, 203, 132, .30); stroke-dasharray: none; }
+.lys-commerce-rings circle:last-of-type { stroke: rgba(165, 190, 210, .19); stroke-dasharray: 1 7; }
+.lys-commerce-rings path { stroke: rgba(165, 190, 210, .075); stroke-dasharray: 2 9; }
+.lys-commerce-sector { opacity: .97; stroke: rgba(5, 14, 23, .88); stroke-width: 1.15; }
+.lys-commerce-sector.is-export { filter: drop-shadow(0 3px 7px rgba(63, 165, 201, .16)); }
+.lys-commerce-sector.is-import { filter: drop-shadow(0 3px 7px rgba(208, 174, 64, .13)); }
+.lys-commerce-sector:hover, .lys-commerce-sector:focus { stroke: #fff8df; stroke-width: 2.2; }
+.lys-commerce-icon-marker { pointer-events: none; }
+.lys-commerce-icon-disc { fill: rgba(10, 22, 34, .94); stroke: rgba(177, 197, 211, .45); stroke-width: 1; }
+.lys-commerce-sector-emoji { font-size: 15px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.75)); }
+.lys-commerce-france-map-shape { opacity: .98; }
+.lys-commerce-france-department {
+  fill: url(#lysCommerceMapFill);
+  fill-opacity: .97;
+  stroke: #594f36;
+  stroke-width: .52;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  vector-effect: non-scaling-stroke;
+}
+.lys-commerce-france-department:nth-child(3n) { fill-opacity: .91; }
+.lys-commerce-france-department:nth-child(4n) { fill-opacity: .86; }
+.lys-commerce-flag rect { stroke: rgba(255,255,255,.4); stroke-width: .45; }
+.lys-commerce-map-title { fill: #fff0b5; font-size: 16px; letter-spacing: .28em; paint-order: stroke; stroke: rgba(9,19,30,.8); stroke-width: 2px; }
+.lys-commerce-map-subtitle { fill: #aebdcc; font-size: 7px; letter-spacing: .20em; }
+.lys-commerce-center-note { fill: #9aabba; font-size: 10px; }
+.lys-commerce-panel { backdrop-filter: blur(7px); }
+.lys-commerce-kpi { transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+.lys-commerce-kpi:hover { transform: translateY(-2px); border-color: rgba(191, 207, 220, .24); }
+.lys-commerce-panel-head h3 { letter-spacing: -.015em; }
+.lys-commerce-category-table { background: rgba(6, 14, 23, .20); }
+.lys-commerce-table-head { position: sticky; top: 0; }
+@media (max-width: 700px) {
+  .lys-commerce-radial-wrap { border-radius: 10px; }
+  .lys-commerce-radial { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lys-commerce-kpi { transition: none; }
+}
+
+
+/* LYS V240 — France métropolitaine en silhouette unique */
+.lys-commerce-france-map-shape { opacity: 1; }
+.lys-commerce-france-silhouette {
+  fill: url(#lysCommerceMapFill);
+  stroke: rgba(255, 242, 193, .78);
+  stroke-width: 1.35;
+  stroke-linejoin: round;
+  paint-order: fill stroke;
+  filter: drop-shadow(0 2px 8px rgba(212, 178, 83, .23));
+}
+.lys-commerce-france-department { display: none !important; }
+.lys-commerce-flag,
+.lys-commerce-map-title,
+.lys-commerce-map-subtitle,
+.lys-commerce-center-note { display: none !important; }
+.lys-commerce-sector {
+  stroke-linejoin: round;
+  stroke-width: 1.05;
+}
+.lys-commerce-sector.is-export {
+  filter: drop-shadow(0 2px 7px rgba(77, 177, 210, .19));
+}
+.lys-commerce-sector.is-import {
+  filter: drop-shadow(0 2px 7px rgba(220, 184, 67, .17));
+}
+.lys-commerce-icon-disc {
+  fill: rgba(8, 19, 30, .96);
+  stroke: rgba(188, 207, 220, .52);
+  stroke-width: 1;
+}
+.lys-commerce-rings circle:first-child {
+  stroke: rgba(221, 201, 127, .35);
+}
+
+
+/* LYS V240 — médaillon central épuré et carte mieux mise en valeur */
+#lysCommerceMapGroup > circle:first-child {
+  fill: url(#lysCommerceCore);
+  stroke: rgba(224, 199, 115, .88);
+  stroke-width: 1.35;
+}
+#lysCommerceMapGroup > circle:nth-child(2) {
+  stroke: rgba(182, 199, 211, .13);
+  stroke-width: .8;
+  stroke-dasharray: 1.5 7;
+}
+#lysCommerceMapGroup > circle:nth-child(3) { display: none; }
+.lys-commerce-france-silhouette {
+  fill: url(#lysCommerceMapFill);
+  stroke: rgba(255, 242, 204, .92);
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  paint-order: fill stroke;
+  filter: drop-shadow(0 3px 10px rgba(221, 185, 91, .30));
+}
+
+/* V240 — finition du médaillon et des repères produits */
+.lys-commerce-icon-disc { fill: rgba(7, 18, 30, .98); stroke: rgba(205, 220, 229, .62); stroke-width: 1.05; }
+.lys-commerce-sector-emoji { font-size: 16px; }
+.lys-commerce-sector:focus-visible { outline: none; stroke: #fff7db; stroke-width: 2.4; filter: drop-shadow(0 0 8px rgba(255,244,204,.32)); }
+.lys-commerce-france-silhouette { stroke-width: 1.45; filter: drop-shadow(0 4px 12px rgba(221,185,91,.34)); }
