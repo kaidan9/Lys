@@ -1,0 +1,663 @@
+/* LYS · Commerce & énergie */
+.lys-commerce-section {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(54px, 7vw, 100px) clamp(16px, 4vw, 52px);
+  color: #e9eef5;
+  background:
+    radial-gradient(ellipse at 18% 22%, rgba(35, 91, 126, .18), transparent 38%),
+    radial-gradient(ellipse at 86% 76%, rgba(180, 145, 41, .12), transparent 40%),
+    linear-gradient(145deg, #091321 0%, #0c1726 48%, #101a28 100%);
+  overflow: hidden;
+}
+.lys-commerce-section::before,
+.lys-commerce-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(151, 174, 193, .08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.lys-commerce-section::before { width: 720px; height: 720px; right: -310px; top: -360px; }
+.lys-commerce-section::after { width: 520px; height: 520px; left: -250px; bottom: -270px; }
+.lys-commerce-inner { width: min(1540px, 100%); margin: 0 auto; position: relative; }
+.lys-commerce-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin: 0 0 28px; }
+.lys-commerce-kicker, .lys-commerce-overline { display: inline-block; color: #d3bb65; letter-spacing: .16em; font-size: .68rem; font-weight: 800; text-transform: uppercase; }
+.lys-commerce-heading h2 { margin: 9px 0 10px; color: #f3f5f7; font: 700 clamp(2rem, 4vw, 3.8rem)/1.02 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+.lys-commerce-intro { max-width: 780px; margin: 0; color: #aab8c6; font-size: .98rem; line-height: 1.7; }
+.lys-commerce-date-stamp { min-width: 158px; padding: 14px 17px; border-left: 2px solid #c7a949; background: rgba(255,255,255,.035); display: grid; gap: 4px; }
+.lys-commerce-date-stamp span { color: #8799aa; font-size: .6rem; letter-spacing: .15em; font-weight: 800; }
+.lys-commerce-date-stamp strong { color: #f2df9b; font-size: 1.2rem; letter-spacing: .04em; }
+.lys-commerce-date-stamp small { color: #8d9ba9; font-size: .72rem; }
+.lys-commerce-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; }
+.lys-commerce-kpi { min-width: 0; padding: 18px 20px; border: 1px solid rgba(178,195,211,.13); border-radius: 13px; background: linear-gradient(135deg, rgba(255,255,255,.065), rgba(255,255,255,.018)); box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+.lys-commerce-kpi span { display: block; color: #aab8c6; font-size: .78rem; font-weight: 700; }
+.lys-commerce-kpi strong { display: block; margin: 6px 0 3px; color: #eef4fa; font: 700 clamp(1.7rem, 3vw, 2.35rem)/1.05 Georgia, "Times New Roman", serif; font-variant-numeric: tabular-nums; }
+.lys-commerce-kpi small { color: #8192a3; font-size: .7rem; }
+.lys-commerce-kpi.is-export { border-top: 2px solid #66b9d5; }
+.lys-commerce-kpi.is-import { border-top: 2px solid #d4b44c; }
+.lys-commerce-kpi.is-balance { border-top: 2px solid #b77c71; }
+.lys-commerce-main-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, .82fr); align-items: start; gap: 16px; }
+.lys-commerce-panel { min-width: 0; border: 1px solid rgba(174,194,211,.14); border-radius: 17px; background: linear-gradient(145deg, rgba(20,33,49,.95), rgba(12,23,36,.96)); box-shadow: 0 18px 45px rgba(0,0,0,.18); }
+.lys-commerce-radial-panel, .lys-commerce-energy-panel, .lys-commerce-trend-panel { padding: clamp(15px, 2vw, 25px); }
+.lys-commerce-panel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 15px; margin: 0 0 12px; }
+.lys-commerce-panel-head h3 { margin: 5px 0 0; color: #f0f3f6; font: 700 clamp(1.2rem, 2vw, 1.7rem)/1.15 Georgia, "Times New Roman", serif; }
+.lys-commerce-direction-legend, .lys-commerce-trend-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: #aab8c6; font-size: .72rem; }
+.lys-commerce-direction-legend span, .lys-commerce-trend-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.lys-commerce-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.lys-commerce-dot.export { background: #64b6d2; box-shadow: 0 0 10px rgba(100,182,210,.35); }
+.lys-commerce-dot.import { background: #d6b642; box-shadow: 0 0 10px rgba(214,182,66,.3); }
+.lys-commerce-radial-wrap { width: 100%; position: relative; overflow: hidden; border-radius: 13px; background: radial-gradient(ellipse at 50% 50%, rgba(62,91,117,.2), transparent 54%), linear-gradient(180deg, rgba(3,10,18,.26), rgba(4,11,19,.05)); }
+.lys-commerce-radial { display: block; width: 100%; height: auto; min-height: 320px; }
+.lys-commerce-rings circle { fill: none; stroke: rgba(163,187,207,.15); stroke-width: 1; stroke-dasharray: 2 7; }
+.lys-commerce-rings path { fill: none; stroke: rgba(163,187,207,.09); stroke-width: 1; stroke-dasharray: 3 8; }
+.lys-commerce-side-label { font: 800 13px/1 Arial, sans-serif; letter-spacing: .17em; }
+.lys-commerce-side-label.export-label { fill: #8dd3e7; }
+.lys-commerce-side-label.import-label { fill: #ead37b; }
+.lys-commerce-sector { stroke: rgba(7,15,24,.82); stroke-width: 1.5; opacity: .94; cursor: help; transition: opacity .16s ease, filter .16s ease, stroke-width .16s ease; }
+.lys-commerce-sector:hover, .lys-commerce-sector:focus { opacity: 1; stroke: #f4f3e7; stroke-width: 2.3; filter: url(#lysCommerceGlow); outline: none; }
+.lys-commerce-sector-emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 18px; pointer-events: none; filter: drop-shadow(0 1px 3px rgba(0,0,0,.85)); }
+.lys-commerce-france-department { fill: #d8c77d; fill-opacity: .92; stroke: #786d45; stroke-width: .42; vector-effect: non-scaling-stroke; }
+.lys-commerce-map-title { fill: #f3e6ae; font: 800 16px/1 Arial, sans-serif; letter-spacing: .25em; }
+.lys-commerce-map-subtitle { fill: #a7b5c3; font: 700 7px/1 Arial, sans-serif; letter-spacing: .18em; }
+.lys-commerce-center-note { fill: #8fa0b0; font: 600 10px/1 Arial, sans-serif; letter-spacing: .06em; }
+.lys-commerce-tooltip { position: absolute; z-index: 4; width: min(245px, 85%); white-space: pre-line; padding: 10px 12px; border: 1px solid rgba(220,205,147,.45); border-radius: 9px; color: #edf2f7; background: rgba(7,15,25,.96); font-size: .72rem; line-height: 1.55; box-shadow: 0 10px 24px rgba(0,0,0,.35); pointer-events: none; }
+.lys-commerce-tooltip[hidden] { display: none; }
+.lys-commerce-category-table { display: grid; gap: 0; margin-top: 9px; border: 1px solid rgba(167,189,207,.13); border-radius: 10px; overflow: hidden; }
+.lys-commerce-table-head, .lys-commerce-table-row { display: grid; grid-template-columns: minmax(230px, 1.7fr) minmax(78px, .65fr) minmax(78px, .65fr) minmax(78px, .65fr); align-items: center; gap: 8px; padding: 9px 12px; }
+.lys-commerce-table-head { color: #a9bac8; background: rgba(255,255,255,.045); font-size: .66rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.lys-commerce-table-row { border-top: 1px solid rgba(167,189,207,.09); color: #dce5ed; font-size: .73rem; font-variant-numeric: tabular-nums; }
+.lys-commerce-table-row:nth-child(odd) { background: rgba(255,255,255,.018); }
+.lys-commerce-table-row strong { text-align: right; white-space: nowrap; }
+.lys-commerce-table-row .positive { color: #82cfaa; }
+.lys-commerce-table-row .negative { color: #e5a29a; }
+.lys-commerce-product-name { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.lys-commerce-product-name b { width: 25px; flex: 0 0 25px; font-size: 1.15rem; text-align: center; }
+.lys-commerce-product-name > span { min-width: 0; }
+.lys-commerce-product-name small { display: block; margin-top: 2px; color: #8496a7; font-size: .61rem; line-height: 1.4; font-weight: 400; }
+.lys-commerce-chart-note { margin: 10px 2px 0; color: #8192a2; font-size: .67rem; line-height: 1.6; }
+.lys-commerce-energy-mark { color: #e6d17b; font-size: 2rem; filter: drop-shadow(0 0 12px rgba(230,209,123,.2)); }
+.lys-commerce-energy-intro { margin: 0 0 15px; color: #9eafbf; font-size: .82rem; line-height: 1.6; }
+.lys-commerce-flow-list { display: grid; gap: 8px; }
+.lys-commerce-flow-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 11px; background: rgba(255,255,255,.035); border-left: 3px solid transparent; }
+.lys-commerce-flow-item.produced { border-left-color: #7ebc97; }
+.lys-commerce-flow-item.received { border-left-color: #d4ad4c; }
+.lys-commerce-flow-item.sent { border-left-color: #6aafd0; }
+.lys-commerce-flow-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; border-radius: 10px; background: rgba(255,255,255,.06); font-size: 1.25rem; }
+.lys-commerce-flow-item small { display: block; color: #94a5b4; font-size: .68rem; }
+.lys-commerce-flow-item strong { display: block; margin: 2px 0; color: #f1f3f5; font: 700 1.45rem/1.1 Georgia, "Times New Roman", serif; font-variant-numeric: tabular-nums; }
+.lys-commerce-flow-item em { display: block; color: #8293a3; font-size: .62rem; font-style: normal; }
+.lys-commerce-energy-legend { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 12px 1px 17px; color: #8fa0b0; font-size: .63rem; }
+.lys-commerce-energy-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.lys-commerce-energy-legend i { width: 7px; height: 7px; border-radius: 50%; }
+.lys-commerce-energy-legend i.produced { background: #7ebc97; }
+.lys-commerce-energy-legend i.received { background: #d4ad4c; }
+.lys-commerce-energy-legend i.sent { background: #6aafd0; }
+.lys-commerce-electricity-callout { padding: 14px; border: 1px solid rgba(216,192,103,.23); border-radius: 12px; background: linear-gradient(135deg, rgba(167,135,39,.14), rgba(24,43,59,.25)); }
+.lys-commerce-electricity-head { display: flex; justify-content: space-between; gap: 8px; color: #cbb96d; font-size: .6rem; font-weight: 800; letter-spacing: .1em; }
+.lys-commerce-electricity-head strong { color: #99adbf; }
+.lys-commerce-electricity-total { display: flex; align-items: baseline; gap: 8px; margin: 7px 0 10px; }
+.lys-commerce-electricity-total strong { color: #f0e2a8; font: 700 2rem/1 Georgia, "Times New Roman", serif; }
+.lys-commerce-electricity-total span { color: #91a2b1; font-size: .72rem; }
+.lys-commerce-electricity-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lys-commerce-electricity-stats div { padding-top: 8px; border-top: 1px solid rgba(216,192,103,.18); }
+.lys-commerce-electricity-stats b { display: block; color: #e5eaf0; font-size: 1.04rem; font-variant-numeric: tabular-nums; }
+.lys-commerce-electricity-stats small { display: block; margin-top: 3px; color: #8496a5; font-size: .58rem; line-height: 1.3; }
+.lys-commerce-electricity-mix { margin-top: 17px; }
+.lys-commerce-electricity-mix > span { display: block; margin-bottom: 7px; font-size: .58rem; }
+.lys-commerce-electricity-mix > div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 1px; border-bottom: 1px solid rgba(167,189,207,.09); color: #aab9c5; font-size: .71rem; }
+.lys-commerce-electricity-mix b { color: #e4e9ef; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lys-commerce-trend-panel { margin-top: 16px; }
+.lys-commerce-trend-subtitle { margin: 6px 0 0; color: #8799a9; font-size: .75rem; }
+.lys-commerce-trend-legend i { width: 17px; height: 3px; display: inline-block; border-radius: 2px; }
+.lys-commerce-trend-legend i.decarb { background: #e5c85f; }
+.lys-commerce-trend-legend i.renewable { background: #69c5aa; }
+.lys-commerce-trend-legend i.nondecarb { background: #d47e6f; border-top: 1px dashed #d47e6f; background: transparent; }
+.lys-commerce-trend-legend i.fossil { background: #e58b59; }
+.lys-commerce-line-wrap { margin-top: 7px; padding: 8px 10px 2px; border-radius: 12px; background: rgba(2,9,16,.22); }
+.lys-commerce-line { display: block; width: 100%; height: auto; }
+.lys-commerce-gridline { stroke: rgba(161,181,198,.16); stroke-width: 1; stroke-dasharray: 3 6; }
+.lys-commerce-axis-label { fill: #8093a4; font: 11px/1 Arial, sans-serif; }
+.lys-commerce-axis-right { fill: #d99a70; }
+.lys-commerce-chart-unit { fill: #a9b8c5; font: 700 10px/1 Arial, sans-serif; letter-spacing: .13em; }
+.lys-commerce-line-path { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.lys-commerce-line-path.decarb { stroke: #e5c85f; }
+.lys-commerce-line-path.renewable { stroke: #69c5aa; }
+.lys-commerce-line-path.nondecarb { stroke: #d47e6f; stroke-width: 2.4; stroke-dasharray: 7 6; }
+.lys-commerce-line-path.fossil { stroke: #e58b59; stroke-width: 3.2; }
+.lys-commerce-line-dot { stroke: #101b29; stroke-width: 2; cursor: help; }
+.lys-commerce-line-dot.decarb { fill: #e5c85f; }
+.lys-commerce-line-dot.renewable { fill: #69c5aa; }
+.lys-commerce-line-dot.nondecarb { fill: #d47e6f; }
+.lys-commerce-line-dot.fossil { fill: #e58b59; }
+.lys-commerce-line-dot:focus { stroke: #fff; stroke-width: 3; outline: none; }
+.lys-commerce-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; color: #8ea0af; font-size: .68rem; }
+.lys-commerce-sources > span { color: #d1bd72; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.lys-commerce-sources a { color: #9dcadd; text-decoration: none; border-bottom: 1px solid rgba(157,202,221,.32); }
+.lys-commerce-sources a:hover { color: #e4f6ff; border-color: currentColor; }
+.lys-commerce-sources small { flex: 1 0 100%; max-width: 1200px; color: #788a9a; font-size: .64rem; line-height: 1.55; }
+.lys-commerce-arrived .lys-commerce-panel { animation: lysCommerceIn .45s ease both; }
+@keyframes lysCommerceIn { from { opacity: .7; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1100px) {
+  .lys-commerce-main-grid { grid-template-columns: minmax(0, 1fr); }
+  .lys-commerce-energy-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+  .lys-commerce-energy-panel > .lys-commerce-panel-head,
+  .lys-commerce-energy-panel > .lys-commerce-energy-intro,
+  .lys-commerce-energy-panel > .lys-commerce-flow-list,
+  .lys-commerce-energy-panel > .lys-commerce-energy-legend { grid-column: 1 / -1; }
+  .lys-commerce-electricity-callout, .lys-commerce-electricity-mix { align-self: stretch; }
+}
+@media (max-width: 700px) {
+  .lys-commerce-heading { align-items: flex-start; flex-direction: column; }
+  .lys-commerce-date-stamp { min-width: 0; padding: 9px 12px; }
+  .lys-commerce-kpis { grid-template-columns: 1fr; gap: 8px; }
+  .lys-commerce-kpi { padding: 13px 15px; }
+  .lys-commerce-kpi strong { font-size: 1.75rem; }
+  .lys-commerce-panel-head { align-items: flex-start; flex-direction: column; }
+  .lys-commerce-direction-legend, .lys-commerce-trend-legend { gap: 8px 12px; }
+  .lys-commerce-radial { min-height: 0; }
+  .lys-commerce-table-head, .lys-commerce-table-row { grid-template-columns: minmax(0, 1.45fr) minmax(65px, .7fr) minmax(65px, .7fr); gap: 6px; padding: 8px; }
+  .lys-commerce-table-head span:last-child, .lys-commerce-table-row > strong:last-child { display: none; }
+  .lys-commerce-table-row { font-size: .66rem; }
+  .lys-commerce-product-name small { display: none; }
+  .lys-commerce-product-name { gap: 5px; }
+  .lys-commerce-product-name b { width: 21px; flex-basis: 21px; font-size: 1rem; }
+  .lys-commerce-energy-panel { display: block; }
+  .lys-commerce-energy-panel > * { margin-bottom: 12px; }
+  .lys-commerce-electricity-stats { gap: 5px; }
+  .lys-commerce-electricity-stats b { font-size: .9rem; }
+  .lys-commerce-electricity-stats small { font-size: .54rem; }
+  .lys-commerce-line-wrap { overflow-x: auto; }
+  .lys-commerce-line { min-width: 590px; }
+  .lys-commerce-sources { gap: 9px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lys-commerce-arrived .lys-commerce-panel { animation: none; }
+  .lys-commerce-sector { transition: none; }
+}
+
+
+/* LYS V239 — finition de l'infographie radiale et carte centrale */
+.lys-commerce-radial-wrap {
+  border: 1px solid rgba(139, 171, 194, .10);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(93, 132, 160, .17) 0, rgba(33, 64, 88, .10) 23%, transparent 48%),
+    radial-gradient(circle at 50% 50%, transparent 0 30%, rgba(116, 148, 171, .025) 30.2% 48%, transparent 48.2%),
+    linear-gradient(180deg, rgba(4, 12, 21, .46), rgba(7, 17, 28, .18));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), inset 0 -25px 55px rgba(0,0,0,.10);
+}
+.lys-commerce-radial { min-height: 0; overflow: visible; }
+.lys-commerce-rings circle { stroke: rgba(165, 190, 210, .16); stroke-width: 1; stroke-dasharray: 2 8; }
+.lys-commerce-rings circle:first-child { stroke: rgba(222, 203, 132, .30); stroke-dasharray: none; }
+.lys-commerce-rings circle:last-of-type { stroke: rgba(165, 190, 210, .19); stroke-dasharray: 1 7; }
+.lys-commerce-rings path { stroke: rgba(165, 190, 210, .075); stroke-dasharray: 2 9; }
+.lys-commerce-sector { opacity: .97; stroke: rgba(5, 14, 23, .88); stroke-width: 1.15; }
+.lys-commerce-sector.is-export { filter: drop-shadow(0 3px 7px rgba(63, 165, 201, .16)); }
+.lys-commerce-sector.is-import { filter: drop-shadow(0 3px 7px rgba(208, 174, 64, .13)); }
+.lys-commerce-sector:hover, .lys-commerce-sector:focus { stroke: #fff8df; stroke-width: 2.2; }
+.lys-commerce-icon-marker { pointer-events: none; }
+.lys-commerce-icon-disc { fill: rgba(10, 22, 34, .94); stroke: rgba(177, 197, 211, .45); stroke-width: 1; }
+.lys-commerce-sector-emoji { font-size: 15px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.75)); }
+.lys-commerce-france-map-shape { opacity: .98; }
+.lys-commerce-france-department {
+  fill: url(#lysCommerceMapFill);
+  fill-opacity: .97;
+  stroke: #594f36;
+  stroke-width: .52;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  vector-effect: non-scaling-stroke;
+}
+.lys-commerce-france-department:nth-child(3n) { fill-opacity: .91; }
+.lys-commerce-france-department:nth-child(4n) { fill-opacity: .86; }
+.lys-commerce-flag rect { stroke: rgba(255,255,255,.4); stroke-width: .45; }
+.lys-commerce-map-title { fill: #fff0b5; font-size: 16px; letter-spacing: .28em; paint-order: stroke; stroke: rgba(9,19,30,.8); stroke-width: 2px; }
+.lys-commerce-map-subtitle { fill: #aebdcc; font-size: 7px; letter-spacing: .20em; }
+.lys-commerce-center-note { fill: #9aabba; font-size: 10px; }
+.lys-commerce-panel { backdrop-filter: blur(7px); }
+.lys-commerce-kpi { transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+.lys-commerce-kpi:hover { transform: translateY(-2px); border-color: rgba(191, 207, 220, .24); }
+.lys-commerce-panel-head h3 { letter-spacing: -.015em; }
+.lys-commerce-category-table { background: rgba(6, 14, 23, .20); }
+.lys-commerce-table-head { position: sticky; top: 0; }
+@media (max-width: 700px) {
+  .lys-commerce-radial-wrap { border-radius: 10px; }
+  .lys-commerce-radial { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lys-commerce-kpi { transition: none; }
+}
+
+
+/* LYS V240 — France métropolitaine en silhouette unique */
+.lys-commerce-france-map-shape { opacity: 1; }
+.lys-commerce-france-silhouette {
+  fill: url(#lysCommerceMapFill);
+  stroke: rgba(255, 242, 193, .78);
+  stroke-width: 1.35;
+  stroke-linejoin: round;
+  paint-order: fill stroke;
+  filter: drop-shadow(0 2px 8px rgba(212, 178, 83, .23));
+}
+.lys-commerce-france-department { display: none !important; }
+.lys-commerce-flag,
+.lys-commerce-map-title,
+.lys-commerce-map-subtitle,
+.lys-commerce-center-note { display: none !important; }
+.lys-commerce-sector {
+  stroke-linejoin: round;
+  stroke-width: 1.05;
+}
+.lys-commerce-sector.is-export {
+  filter: drop-shadow(0 2px 7px rgba(77, 177, 210, .19));
+}
+.lys-commerce-sector.is-import {
+  filter: drop-shadow(0 2px 7px rgba(220, 184, 67, .17));
+}
+.lys-commerce-icon-disc {
+  fill: rgba(8, 19, 30, .96);
+  stroke: rgba(188, 207, 220, .52);
+  stroke-width: 1;
+}
+.lys-commerce-rings circle:first-child {
+  stroke: rgba(221, 201, 127, .35);
+}
+
+
+/* LYS V240 — médaillon central épuré et carte mieux mise en valeur */
+#lysCommerceMapGroup > circle:first-child {
+  fill: url(#lysCommerceCore);
+  stroke: rgba(224, 199, 115, .88);
+  stroke-width: 1.35;
+}
+#lysCommerceMapGroup > circle:nth-child(2) {
+  stroke: rgba(182, 199, 211, .13);
+  stroke-width: .8;
+  stroke-dasharray: 1.5 7;
+}
+#lysCommerceMapGroup > circle:nth-child(3) { display: none; }
+.lys-commerce-france-silhouette {
+  fill: url(#lysCommerceMapFill);
+  stroke: rgba(255, 242, 204, .92);
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  paint-order: fill stroke;
+  filter: drop-shadow(0 3px 10px rgba(221, 185, 91, .30));
+}
+
+/* V240 — finition du médaillon et des repères produits */
+.lys-commerce-icon-disc { fill: rgba(7, 18, 30, .98); stroke: rgba(205, 220, 229, .62); stroke-width: 1.05; }
+.lys-commerce-sector-emoji { font-size: 16px; }
+.lys-commerce-sector:focus-visible { outline: none; stroke: #fff7db; stroke-width: 2.4; filter: drop-shadow(0 0 8px rgba(255,244,204,.32)); }
+.lys-commerce-france-silhouette { stroke-width: 1.45; filter: drop-shadow(0 4px 12px rgba(221,185,91,.34)); }
+
+
+/* LYS V252 — Rubrique Situation : grandes fortunes et réseaux d'entreprises */
+.lys-situation-section .lys-commerce-heading h2 { max-width: 760px; }
+.lys-wealth-section { margin-top: 42px; padding-top: 32px; border-top: 1px solid rgba(212,190,126,.25); }
+.lys-wealth-heading { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr); gap:22px; align-items:end; margin:0 0 18px; }
+.lys-wealth-heading h3 { margin:6px 0 0; color:#f2eee5; font:700 clamp(25px,3vw,34px)/1.12 Georgia,serif; letter-spacing:-.025em; }
+.lys-wealth-heading p { margin:0; max-width:540px; color:#aebdca; font-size:13px; line-height:1.55; }
+.lys-wealth-method-note { margin:0 0 20px; padding:13px 16px; border:1px solid rgba(213,190,121,.22); border-left:3px solid #cbb36b; border-radius:0 12px 12px 0; background:rgba(193,171,105,.07); color:#b9c5d0; font-size:12px; line-height:1.55; }
+.lys-wealth-method-note strong { color:#e4d39b; }
+.lys-wealth-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:17px; align-items:stretch; }
+.lys-wealth-person-card { min-width:0; overflow:hidden; border:1px solid rgba(153,177,197,.18); border-radius:16px; background:linear-gradient(150deg,rgba(31,53,75,.94),rgba(12,27,42,.98) 72%); box-shadow:0 12px 28px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.025); padding:15px 15px 14px; }
+.lys-wealth-person-head { display:flex; gap:11px; align-items:flex-start; min-height:53px; }
+.lys-wealth-index { flex:0 0 31px; height:27px; display:grid; place-items:center; border-radius:7px; color:#d5c17e; background:rgba(209,187,115,.1); border:1px solid rgba(209,187,115,.24); font-size:10px; font-weight:800; letter-spacing:.08em; }
+.lys-wealth-person-head h4 { margin:0; color:#f3f0e9; font-size:16px; font-weight:750; line-height:1.2; }
+.lys-wealth-person-head p { margin:4px 0 0; color:#a8b7c5; font-size:11px; line-height:1.35; }
+.lys-wealth-orbit { position:relative; height:258px; margin:5px 0 4px; isolation:isolate; overflow:hidden; border-radius:13px; background:radial-gradient(ellipse at center,rgba(53,78,101,.26),rgba(8,21,34,.16) 58%,transparent 72%); }
+.lys-wealth-orbit::before { content:""; position:absolute; inset:12% 15%; border:1px dashed rgba(160,184,199,.13); border-radius:50%; pointer-events:none; }
+.lys-wealth-connectors { position:absolute; inset:0; width:100%; height:100%; z-index:0; overflow:visible; }
+.lys-wealth-connectors line { stroke:rgba(199,180,118,.35); stroke-width:.42; stroke-dasharray:1.2 1.4; vector-effect:non-scaling-stroke; }
+.lys-wealth-portrait-core { position:absolute; z-index:2; left:50%; top:50%; transform:translate(-50%,-50%); width:108px; height:108px; border-radius:50%; padding:4px; background:linear-gradient(145deg,#e1d09a,#8e7541 55%,#283e54); box-shadow:0 0 0 7px rgba(213,190,121,.065),0 8px 22px rgba(0,0,0,.42); }
+.lys-wealth-portrait-core img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 25%; border-radius:50%; border:2px solid rgba(8,21,33,.88); }
+.lys-wealth-company-node { position:absolute; z-index:3; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:4px; width:84px; min-height:70px; padding:0 3px 2px; border:0; background:transparent; color:#c6d1db; cursor:pointer; transform:translate(-50%,-50%); transition:transform .18s ease,filter .18s ease; }
+.lys-wealth-company-node:hover,.lys-wealth-company-node:focus-visible { transform:translate(-50%,-50%) scale(1.075); filter:drop-shadow(0 5px 9px rgba(0,0,0,.35)); outline:none; }
+.lys-wealth-company-node:focus-visible .lys-wealth-logo-wrap { outline:2px solid #e6d49a; outline-offset:3px; }
+.lys-wealth-logo-wrap { position:relative; display:grid; place-items:center; width:43px; height:43px; flex:0 0 43px; border-radius:50%; border:1px solid rgba(200,215,226,.36); background:linear-gradient(145deg,#f5f5f1,#d9e0e5); box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.85); overflow:hidden; }
+.lys-wealth-logo-wrap img { position:absolute; inset:5px; width:calc(100% - 10px); height:calc(100% - 10px); object-fit:contain; z-index:2; }
+.lys-wealth-logo-fallback { display:grid; place-items:center; width:100%; height:100%; color:#22374c; font-size:10px; font-weight:900; letter-spacing:-.04em; }
+.lys-wealth-logo-wrap.has-logo .lys-wealth-logo-fallback { opacity:0; }
+.lys-wealth-company-label { display:block; max-width:82px; min-height:18px; color:#d6dfe7; font-size:9px; font-weight:750; line-height:1.1; text-align:center; text-shadow:0 2px 6px #071421,0 1px 2px #071421; overflow-wrap:anywhere; }
+.lys-wealth-person-description { margin:9px 0 8px; color:#aebdca; font-size:11px; line-height:1.48; }
+.lys-wealth-source-link { display:inline-flex; align-items:center; gap:5px; padding-top:8px; border-top:1px solid rgba(150,174,192,.13); color:#d9c786; text-decoration:none; font-size:10px; font-weight:700; }
+.lys-wealth-source-link:hover { color:#fff1b7; text-decoration:underline; }
+.lys-wealth-company-dialog { width:min(520px,calc(100vw - 28px)); max-width:none; max-height:min(80vh,680px); padding:0; overflow:visible; border:1px solid rgba(213,190,121,.35); border-radius:18px; color:#e9edf0; background:transparent; box-shadow:0 28px 90px rgba(0,0,0,.58); }
+.lys-wealth-company-dialog::backdrop { background:rgba(2,8,15,.78); backdrop-filter:blur(5px); }
+.lys-wealth-dialog-card { position:relative; padding:24px; border-radius:18px; background:linear-gradient(145deg,#20364e,#0c1a2a); }
+.lys-wealth-dialog-close { position:absolute; top:12px; right:12px; width:32px; height:32px; display:grid; place-items:center; border:1px solid rgba(194,209,221,.25); border-radius:50%; color:#ecf0f3; background:rgba(255,255,255,.045); font-size:20px; cursor:pointer; }
+.lys-wealth-dialog-kicker { color:#d6c17e; font-size:9px; font-weight:850; letter-spacing:.15em; text-transform:uppercase; }
+.lys-wealth-dialog-head { display:flex; gap:15px; align-items:center; margin:17px 38px 18px 0; }
+.lys-wealth-dialog-logo { position:relative; width:64px; height:64px; flex:0 0 64px; display:grid; place-items:center; border-radius:14px; background:#f3f4f1; box-shadow:0 5px 16px rgba(0,0,0,.25); overflow:hidden; }
+.lys-wealth-dialog-logo img { position:absolute; width:52px; height:52px; object-fit:contain; }
+.lys-wealth-dialog-logo b { color:#243b52; font-size:15px; }
+.lys-wealth-dialog-head h3 { margin:0; color:#f7f3e9; font:700 26px/1.1 Georgia,serif; }
+.lys-wealth-dialog-head p { margin:6px 0 0; color:#b9c7d2; font-size:12px; }
+.lys-wealth-dialog-role { padding:12px 14px; border-left:3px solid #cbb36b; border-radius:0 8px 8px 0; background:rgba(202,180,111,.09); color:#ead9a1; font-size:13px; font-weight:750; line-height:1.45; }
+.lys-wealth-dialog-detail { margin:16px 0; color:#d0d9e0; font-size:13px; line-height:1.65; }
+.lys-wealth-dialog-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+.lys-wealth-dialog-actions a { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:0 13px; border:1px solid rgba(184,200,215,.24); border-radius:9px; background:rgba(255,255,255,.045); color:#dfe9f1; text-decoration:none; font-size:11px; font-weight:750; }
+.lys-wealth-dialog-actions a:first-child { border-color:rgba(202,180,111,.5); background:rgba(202,180,111,.12); color:#f1dfaa; }
+@media (max-width:760px) {
+ .lys-wealth-heading { grid-template-columns:1fr; gap:8px; }
+ .lys-wealth-grid { grid-template-columns:1fr; }
+ .lys-wealth-person-card { padding:13px; }
+ .lys-wealth-orbit { height:250px; }
+ .lys-wealth-company-node { width:76px; }
+ .lys-wealth-company-label { max-width:74px; font-size:8.5px; }
+}
+
+
+/* ================================================================
+   LYS V252 — Refonte éditoriale de la rubrique Situation
+   Réseau des entreprises : pastilles-logo cliquables, sans liens sortants
+   ================================================================ */
+.lys-situation-section {
+  padding: clamp(42px,5.2vw,76px) clamp(16px,3.8vw,48px) clamp(48px,6vw,82px);
+  color:#eaf0f5;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(53,102,140,.20),transparent 36%),
+    radial-gradient(ellipse at 92% 38%,rgba(190,158,83,.10),transparent 38%),
+    linear-gradient(145deg,#091625 0%,#0d1b2b 48%,#101d2c 100%);
+}
+.lys-situation-section .lys-commerce-inner { width:min(1500px,100%); }
+.lys-situation-section .lys-commerce-heading {
+  align-items:flex-end; gap:30px; margin-bottom:25px; padding:0 0 22px;
+  border-bottom:1px solid rgba(201,190,154,.22);
+}
+.lys-situation-section .lys-commerce-kicker,
+.lys-situation-section .lys-commerce-overline {
+  color:#d5c184; font-size:.65rem; letter-spacing:.17em; font-weight:850;
+}
+.lys-situation-section .lys-commerce-heading h2 {
+  margin:8px 0 11px; font-size:clamp(2.35rem,4.2vw,4.1rem); line-height:1.02;
+  letter-spacing:-.04em; text-shadow:0 4px 24px rgba(0,0,0,.18);
+}
+.lys-situation-section .lys-commerce-intro {
+  max-width:790px; color:#b5c3d0; font-size:.94rem; line-height:1.72;
+}
+.lys-situation-section .lys-commerce-date-stamp {
+  min-width:172px; border-left:1px solid #d5bd79; padding:12px 16px;
+  background:linear-gradient(90deg,rgba(213,189,121,.07),rgba(213,189,121,0));
+}
+.lys-situation-section .lys-commerce-kpis { gap:14px; margin-bottom:20px; }
+.lys-situation-section .lys-commerce-kpi {
+  position:relative; padding:19px 21px 17px; overflow:hidden; border:1px solid rgba(170,193,211,.18);
+  border-radius:15px; background:linear-gradient(135deg,rgba(37,59,81,.78),rgba(18,34,51,.88));
+  box-shadow:0 12px 28px rgba(0,0,0,.14),inset 0 1px rgba(255,255,255,.035);
+}
+.lys-situation-section .lys-commerce-kpi::after {
+  content:""; position:absolute; inset:auto -28px -44px auto; width:130px; height:100px;
+  border:1px solid rgba(216,198,144,.08); border-radius:50%; transform:rotate(-18deg);
+}
+.lys-situation-section .lys-commerce-kpi span { color:#b9c8d5; font-size:.74rem; letter-spacing:.015em; }
+.lys-situation-section .lys-commerce-kpi strong { margin:8px 0 5px; font-size:clamp(1.8rem,2.4vw,2.35rem); color:#f1f3f5; }
+.lys-situation-section .lys-commerce-kpi small { color:#91a3b3; font-size:.67rem; }
+.lys-situation-section .lys-commerce-main-grid { grid-template-columns:minmax(0,1.58fr) minmax(310px,.84fr); gap:17px; }
+.lys-situation-section .lys-commerce-panel {
+  border:1px solid rgba(167,190,208,.17); border-radius:18px;
+  background:linear-gradient(150deg,rgba(25,43,62,.97),rgba(12,26,41,.98));
+  box-shadow:0 16px 42px rgba(0,0,0,.19),inset 0 1px rgba(255,255,255,.035);
+}
+.lys-situation-section .lys-commerce-radial-panel,
+.lys-situation-section .lys-commerce-energy-panel,
+.lys-situation-section .lys-commerce-trend-panel { padding:clamp(17px,2.1vw,25px); }
+.lys-situation-section .lys-commerce-panel-head { margin-bottom:15px; }
+.lys-situation-section .lys-commerce-panel-head h3 {
+  color:#f3f0e9; font-size:clamp(1.34rem,2vw,1.82rem); letter-spacing:-.025em;
+}
+.lys-situation-section .lys-commerce-radial-wrap {
+  border:1px solid rgba(150,177,198,.10); border-radius:15px;
+  background:radial-gradient(ellipse at 50% 49%,rgba(41,68,91,.36),rgba(8,19,31,.74) 66%);
+}
+.lys-situation-section .lys-commerce-category-table {
+  margin-top:13px; border-color:rgba(162,186,205,.17); border-radius:12px;
+  background:rgba(6,16,27,.23);
+}
+.lys-situation-section .lys-commerce-table-head {
+  background:rgba(57,86,113,.42); color:#c6d1da; font-size:.64rem; letter-spacing:.075em;
+}
+.lys-situation-section .lys-commerce-table-row { border-color:rgba(164,188,207,.10); color:#dbe4eb; }
+.lys-situation-section .lys-commerce-table-row:nth-child(odd) { background:rgba(255,255,255,.025); }
+.lys-situation-section .lys-commerce-chart-note { margin:12px 3px 1px; color:#91a3b3; font-size:.68rem; }
+.lys-situation-section .lys-commerce-flow-item {
+  border:1px solid rgba(166,189,207,.09); border-left-width:3px;
+  border-radius:12px; background:linear-gradient(120deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+}
+.lys-situation-section .lys-commerce-electricity-callout {
+  border-radius:14px; background:linear-gradient(135deg,rgba(190,158,83,.12),rgba(21,42,59,.55));
+}
+.lys-situation-section .lys-commerce-line-wrap {
+  border:1px solid rgba(157,181,201,.10); background:rgba(4,13,22,.34);
+}
+.lys-situation-section .lys-commerce-sources {
+  padding:14px 16px; border:1px solid rgba(157,181,201,.12); border-radius:12px;
+  background:rgba(255,255,255,.025);
+}
+.lys-situation-section .lys-commerce-sources > span { color:#d7c58c; }
+
+/* Grande section Patrimoine : présentation en réseau, pas en liens commerciaux */
+.lys-wealth-section {
+  margin-top:48px; padding-top:34px; border-top:1px solid rgba(213,192,132,.24);
+}
+.lys-wealth-heading {
+  grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr); gap:28px;
+  align-items:end; margin:0 0 20px;
+}
+.lys-wealth-heading h3 {
+  margin:8px 0 0; color:#f4f0e7; font-size:clamp(2rem,3.2vw,3rem);
+  line-height:1.04; letter-spacing:-.035em;
+}
+.lys-wealth-heading p { max-width:570px; color:#b5c2ce; font-size:.86rem; line-height:1.68; }
+.lys-wealth-method-note {
+  margin:0 0 22px; padding:15px 18px; border:1px solid rgba(205,185,126,.19);
+  border-left:3px solid #c9b576; border-radius:0 12px 12px 0;
+  background:linear-gradient(100deg,rgba(199,175,105,.085),rgba(199,175,105,.025));
+  color:#b9c5cf; font-size:.76rem; line-height:1.65;
+}
+.lys-wealth-method-note strong { color:#e9d8a5; }
+.lys-wealth-grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:stretch;
+}
+.lys-wealth-person-card {
+  position:relative; min-width:0; overflow:hidden; padding:19px 19px 16px;
+  border:1px solid rgba(164,190,211,.17); border-radius:20px;
+  background:linear-gradient(150deg,rgba(31,53,75,.94),rgba(12,26,41,.98) 74%);
+  box-shadow:0 18px 36px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.045);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.lys-wealth-person-card::before {
+  content:""; position:absolute; left:18px; right:18px; top:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(224,205,151,.55),transparent);
+}
+.lys-wealth-person-card:hover {
+  transform:translateY(-2px); border-color:rgba(204,187,135,.31);
+  box-shadow:0 22px 42px rgba(0,0,0,.21),inset 0 1px rgba(255,255,255,.05);
+}
+.lys-wealth-person-head {
+  display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:12px; align-items:center;
+  min-height:58px; margin-bottom:9px;
+}
+.lys-wealth-index {
+  display:grid; place-items:center; width:32px; height:32px; flex:none;
+  border-radius:9px; color:#e1cf9a; background:rgba(207,185,119,.10);
+  border:1px solid rgba(207,185,119,.24); font-size:.68rem; font-weight:850;
+}
+.lys-wealth-person-title { min-width:0; }
+.lys-wealth-person-kicker {
+  display:block; margin-bottom:4px; color:#c8b77c; font-size:.54rem;
+  font-weight:850; letter-spacing:.15em;
+}
+.lys-wealth-person-head h4 {
+  margin:0; color:#f3f2ed; font:700 clamp(1.05rem,1.5vw,1.3rem)/1.15 Georgia,"Times New Roman",serif;
+  letter-spacing:-.015em;
+}
+.lys-wealth-person-head p { margin:5px 0 0; color:#aebdca; font-size:.68rem; line-height:1.42; }
+.lys-wealth-company-count {
+  align-self:center; padding:7px 10px; border:1px solid rgba(157,181,201,.17);
+  border-radius:999px; background:rgba(255,255,255,.035); color:#b9c8d4;
+  font-size:.59rem; font-weight:750; white-space:nowrap;
+}
+.lys-wealth-orbit {
+  position:relative; isolation:isolate; height:286px; margin:8px 0 13px;
+  overflow:hidden; border:1px solid rgba(145,173,196,.11); border-radius:16px;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(74,101,126,.27) 0,rgba(29,53,75,.13) 20%,transparent 47%),
+    linear-gradient(180deg,rgba(5,15,26,.42),rgba(11,24,38,.22));
+}
+.lys-wealth-orbit::before,.lys-wealth-orbit::after {
+  content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  border:1px solid rgba(188,174,128,.15); border-radius:50%; pointer-events:none;
+}
+.lys-wealth-orbit::before { width:48%; height:86%; }
+.lys-wealth-orbit::after { width:29%; height:52%; border-style:dashed; border-color:rgba(147,175,196,.16); }
+.lys-wealth-orbit-halo {
+  position:absolute; left:50%; top:50%; z-index:0; width:160px; height:160px;
+  transform:translate(-50%,-50%); border-radius:50%;
+  background:radial-gradient(circle,rgba(204,183,120,.12),rgba(75,108,136,.06) 52%,transparent 72%);
+  filter:blur(4px); pointer-events:none;
+}
+.lys-wealth-connectors { position:absolute; inset:0; width:100%; height:100%; z-index:1; overflow:visible; }
+.lys-wealth-connectors line {
+  stroke:rgba(202,190,155,.34); stroke-width:.36; stroke-dasharray:.9 1.55;
+  vector-effect:non-scaling-stroke;
+}
+.lys-wealth-portrait-core {
+  position:absolute; z-index:3; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:112px; height:112px; padding:4px; border-radius:50%;
+  background:linear-gradient(145deg,#f1e2b4,#b99a55 52%,#566b7a);
+  box-shadow:0 0 0 7px rgba(210,190,130,.08),0 12px 30px rgba(0,0,0,.48);
+}
+.lys-wealth-portrait-core::after {
+  content:""; position:absolute; inset:-8px; border:1px solid rgba(218,199,147,.23); border-radius:50%;
+}
+.lys-wealth-portrait-core img {
+  display:block; width:100%; height:100%; object-fit:cover; object-position:center 25%;
+  border-radius:50%; border:2px solid rgba(8,20,33,.93);
+}
+.lys-wealth-company-node {
+  position:absolute; z-index:4; display:flex; flex-direction:column; align-items:center;
+  justify-content:flex-start; gap:5px; width:94px; min-height:78px; padding:0 3px 3px;
+  border:0; border-radius:12px; background:transparent; color:#d6e0e8;
+  cursor:pointer; transform:translate(-50%,-50%);
+  transition:transform .2s ease,filter .2s ease;
+}
+.lys-wealth-company-node:hover,.lys-wealth-company-node:focus-visible {
+  transform:translate(-50%,-50%) scale(1.08); filter:drop-shadow(0 7px 10px rgba(0,0,0,.42)); outline:none;
+}
+.lys-wealth-company-node:focus-visible .lys-wealth-logo-wrap {
+  outline:2px solid #e8d8a8; outline-offset:4px;
+}
+.lys-wealth-logo-wrap {
+  position:relative; display:grid; place-items:center; width:49px; height:49px; flex:0 0 49px;
+  border:1px solid rgba(198,213,225,.52); border-radius:15px;
+  background:linear-gradient(145deg,#ffffff,#e9edf0 70%,#dce4e9);
+  box-shadow:0 6px 15px rgba(0,0,0,.34),inset 0 1px 2px rgba(255,255,255,.92);
+  overflow:hidden; transition:border-radius .2s ease,transform .2s ease;
+}
+.lys-wealth-company-node:hover .lys-wealth-logo-wrap { border-radius:50%; transform:translateY(-2px); }
+.lys-wealth-logo-wrap img {
+  position:absolute; inset:6px; width:calc(100% - 12px); height:calc(100% - 12px);
+  object-fit:contain; z-index:2;
+}
+.lys-wealth-logo-fallback {
+  display:grid; place-items:center; width:100%; height:100%; color:#20374c;
+  font-size:.69rem; font-weight:900; letter-spacing:-.04em;
+}
+.lys-wealth-logo-wrap.has-logo .lys-wealth-logo-fallback { opacity:0; }
+.lys-wealth-company-label {
+  display:block; max-width:92px; min-height:18px; padding:3px 6px;
+  border:1px solid rgba(153,177,197,.16); border-radius:999px;
+  background:rgba(9,22,35,.88); color:#e0e8ee; font-size:.57rem; font-weight:750;
+  line-height:1.15; text-align:center; text-shadow:none; overflow-wrap:anywhere;
+}
+.lys-wealth-company-node:hover .lys-wealth-company-label { border-color:rgba(214,194,136,.42); color:#fff1c8; }
+.lys-wealth-orbit-caption {
+  position:absolute; z-index:2; left:50%; bottom:8px; transform:translateX(-50%);
+  color:rgba(157,176,191,.56); font-size:.48rem; font-weight:800; letter-spacing:.14em;
+  white-space:nowrap; pointer-events:none;
+}
+.lys-wealth-person-description {
+  margin:0; padding:0 1px 13px; color:#b5c2ce; font-size:.71rem; line-height:1.6;
+}
+.lys-wealth-person-footer {
+  display:grid; grid-template-columns:22px auto 1fr; align-items:center; gap:8px;
+  padding-top:11px; border-top:1px solid rgba(163,186,204,.12);
+  color:#8fa2b2; font-size:.51rem; font-weight:850; letter-spacing:.105em;
+}
+.lys-wealth-footer-rule { height:1px; background:linear-gradient(90deg,#cbb77a,rgba(203,183,122,.12)); }
+.lys-wealth-person-footer b {
+  justify-self:end; max-width:68%; color:#bac7d0; font-size:.57rem; font-weight:600;
+  letter-spacing:0; text-align:right; line-height:1.35;
+}
+.lys-wealth-company-dialog {
+  width:min(490px,calc(100vw - 28px)); max-width:none; max-height:min(78vh,600px);
+  padding:0; overflow:auto; border:1px solid rgba(211,192,137,.38); border-radius:20px;
+  color:#e9edf0; background:transparent; box-shadow:0 30px 100px rgba(0,0,0,.65);
+}
+.lys-wealth-company-dialog::backdrop { background:rgba(2,8,15,.80); backdrop-filter:blur(7px); }
+.lys-wealth-dialog-card {
+  position:relative; padding:25px; border-radius:20px;
+  background:radial-gradient(circle at 10% 0,rgba(66,98,125,.27),transparent 45%),linear-gradient(145deg,#20364e,#0c1a2a);
+}
+.lys-wealth-dialog-close {
+  position:absolute; top:13px; right:13px; width:34px; height:34px; display:grid; place-items:center;
+  border:1px solid rgba(194,209,221,.25); border-radius:50%; color:#ecf0f3;
+  background:rgba(255,255,255,.05); font-size:21px; cursor:pointer;
+}
+.lys-wealth-dialog-close:hover { background:rgba(255,255,255,.12); }
+.lys-wealth-dialog-kicker { color:#d6c17e; font-size:.58rem; font-weight:850; letter-spacing:.16em; }
+.lys-wealth-dialog-head { display:flex; gap:15px; align-items:center; margin:18px 38px 20px 0; }
+.lys-wealth-dialog-logo {
+  position:relative; width:66px; height:66px; flex:0 0 66px; display:grid; place-items:center;
+  border:1px solid rgba(255,255,255,.68); border-radius:17px; background:linear-gradient(145deg,#fff,#e4eaee);
+  box-shadow:0 8px 20px rgba(0,0,0,.28); overflow:hidden;
+}
+.lys-wealth-dialog-logo img { position:absolute; inset:7px; width:calc(100% - 14px); height:calc(100% - 14px); object-fit:contain; }
+.lys-wealth-dialog-logo b { color:#243b52; font-size:.86rem; }
+.lys-wealth-dialog-head h3 { margin:0; color:#f7f3e9; font:700 1.65rem/1.1 Georgia,serif; }
+.lys-wealth-dialog-head p { margin:6px 0 0; color:#b9c7d2; font-size:.74rem; line-height:1.4; }
+.lys-wealth-dialog-role {
+  padding:12px 14px; border-left:3px solid #cbb36b; border-radius:0 10px 10px 0;
+  background:rgba(202,180,111,.09); color:#ead9a1; font-size:.78rem; font-weight:750; line-height:1.5;
+}
+.lys-wealth-dialog-detail { margin:16px 0 18px; color:#d0d9e0; font-size:.82rem; line-height:1.7; }
+.lys-wealth-dialog-source {
+  display:grid; gap:5px; padding-top:13px; border-top:1px solid rgba(167,190,208,.16);
+}
+.lys-wealth-dialog-source span { color:#cbb77b; font-size:.54rem; font-weight:850; letter-spacing:.15em; }
+.lys-wealth-dialog-source b { color:#aebdca; font-size:.68rem; font-weight:600; line-height:1.45; }
+@media (max-width:1120px) {
+  .lys-situation-section .lys-commerce-main-grid { grid-template-columns:minmax(0,1fr); }
+  .lys-situation-section .lys-commerce-energy-panel { display:block; }
+  .lys-wealth-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:820px) {
+  .lys-wealth-grid { grid-template-columns:minmax(0,1fr); }
+  .lys-wealth-orbit { height:300px; }
+}
+@media (max-width:620px) {
+  .lys-situation-section { padding:34px 12px 48px; }
+  .lys-situation-section .lys-commerce-heading { align-items:flex-start; }
+  .lys-situation-section .lys-commerce-date-stamp { min-width:0; }
+  .lys-wealth-heading { grid-template-columns:minmax(0,1fr); gap:9px; }
+  .lys-wealth-person-card { padding:14px 12px 13px; border-radius:16px; }
+  .lys-wealth-person-head { grid-template-columns:29px minmax(0,1fr); gap:9px; }
+  .lys-wealth-index { width:28px; height:28px; }
+  .lys-wealth-company-count { grid-column:2; justify-self:start; margin-top:-1px; }
+  .lys-wealth-orbit { height:264px; margin-top:9px; }
+  .lys-wealth-portrait-core { width:88px; height:88px; }
+  .lys-wealth-company-node { width:76px; min-height:68px; }
+  .lys-wealth-logo-wrap { width:42px; height:42px; flex-basis:42px; border-radius:13px; }
+  .lys-wealth-company-label { max-width:74px; font-size:.52rem; }
+  .lys-wealth-orbit-caption { bottom:5px; font-size:.42rem; }
+  .lys-wealth-person-footer { grid-template-columns:18px auto; gap:6px; font-size:.48rem; }
+  .lys-wealth-person-footer b { grid-column:2; justify-self:start; max-width:100%; text-align:left; }
+  .lys-wealth-dialog-card { padding:21px 18px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .lys-wealth-person-card,.lys-wealth-company-node,.lys-wealth-logo-wrap { transition:none; }
+}

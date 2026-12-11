@@ -1,0 +1,20 @@
+LYS V256 — CORRECTIF CIBLE
+==========================
+
+Contenu :
+- index.html : politique Referer YouTube, cache-busting et ajout de « Accès anticipé » au pied de page global ;
+- video-library.js : renforcement de l’identité du lecteur YouTube (Referer policy + origin) ;
+- video-library.css : présentation du compteur vidéo sans panneau sombre ;
+- lys-footer.css : alignement du pied de page commun sur trois emplacements.
+
+Le défilement continu, les trois rails, leurs durées, leurs directions et la duplication de boucle ne sont pas modifiés. Les 99 identifiants vidéo sont conservés.
+
+INSTALLATION
+1. Extrayez tout le contenu du ZIP dans un même dossier.
+2. Lancez Installer_LYS_V256.bat.
+3. Glissez dans la fenêtre le dossier racine de votre copie LYS (celui qui contient index.html), puis appuyez sur Entrée.
+4. Le script crée une sauvegarde des fichiers remplacés, puis copie les quatre fichiers du correctif.
+5. Publiez les fichiers modifiés sur GitHub Pages.
+
+IMPORTANT — ERREUR YOUTUBE 153
+Le site déclare maintenant explicitement la politique strict-origin-when-cross-origin et chaque lecteur transmet aussi l’origine du site dans ses paramètres IFrame API. YouTube exige une identification par HTTP Referer pour les lecteurs intégrés. Le résultat doit être confirmé après publication sur GitHub Pages dans le navigateur, car ce ZIP ne permet pas de tester le lecteur distant depuis votre session. Certaines vidéos peuvent par ailleurs refuser l’intégration pour des raisons indépendantes (vidéo privée/supprimée ou intégration désactivée).

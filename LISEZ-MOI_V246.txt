@@ -1,0 +1,19 @@
+LYS V246 - Palette RN bleu marine et finition des sondages
+
+Cette mise a jour ajoute un bloc de styles directement dans index.html.
+Elle ne cree aucun nouveau fichier HTML ni CSS dans le dossier du site.
+
+Modifications :
+- RN en bleu marine profond (#102F50), dans les lignes, barres, chiffres et pastilles.
+- UPR conserve le turquoise (#118088) du logo fourni.
+- Finition plus soignee des cartes, titres, legendes, barres, encarts et onglets.
+- Mise en page adaptee aux petits ecrans.
+- Donnees et pourcentages inchanges.
+
+Installation :
+1. Extraire les trois fichiers du ZIP dans un dossier separe.
+2. Lancer Installer_MAJ_LYS_V246.bat.
+3. Choisir le dossier racine du site contenant index.html.
+4. Recharger le site avec Ctrl+F5.
+
+Le programme cree une sauvegarde horodatee de index.html avant ecriture.

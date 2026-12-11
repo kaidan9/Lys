@@ -1,0 +1,33 @@
+LYS — AJOUT DE LA RUBRIQUE VIDÉO (V251)
+========================================
+
+Contenu
+-------
+- index.html : ajout du lien « Vidéo », de la page dédiée et des scripts.
+- video-library.css : apparence de la nouvelle rubrique.
+- video-dossiers.js : liste des 99 identifiants YouTube transmis.
+- video-library.js : génération automatique des vignettes, carrousel en boucle et lecteur intégré.
+- Installer_LYS_Video.bat : installation avec sauvegarde préalable.
+
+Installation
+------------
+1. Décompresse ce ZIP.
+2. Lance Installer_LYS_Video.bat.
+3. Indique le dossier racine de ton site LYS (celui qui contient index.html).
+   Tu peux aussi glisser le dossier du site sur le fichier BAT.
+4. L'installateur sauvegarde les fichiers remplacés dans un dossier .lys-sauvegarde-video-XXXX.
+5. Envoie ensuite les fichiers du site sur GitHub Pages comme d'habitude.
+
+Fonctionnement
+--------------
+- Les 99 liens sont intégrés sans doublon.
+- Les vignettes sont chargées depuis YouTube.
+- Trois bandes défilent en continu ; le bouton permet de mettre le défilement en pause.
+- Un clic sur une vignette ouvre le lecteur YouTube intégré dans LYS.
+- La liste des identifiants est séparée dans video-dossiers.js pour faciliter les ajouts groupés.
+
+Limite à connaître
+------------------
+La liste fournie a été contrôlée pour le format et les doublons (aucun doublon détecté).
+Je n'ai pas pu confirmer individuellement les droits de lecture/intégration de chaque vidéo.
+Une vidéo privée, supprimée ou dont l'intégration est désactivée peut donc rester visible comme vignette, mais YouTube refusera sa lecture. Le lecteur signale cette dépendance.

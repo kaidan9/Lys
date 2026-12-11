@@ -1,0 +1,37 @@
+LYS V254 - CORRECTION DES MEDIAS ET REFONTE DE SITUATION
+
+CIBLE
+Cette mise a jour est preparee pour le site LYS V252/V251 issu de la derniere archive fournie (LYS V250) et des correctifs V251-V252.
+
+INSTALLATION
+1. Extrayez tout le contenu du ZIP dans un nouveau dossier.
+2. Lancez Installer_MAJ_LYS_V254.bat.
+3. Collez le chemin du dossier racine de LYS, c'est-a-dire celui qui contient index.html.
+4. L'installateur cree une sauvegarde dans _SAUVEGARDE_LYS_V254_... avant de copier les fichiers.
+5. Fermez puis rouvrez le site, ou utilisez Ctrl+F5.
+
+CORRECTIONS MEDIAS
+- Les 72 logos portent maintenant une categorie explicite dans index.html.
+- Repartition : 10 medias publics francais, 38 medias prives, 23 medias communautaires et RT France dans une categorie internationale distincte.
+- Les filtres appliquent display:none directement aux logos non retenus, afin d'eviter qu'une ancienne regle CSS les fasse reapparaitre.
+- RT France est visible dans la nebuleuse et dispose d'une fiche documentaire.
+
+SITUATION
+- Remplacement de la presentation orbitale par des fiches editoriales : portrait a gauche, logos en grille a droite.
+- Chaque logo est un bouton interne qui ouvre une fiche descriptive dans LYS.
+- Aucun logo n'est un lien de navigation vers le site de l'entreprise.
+- Suppression des anneaux et demi-cercles decoratifs du module Situation.
+- Le fond du module est transparent pour laisser voir le fond bleu anime global du site.
+- Les donnees de commerce et d'energie sont conservees.
+
+FICHIERS MODIFIES / AJOUTES
+- index.html (seul fichier HTML du patch)
+- script.js
+- media-dossiers.js
+- commerce-france.js
+- commerce-france.css
+- assets/media/rt-france.webp
+- assets/situation/richesses/*.jpg (14 portraits)
+
+AUCUN NOUVEAU FICHIER HTML N'EST AJOUTE AU SITE.
+Le patch n'efface aucun autre fichier du site.

@@ -1,0 +1,15 @@
+LYS V252 - INSTALLATEUR CORRIGE
+
+Ce correctif remplace uniquement les trois fichiers principaux de la rubrique Situation :
+- index.html
+- commerce-france.js
+- commerce-france.css
+
+Installation :
+1. Extraire tout le contenu du ZIP dans un dossier separe.
+2. Lancer Installer_MAJ_LYS_V252.bat.
+3. Choisir le dossier racine du site LYS V251, celui qui contient index.html.
+4. Une sauvegarde des trois fichiers remplaces est creee dans backups/LYS_V252_date_heure.
+
+Le script PowerShell est volontairement ecrit en ASCII et n utilise aucune apostrophe dans ses chaines afin d eviter les erreurs de parsing Windows PowerShell 5.1.
+Cette archive conserve la structure du patch V252 original.

@@ -1,0 +1,32 @@
+LYS V251 — Rubrique Situation
+================================
+
+Cette mise à jour est basée sur l'archive LYS V250 transmise dans la conversation.
+Elle transforme la rubrique Commerce en rubrique « Situation » et y regroupe :
+- le commerce extérieur de la France ;
+- le bilan énergétique et ses graphiques ;
+- 13 portraits transmis dans Riches.zip ;
+- Bernard Arnault, déplacé de la liste des épingles politiques vers Situation.
+
+Les 14 profils possèdent des bulles d'entreprises. Cliquez sur un logo pour ouvrir
+une fiche qui explique la nature du lien (direction, fondation, contrôle familial,
+participation, mandat ou filiale), avec le site de l'entreprise et une source.
+
+IMPORTANT — PÉRIMÈTRE DES LIENS
+Les entreprises présentées ne sont pas toutes détenues personnellement par la
+personne du portrait. Les textes distinguent les participations d'un groupe,
+les détentions familiales, les fonctions exécutives et les mandats de gouvernance.
+Cette sélection de profils fournie par l'utilisateur n'est pas un classement
+exhaustif des fortunes françaises.
+
+INSTALLATION
+1. Extraire le ZIP dans un dossier temporaire, séparé du site LYS.
+2. Lancer Installer_MAJ_LYS_V251.bat.
+3. Choisir le dossier racine de LYS V250, celui qui contient index.html,
+   script.js, commerce-france.js, commerce-france.css et le dossier assets.
+4. L'installateur sauvegarde les quatre fichiers remplacés dans
+   backups/LYS_V251_YYYYMMDD_HHMMSS avant de copier la mise à jour.
+5. Recharger le site avec Ctrl+F5.
+
+Le patch ne crée aucune page HTML supplémentaire : il remplace uniquement
+le fichier principal index.html et les fichiers JS/CSS déjà utilisés par celui-ci.

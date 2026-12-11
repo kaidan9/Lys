@@ -1,4 +1,4 @@
-/* LYS · Module Commerce & énergie · Finition V240 · Carte métropolitaine épurée · 08/12/2026 */
+/* LYS · Module Situation · Commerce, énergie et grandes entreprises · V254 · Carte métropolitaine épurée · 08/12/2026 */
 (function () {
   'use strict';
 
@@ -49,19 +49,19 @@
   const fmtPct = (value) => value.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %';
 
   function createSection() {
-    if (document.getElementById('commerce')) return document.getElementById('commerce');
+    if (document.getElementById('situation')) return document.getElementById('situation');
 
     const section = document.createElement('section');
-    section.id = 'commerce';
-    section.className = 'lys-commerce-section';
+    section.id = 'situation';
+    section.className = 'lys-commerce-section lys-situation-section';
     section.setAttribute('aria-labelledby', 'lys-commerce-title');
     section.innerHTML = `
       <div class="lys-commerce-inner">
         <div class="lys-commerce-heading">
           <div>
-            <span class="lys-commerce-kicker">04 · ÉCHANGES &amp; ÉNERGIE</span>
-            <h2 id="lys-commerce-title">Le commerce de la France</h2>
-            <p class="lys-commerce-intro">Ce que la France vend au monde, ce qu’elle achète, et les ressources énergétiques qu’elle produit, importe et exporte. Les dimensions des secteurs radiaux suivent les montants des échanges.</p>
+            <span class="lys-commerce-kicker">SITUATION DE LA FRANCE · ÉCHANGES, ÉNERGIE &amp; ÉCONOMIE</span>
+            <h2 id="lys-commerce-title">Situation de la France</h2>
+            <p class="lys-commerce-intro">Un panorama de la situation économique française : échanges de marchandises, production et flux énergétiques, grandes entreprises et personnalités qui les dirigent. Les périodes et les périmètres sont précisés dans chaque dossier.</p>
           </div>
           <div class="lys-commerce-date-stamp"><span>ACTUALISATION</span><strong>08.12.2026</strong><small>Dernières données publiées</small></div>
         </div>
@@ -88,18 +88,12 @@
                   <linearGradient id="lysCommerceImportGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc65"/><stop offset="1" stop-color="#ad861b"/></linearGradient>
                   <filter id="lysCommerceGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
                 </defs>
-                <g class="lys-commerce-rings" aria-hidden="true">
-                  <circle cx="500" cy="360" r="122"/><circle cx="500" cy="360" r="186"/><circle cx="500" cy="360" r="250"/><circle cx="500" cy="360" r="314"/>
-                  <path d="M500 45V675M185 360H815"/>
-                </g>
                 <text class="lys-commerce-side-label export-label" x="170" y="58">EXPORTATIONS · SORTIES</text>
                 <text class="lys-commerce-side-label import-label" x="830" y="58" text-anchor="end">IMPORTATIONS · ENTRÉES</text>
                 <g id="lysCommerceExportSectors"></g>
                 <g id="lysCommerceImportSectors"></g>
                 <g id="lysCommerceMapGroup">
-                  <circle cx="500" cy="360" r="115" fill="url(#lysCommerceCore)" stroke="#d8c477" stroke-width="1.55"/>
-                  <circle cx="500" cy="360" r="106" fill="none" stroke="#8ea4b7" stroke-opacity=".20" stroke-dasharray="2 7"/>
-                  <circle cx="500" cy="360" r="98" fill="none" stroke="#e1cb7b" stroke-opacity=".12" stroke-width="1"/>
+                  <circle cx="500" cy="360" r="115" fill="url(#lysCommerceCore)" stroke="rgba(216,196,119,.62)" stroke-width="1.15"/>
                   <g id="lysCommerceFranceMap" aria-label="Silhouette de la France métropolitaine et de la Corse"></g>
                 </g>
               </svg>
@@ -156,6 +150,7 @@
           <a href="https://analysesetdonnees.rte-france.com/bilan-electrique-2025/echanges" target="_blank" rel="noopener noreferrer">RTE · échanges d’électricité</a>
           <small>Commerce : cumul de 12 mois, novembre 2025 à octobre 2026, données brutes estimées, hors matériel militaire et données sous le seuil ; exportations FAB et importations CAF. Énergie : bilan physique 2025, données provisoires pour certains indicateurs. Périmètres et unités précisés dans chaque bloc.</small>
         </div>
+        <div id="lysWealthSection" class="lys-wealth-section"></div>
       </div>`;
 
     // Chaque rubrique de LYS doit être une section directe de <main>.
@@ -169,11 +164,11 @@
 
   function addNavLink() {
     const nav = document.querySelector('header nav[aria-label="Navigation principale"]') || document.querySelector('header nav');
-    if (!nav || nav.querySelector('a[href="#commerce"]')) return;
+    if (!nav || nav.querySelector('a[href="#situation"]')) return;
     const link = document.createElement('a');
-    link.href = '#commerce';
-    link.textContent = 'Commerce';
-    link.setAttribute('aria-label', 'Voir le commerce et l’énergie de la France');
+    link.href = '#situation';
+    link.textContent = 'Situation';
+    link.setAttribute('aria-label', 'Voir la situation économique et énergétique de la France');
     const carte = nav.querySelector('a[href="#carte"]');
     if (carte) carte.insertAdjacentElement('afterend', link);
     else nav.appendChild(link);
@@ -389,9 +384,119 @@
     svg.appendChild(make('text', { x: W - right + 10, y: 13, class: 'lys-commerce-chart-unit lys-commerce-axis-right' }, 'FOSSILE'));
   }
 
+
+  const WEALTH_PROFILES = [{"name":"Vincent Bolloré","portrait":"assets/situation/richesses/vincent-bollore.jpg","role":"Industriel · contrôle familial et participations","description":"Le groupe Bolloré indique être contrôlé directement et indirectement par Vincent Bolloré et sa famille. Les participations listées ci-dessous sont celles déclarées par Bolloré SE au 31 décembre 2025 ; elles ne signifient pas que Vincent Bolloré exerce personnellement la direction opérationnelle de chacune de ces sociétés.","sourceLabel":"Bolloré · portefeuille de participations et document d’enregistrement universel","companies":[{"name":"Bolloré SE","short":"Bolloré","domain":"bollore.com","role":"Groupe contrôlé par Vincent Bolloré et sa famille. La présidence-directrice générale du groupe est exercée par Cyrille Bolloré en 2026.","detail":"Le document d’enregistrement universel indique que le groupe est contrôlé directement et indirectement par Vincent Bolloré et sa famille. Il s’agit d’un lien de contrôle familial, à distinguer de la fonction de direction opérationnelle actuellement exercée par d’autres membres de la famille.","sourceLabel":"Document d’enregistrement universel Bolloré"},{"name":"Canal+","short":"Canal+","domain":"canalplus.com","role":"Participation de Bolloré SE : 30,4 % au 31 décembre 2025.","detail":"Le portefeuille officiel de Bolloré SE recensait une participation de 30,4 % dans Canal+ au 31 décembre 2025.","sourceLabel":"Bolloré · activités et participations"},{"name":"Havas","short":"Havas","domain":"havas.com","role":"Participation de Bolloré SE : 30,4 % au 31 décembre 2025.","detail":"Bolloré SE déclarait détenir 30,4 % du capital et des droits de vote d’Havas au 31 décembre 2025.","sourceLabel":"Bolloré · activités et participations"},{"name":"Louis Hachette Group","short":"Louis Hachette","domain":"louishachettegroup.com","role":"Participation de Bolloré SE : 30,4 % au 31 décembre 2025.","detail":"Bolloré SE déclarait détenir 30,4 % du capital et des droits de vote de Louis Hachette Group au 31 décembre 2025.","sourceLabel":"Bolloré · activités et participations"},{"name":"Vivendi","short":"Vivendi","domain":"vivendi.com","role":"Participation de Bolloré SE : 29,3 % au 31 décembre 2025.","detail":"La participation de Bolloré SE dans Vivendi était de 29,3 % au 31 décembre 2025, après la scission de Vivendi SE.","sourceLabel":"Bolloré · activités et participations"},{"name":"Universal Music Group","short":"UMG","domain":"universalmusic.com","role":"Participation de Bolloré SE : 18,4 % au 31 décembre 2025.","detail":"Bolloré SE déclarait détenir 18,4 % du capital et des droits de vote d’Universal Music Group au 31 décembre 2025.","sourceLabel":"Bolloré · activités et participations"}]},{"name":"Pierre-Édouard Stérin","portrait":"assets/situation/richesses/pierre-edouard-sterin.jpg","role":"Entrepreneur · fondateur de Smartbox et d’Otium Capital","description":"Entrepreneur et investisseur. Il a créé Smartbox en 2003, puis Otium Capital en 2009 pour réinvestir les dividendes de son activité entrepreneuriale.","sourceLabel":"Otium Capital · équipe et histoire du groupe","companies":[{"name":"Smartbox","short":"Smartbox","domain":"smartbox.com","role":"Fondateur en 2003.","detail":"Otium Capital retrace la création de Smartbox par Pierre-Édouard Stérin en 2003.","sourceLabel":"Otium Capital · histoire"},{"name":"Otium Capital","short":"Otium","domain":"otiumcapital.com","role":"Fondateur et président.","detail":"Le site officiel d’Otium Capital présente Pierre-Édouard Stérin comme fondateur et président. La société investit dans des entreprises et accompagne des entrepreneurs.","sourceLabel":"Otium Capital · équipe"}]},{"name":"Alain Wertheimer","portrait":"assets/situation/richesses/alain-wertheimer.jpg","role":"Copropriétaire familial · Chanel","description":"Alain Wertheimer et son frère Gérard sont les propriétaires de la maison Chanel. Les deux frères sont généralement présentés ensemble dans les sources consacrées à l’actionnariat de la maison.","sourceLabel":"Le Monde · enquête sur les propriétaires de Chanel","companies":[{"name":"Chanel","short":"CHANEL","domain":"chanel.com","role":"Copropriétaire avec son frère Gérard Wertheimer.","detail":"Une enquête du Monde publiée en 2024 indique que la maison Chanel est détenue à 100 % par Alain et Gérard Wertheimer. La société demeure privée.","sourceLabel":"Le Monde · Les propriétaires de Chanel"}]},{"name":"Gérard Wertheimer","portrait":"assets/situation/richesses/gerard-wertheimer.jpg","role":"Copropriétaire familial · Chanel","description":"Gérard Wertheimer et son frère Alain détiennent la maison Chanel. Cette fiche présente leur lien commun à l’entreprise sans attribuer à chacun une fonction exécutive non établie par les sources consultées.","sourceLabel":"Le Monde · enquête sur les propriétaires de Chanel","companies":[{"name":"Chanel","short":"CHANEL","domain":"chanel.com","role":"Copropriétaire avec son frère Alain Wertheimer.","detail":"Une enquête du Monde publiée en 2024 indique que la maison Chanel est détenue à 100 % par Alain et Gérard Wertheimer. La société demeure privée.","sourceLabel":"Le Monde · Les propriétaires de Chanel"}]},{"name":"Axel Dumas","portrait":"assets/situation/richesses/axel-dumas.jpg","role":"Dirigeant · Hermès","description":"Membre de la famille Hermès et dirigeant du groupe. Les documents de gouvernance d’Hermès le présentent comme président exécutif, chargé de la stratégie et de la gestion opérationnelle.","sourceLabel":"Hermès · gouvernance et direction du groupe","companies":[{"name":"Hermès International","short":"HERMÈS","domain":"hermes.com","role":"Président exécutif et gérant.","detail":"Le document d’enregistrement universel 2025 d’Hermès présente Axel Dumas comme président exécutif. Il est un descendant direct d’Émile-Maurice Hermès.","sourceLabel":"Hermès · données clés de la direction"}]},{"name":"Éric Trappier","portrait":"assets/situation/richesses/eric-trappier.jpg","role":"Dirigeant industriel · aéronautique et défense","description":"Dirigeant du secteur aéronautique et de défense. Les bulles distinguent ses fonctions de direction et ses mandats de gouvernance ; elles ne signifient pas que toutes les sociétés citées lui appartiennent.","sourceLabel":"Dassault Aviation et Dassault Systèmes · gouvernance","companies":[{"name":"Dassault Aviation","short":"DASSAULT AVIATION","domain":"dassault-aviation.com","role":"Président-directeur général depuis 2013.","detail":"La page officielle du comité de direction de Dassault Aviation présente Éric Trappier comme président-directeur général.","sourceLabel":"Dassault Aviation · comité de direction"},{"name":"Groupe Industriel Marcel Dassault","short":"GIMD","domain":"dassault.fr","role":"Président depuis 2025.","detail":"La notice de gouvernance de Dassault Systèmes indique qu’Éric Trappier préside le Groupe Industriel Marcel Dassault depuis 2025.","sourceLabel":"Dassault Systèmes · profil d’Éric Trappier"},{"name":"Thales","short":"THALES","domain":"thalesgroup.com","role":"Administrateur et membre du comité stratégique et RSE selon la notice de gouvernance de Dassault Systèmes.","detail":"La notice de gouvernance d’Éric Trappier publiée par Dassault Systèmes mentionne ses fonctions d’administrateur de Thales. Ce lien est un mandat de gouvernance, pas une participation personnelle déclarée.","sourceLabel":"Dassault Systèmes · profil d’Éric Trappier"},{"name":"Dassault Falcon Jet","short":"FALCON JET","domain":"dassaultfalconjet.com","role":"Président et administrateur selon la notice de gouvernance du Groupe Dassault.","detail":"La notice de gouvernance du Groupe Dassault répertorie Éric Trappier parmi les dirigeants de Dassault Falcon Jet.","sourceLabel":"Dassault Systèmes · profil d’Éric Trappier"}]},{"name":"Martin Bouygues","portrait":"assets/situation/richesses/martin-bouygues.jpg","role":"Dirigeant familial · groupe Bouygues","description":"Président du conseil d’administration de Bouygues. Les entreprises secondaires présentées sont des filiales ou pôles du groupe, et non des participations personnelles distinctes.","sourceLabel":"Bouygues · profil de Martin Bouygues et activités du groupe","companies":[{"name":"Bouygues","short":"BOUYGUES","domain":"bouygues.com","role":"Président du conseil d’administration depuis février 2021.","detail":"La biographie officielle de Bouygues indique que Martin Bouygues préside le conseil d’administration depuis février 2021.","sourceLabel":"Bouygues · Martin Bouygues"},{"name":"Colas","short":"COLAS","domain":"colas.com","role":"Filiale du groupe Bouygues · routes et infrastructures.","detail":"Colas figure parmi les six filiales et grands pôles présentés par le groupe Bouygues.","sourceLabel":"Bouygues · filiales et activités"},{"name":"Bouygues Construction","short":"CONSTRUCTION","domain":"bouygues-construction.com","role":"Filiale du groupe Bouygues · construction et travaux publics.","detail":"Bouygues Construction est présentée comme une division du groupe Bouygues.","sourceLabel":"Bouygues · filiales et activités"},{"name":"Equans","short":"EQUANS","domain":"equans.com","role":"Filiale du groupe Bouygues · énergies et services.","detail":"Equans a rejoint le groupe Bouygues en 2022 et constitue son pôle Énergies & Services.","sourceLabel":"Bouygues · filiales et activités"},{"name":"Bouygues Telecom","short":"BOUYGUES TELECOM","domain":"bouyguestelecom.fr","role":"Filiale du groupe Bouygues · télécommunications.","detail":"Bouygues Telecom est l’activité télécoms du groupe Bouygues, lancée en 1996.","sourceLabel":"Bouygues · filiales et activités"},{"name":"TF1","short":"TF1","domain":"tf1.fr","role":"Pôle médias du groupe Bouygues.","detail":"TF1 figure parmi les activités médias du groupe Bouygues. La participation du groupe indiquée dans sa présentation institutionnelle est de 47 %.","sourceLabel":"Bouygues · filiales et activités"}]},{"name":"Xavier Niel","portrait":"assets/situation/richesses/xavier-niel.jpg","role":"Entrepreneur · télécommunications et numérique","description":"Entrepreneur à l’origine de Free et président du conseil d’administration d’iliad. Le document d’enregistrement universel 2025 décrit le contrôle du groupe iliad par Maya, holding détenue par le groupe familial Niel.","sourceLabel":"iliad · document d’enregistrement universel 2025","companies":[{"name":"iliad","short":"iliad","domain":"iliad.fr","role":"Président du conseil d’administration ; le groupe familial Niel contrôle iliad via la holding Maya.","detail":"Le document d’enregistrement universel 2025 indique que Maya, détenue par le groupe familial Niel, contrôle indirectement iliad. Xavier Niel préside le groupe stratégique.","sourceLabel":"iliad · document d’enregistrement universel 2025"},{"name":"Free","short":"FREE","domain":"free.fr","role":"Marque et opérateur fondés par Xavier Niel en 1999.","detail":"Le document de gouvernance d’iliad rappelle que Xavier Niel a lancé Free en 1999 et la Freebox en 2002.","sourceLabel":"iliad · gouvernance et parcours de Xavier Niel"},{"name":"École 42","short":"42","domain":"42.fr","role":"Co-fondateur de l’association 42 en 2013.","detail":"Le document de gouvernance d’iliad présente la création de l’association 42 à Paris en 2013 par Xavier Niel.","sourceLabel":"iliad · gouvernance et parcours de Xavier Niel"}]},{"name":"Françoise Bettencourt Meyers","portrait":"assets/situation/richesses/francoise-bettencourt-meyers.jpg","role":"Actionnaire familiale · L’Oréal et Téthys","description":"Françoise Bettencourt Meyers préside Téthys, société holding de la famille Bettencourt Meyers, présentée par L’Oréal comme son principal actionnaire. La relation est donc familiale et patrimoniale.","sourceLabel":"L’Oréal Finance · gouvernance et actionnariat","companies":[{"name":"L’Oréal","short":"L’ORÉAL","domain":"loreal.com","role":"La famille Bettencourt Meyers est le principal actionnaire via Téthys.","detail":"La page de gouvernance de L’Oréal indique que Téthys est la holding de la famille Bettencourt Meyers et le principal actionnaire du groupe.","sourceLabel":"L’Oréal Finance · gouvernance"},{"name":"Téthys","short":"TÉTHYS","domain":"loreal-finance.com","role":"Présidente de la holding familiale.","detail":"Téthys est la société holding de la famille Bettencourt Meyers. L’Oréal indique que Françoise Bettencourt Meyers en est la présidente.","sourceLabel":"L’Oréal Finance · gouvernance"}]},{"name":"Patrick Pouyanné","portrait":"assets/situation/richesses/patrick-pouyanne.jpg","role":"Dirigeant · énergie","description":"Dirigeant du secteur énergétique. Son lien documenté avec TotalEnergies est une fonction de président-directeur général, et non une présentation comme propriétaire du groupe.","sourceLabel":"TotalEnergies · biographie officielle et gouvernance","companies":[{"name":"TotalEnergies","short":"TOTALENERGIES","domain":"totalenergies.com","role":"Président-directeur général ; mandat renouvelé en 2024 jusqu’en 2027.","detail":"La page de gouvernance de TotalEnergies présente Patrick Pouyanné comme président-directeur général et indique le renouvellement de son mandat jusqu’en 2027.","sourceLabel":"TotalEnergies · Patrick Pouyanné"}]},{"name":"Rodolphe Saadé","portrait":"assets/situation/richesses/rodolphe-saade.jpg","role":"Dirigeant familial · transport maritime et médias","description":"Président-directeur général de CMA CGM. Le groupe CMA Media, rattaché à CMA CGM, réunit plusieurs médias nationaux et régionaux.","sourceLabel":"CMA CGM · gouvernance et filiales","companies":[{"name":"CMA CGM","short":"CMA CGM","domain":"cmacgm-group.com","role":"Président-directeur général depuis novembre 2017.","detail":"La biographie officielle de CMA CGM présente Rodolphe Saadé comme président-directeur général depuis novembre 2017.","sourceLabel":"CMA CGM · Rodolphe Saadé"},{"name":"CMA Media","short":"CMA MEDIA","domain":"cmacgm-group.com","role":"Pôle médias du groupe CMA CGM.","detail":"CMA CGM présente CMA Media comme son pôle média, réunissant RMC-BFM et plusieurs titres de presse nationaux et régionaux.","sourceLabel":"CMA CGM · filiales et marques"},{"name":"RMC-BFM","short":"RMC / BFM","domain":"bfmtv.com","role":"Ensemble de médias rattaché à CMA Media.","detail":"Le groupe CMA CGM indique que CMA Media regroupe RMC-BFM.","sourceLabel":"CMA CGM · filiales et marques"},{"name":"La Provence","short":"LA PROVENCE","domain":"laprovence.com","role":"Titre de presse rattaché à CMA Media.","detail":"La Provence figure parmi les titres de presse du portefeuille CMA Media présenté par CMA CGM.","sourceLabel":"CMA CGM · filiales et marques"},{"name":"La Tribune","short":"LA TRIBUNE","domain":"latribune.fr","role":"Titre de presse rattaché à CMA Media.","detail":"La Tribune figure parmi les titres de presse de CMA Media présentés par CMA CGM.","sourceLabel":"CMA CGM · filiales et marques"}]},{"name":"François Pinault","portrait":"assets/situation/richesses/francois-pinault.jpg","role":"Fondateur · holding familiale Artémis","description":"François Pinault a fondé Artémis en 1992. Le groupe patrimonial de la famille Pinault présente un portefeuille d’actifs dans le luxe, les médias, les services et la culture.","sourceLabel":"Groupe Artémis · présentation et participations","companies":[{"name":"Artémis","short":"ARTÉMIS","domain":"groupeartemis.com","role":"Holding patrimoniale familiale fondée par François Pinault en 1992.","detail":"Le site officiel d’Artémis décrit la société comme la holding patrimoniale de la famille Pinault, fondée en 1992 par François Pinault.","sourceLabel":"Groupe Artémis · présentation"},{"name":"Kering","short":"KERING","domain":"kering.com","role":"Participation du portefeuille Artémis.","detail":"Kering figure dans les participations publiées par le groupe Artémis.","sourceLabel":"Groupe Artémis · participations"},{"name":"Christie’s","short":"CHRISTIE’S","domain":"christies.com","role":"Participation du portefeuille Artémis.","detail":"Christie’s figure dans les participations publiées par le groupe Artémis.","sourceLabel":"Groupe Artémis · participations"},{"name":"Ponant","short":"PONANT","domain":"ponant.com","role":"Participation du portefeuille Artémis.","detail":"Ponant figure dans les participations publiées par le groupe Artémis.","sourceLabel":"Groupe Artémis · participations"},{"name":"Stade Rennais","short":"STADE RENNAIS","domain":"staderennais.com","role":"Club figurant dans l’écosystème Artémis.","detail":"Le groupe Artémis présente également le Stade Rennais parmi les actifs et projets du groupe familial.","sourceLabel":"Groupe Artémis"}]},{"name":"Matthieu Pigasse","portrait":"assets/situation/richesses/matthieu-pigasse.jpg","role":"Investisseur et dirigeant · médias et culture","description":"Matthieu Pigasse préside le groupe Combat. Les liens présentés concernent les activités du groupe dans les médias, la musique et les festivals ; ils ne comprennent pas Le Monde, dont il a cédé ses parts en 2023.","sourceLabel":"Combat · présentation du groupe ; Billboard France · profil","companies":[{"name":"Combat","short":"COMBAT","domain":"combat.fr","role":"Président du groupe Combat.","detail":"Le site officiel de Combat présente le groupe comme l’union de plusieurs activités culturelles, dont Radio Nova, Les Inrockuptibles et Rock en Seine. Matthieu Pigasse y est présenté comme président.","sourceLabel":"Combat · site officiel"},{"name":"Radio Nova","short":"NOVA","domain":"nova.fr","role":"Marque média du groupe Combat.","detail":"Radio Nova fait partie des activités du groupe Combat présentées sur le site officiel.","sourceLabel":"Combat · site officiel"},{"name":"Les Inrockuptibles","short":"LES INROCKS","domain":"lesinrocks.com","role":"Titre culturel du groupe Combat.","detail":"Les Inrockuptibles figurent parmi les activités du groupe Combat.","sourceLabel":"Combat · site officiel"},{"name":"Rock en Seine","short":"ROCK EN SEINE","domain":"rockenseine.com","role":"Festival dans l’écosystème Combat.","detail":"Combat indique que Rock en Seine fait partie de son ensemble d’activités culturelles et musicales.","sourceLabel":"Combat · site officiel"}]},{"name":"Bernard Arnault","portrait":"assets/situation/richesses/bernard-arnault.jpg","role":"Dirigeant familial · LVMH et Groupe Arnault","description":"Bernard Arnault est un dirigeant d’entreprise. Il préside et dirige LVMH, et préside également le conseil de surveillance du Groupe Arnault, sa holding familiale. Sa fiche est déplacée de Politique vers Situation car elle relève de l’économie et des entreprises.","sourceLabel":"LVMH · gouvernance de Bernard Arnault","companies":[{"name":"LVMH","short":"LVMH","domain":"lvmh.com","role":"Président-directeur général depuis 1989.","detail":"La biographie officielle de LVMH indique que Bernard Arnault est président-directeur général du groupe depuis janvier 1989.","sourceLabel":"LVMH · Bernard Arnault"},{"name":"Groupe Arnault","short":"GROUPE ARNAULT","domain":"lvmh.com","role":"Président du conseil de surveillance de la holding familiale.","detail":"La biographie officielle de LVMH précise que Bernard Arnault préside le conseil de surveillance de Groupe Arnault S.E., sa holding familiale.","sourceLabel":"LVMH · Bernard Arnault"},{"name":"Christian Dior","short":"DIOR","domain":"dior.com","role":"Maison fondatrice de la stratégie de groupe, contrôlée au travers de la structure LVMH / Groupe Arnault.","detail":"La biographie de LVMH retrace le rôle de Christian Dior comme pierre angulaire de la réorganisation de Financière Agache par Bernard Arnault.","sourceLabel":"LVMH · Bernard Arnault"},{"name":"Les Échos","short":"LES ÉCHOS","domain":"lesechos.fr","role":"Titre de presse du pôle médias de LVMH.","detail":"Les Échos fait partie du pôle médias mentionné dans la fiche de gouvernance et de présentation du groupe LVMH.","sourceLabel":"LVMH · gouvernance"},{"name":"Le Parisien","short":"LE PARISIEN","domain":"leparisien.fr","role":"Titre de presse du pôle médias de LVMH.","detail":"Le Parisien figure parmi les titres de presse associés au pôle médias du groupe LVMH.","sourceLabel":"LVMH · gouvernance"},{"name":"Radio Classique","short":"RADIO CLASSIQUE","domain":"radioclassique.fr","role":"Radio appartenant au pôle médias de LVMH.","detail":"Radio Classique est citée parmi les actifs médias associés à LVMH.","sourceLabel":"LVMH · gouvernance"}]}];
+
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const companyLogoUrl = domain => `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
+  const companyInitials = name => String(name || '').split(/\s+/).filter(Boolean).slice(0,2).map(p=>p[0]).join('').toUpperCase();
+
+  function renderWealthSection(section) {
+    const mount = section && section.querySelector('#lysWealthSection');
+    if (!mount || mount.dataset.rendered === 'true') return;
+    mount.dataset.rendered = 'true';
+
+    const profileCards = WEALTH_PROFILES.map((profile, profileIndex) => {
+      const companies = Array.isArray(profile.companies) ? profile.companies : [];
+      const count = companies.length;
+      const nodes = companies.map((company, companyIndex) => {
+        const label = company.short || company.name;
+        return `<button class="lys-wealth-company-node" type="button"
+          data-profile-index="${profileIndex}" data-company-index="${companyIndex}"
+          title="Ouvrir la fiche ${escapeHtml(company.name)}"
+          aria-label="Ouvrir la fiche de ${escapeHtml(company.name)}, liée à ${escapeHtml(profile.name)}">
+          <span class="lys-wealth-logo-wrap">
+            <img src="${companyLogoUrl(company.domain)}" alt="Logo ${escapeHtml(company.name)}" loading="lazy" decoding="async">
+            <span class="lys-wealth-logo-fallback">${escapeHtml(companyInitials(company.name))}</span>
+          </span>
+          <span class="lys-wealth-company-label">${escapeHtml(label)}</span>
+        </button>`;
+      }).join('');
+
+      return `<article class="lys-wealth-person-card" data-profile="${profileIndex}">
+        <header class="lys-wealth-person-head">
+          <span class="lys-wealth-index">${String(profileIndex + 1).padStart(2,'0')}</span>
+          <div class="lys-wealth-person-title">
+            <span class="lys-wealth-person-kicker">PERSONNALITÉ ÉCONOMIQUE</span>
+            <h4>${escapeHtml(profile.name)}</h4>
+            <p>${escapeHtml(profile.role)}</p>
+          </div>
+          <span class="lys-wealth-company-count">${count} ${count > 1 ? 'entreprises' : 'entreprise'}</span>
+        </header>
+        <div class="lys-wealth-profile-layout">
+          <figure class="lys-wealth-portrait">
+            <img src="${escapeHtml(profile.portrait)}" alt="Portrait de ${escapeHtml(profile.name)}" loading="lazy" decoding="async">
+          </figure>
+          <section class="lys-wealth-network" aria-label="Entreprises associées à ${escapeHtml(profile.name)}">
+            <div class="lys-wealth-network-head">
+              <span>ENTREPRISES ASSOCIÉES</span>
+              <small>Cliquer sur un logo pour ouvrir sa fiche</small>
+            </div>
+            <div class="lys-wealth-company-grid">${nodes}</div>
+          </section>
+        </div>
+        <p class="lys-wealth-person-description">${escapeHtml(profile.description)}</p>
+        <footer class="lys-wealth-person-footer">
+          <span class="lys-wealth-footer-rule" aria-hidden="true"></span>
+          <span>RÉFÉRENCE DOCUMENTAIRE</span>
+          <b>${escapeHtml(profile.sourceLabel || 'Sources indiquées dans la fiche')}</b>
+        </footer>
+      </article>`;
+    }).join('');
+
+    mount.innerHTML = `
+      <div class="lys-wealth-heading">
+        <div>
+          <span class="lys-commerce-overline">PATRIMOINE ÉCONOMIQUE · ENTREPRISES &amp; PARTICIPATIONS</span>
+          <h3>Fortunes et grands dirigeants</h3>
+        </div>
+        <p>Portraits, maisons et groupes associés. Chaque logo ouvre une fiche descriptive dans LYS qui précise le lien avec la personnalité, sans redirection vers le site de l’entreprise.</p>
+      </div>
+      <div class="lys-wealth-method-note"><strong>Comment lire ces associations ?</strong> Les logos représentent des entreprises ou des groupes liés à la personne par une fonction de direction, une fondation, une participation ou un contrôle familial. La fiche précise la nature de chaque lien ; cela ne signifie pas que chaque entreprise appartient personnellement à la personne représentée.</div>
+      <div class="lys-wealth-grid">${profileCards}</div>
+      <dialog class="lys-wealth-company-dialog" id="lysWealthCompanyDialog" aria-label="Fiche descriptive d’une entreprise">
+        <div class="lys-wealth-dialog-card">
+          <button type="button" class="lys-wealth-dialog-close" aria-label="Fermer la fiche">×</button>
+          <div id="lysWealthDialogContent"></div>
+        </div>
+      </dialog>`;
+
+    // Les logos sont chargés comme images dans des boutons internes à LYS, jamais comme liens sortants.
+    mount.querySelectorAll('.lys-wealth-logo-wrap img').forEach(img => {
+      img.addEventListener('load', () => img.closest('.lys-wealth-logo-wrap')?.classList.add('has-logo'), { once: true });
+      img.addEventListener('error', () => img.remove(), { once: true });
+    });
+
+    const dialog = mount.querySelector('#lysWealthCompanyDialog');
+    const dialogContent = mount.querySelector('#lysWealthDialogContent');
+    const closeButton = mount.querySelector('.lys-wealth-dialog-close');
+    let lastTrigger = null;
+    mount.addEventListener('click', event => {
+      const button = event.target.closest('.lys-wealth-company-node');
+      if (!button) return;
+      const profile = WEALTH_PROFILES[Number(button.dataset.profileIndex)];
+      const company = profile && profile.companies[Number(button.dataset.companyIndex)];
+      if (!profile || !company || !dialog || !dialogContent) return;
+      lastTrigger = button;
+      const logo = `<span class="lys-wealth-dialog-logo"><img src="${companyLogoUrl(company.domain)}" alt=""><b>${escapeHtml(companyInitials(company.name))}</b></span>`;
+      dialogContent.innerHTML = `
+        <div class="lys-wealth-dialog-kicker">FICHE ENTREPRISE · LYS</div>
+        <div class="lys-wealth-dialog-head">${logo}<div><h3>${escapeHtml(company.name)}</h3><p>Entreprise associée à ${escapeHtml(profile.name)}</p></div></div>
+        <div class="lys-wealth-dialog-role">${escapeHtml(company.role)}</div>
+        <p class="lys-wealth-dialog-detail">${escapeHtml(company.detail)}</p>
+        <div class="lys-wealth-dialog-source"><span>RÉFÉRENCE DOCUMENTAIRE</span><b>${escapeHtml(company.sourceLabel || profile.sourceLabel || 'Référence documentaire non précisée')}</b></div>`;
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open','');
+    });
+    closeButton?.addEventListener('click', () => dialog?.close());
+    dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog?.addEventListener('close', () => lastTrigger?.focus());
+  }
+
   function init() {
     addNavLink();
-    createSection();
+    const situationSection = createSection();
+    renderWealthSection(situationSection);
     drawRadial();
     renderCategoryTable();
     drawEnergyLine();
@@ -401,14 +506,14 @@
     else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderMap, { once: true });
     else renderMap();
 
-    const anchorLinks = document.querySelectorAll('header nav a[href="#commerce"]');
+    const anchorLinks = document.querySelectorAll('header nav a[href="#situation"]');
     anchorLinks.forEach(link => link.addEventListener('click', () => {
-      const section = document.getElementById('commerce');
+      const section = document.getElementById('situation');
       if (section) section.classList.add('lys-commerce-arrived');
     }));
   }
 
-  // Le routeur doit découvrir Commerce avant de construire sa liste de pages.
+  // Le routeur doit découvrir Situation avant de construire sa liste de pages.
   if (document.querySelector('main') && document.querySelector('header nav')) init();
   else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();

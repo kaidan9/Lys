@@ -1,0 +1,48 @@
+/* LYS V256 — pied de page commun, troisième repère centré. */
+body > footer {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+body > footer .footer-logo {
+  justify-self: start;
+  margin: 0 !important;
+}
+body > footer .footer-access {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  margin: 0 !important;
+  padding: 0 18px;
+  border-left: 1px solid rgba(181, 138, 75, .32);
+  border-right: 1px solid rgba(181, 138, 75, .32);
+  color: #b7c8dc;
+  font: 600 10px/1.4 "DM Sans", sans-serif;
+  letter-spacing: .14em;
+  text-align: center;
+  white-space: nowrap;
+}
+body > footer > span:last-child {
+  justify-self: end;
+  margin: 0 !important;
+  text-align: right;
+}
+@media (max-width: 800px) {
+  body > footer {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 10px;
+    padding-top: 23px;
+    padding-bottom: 23px;
+    text-align: center;
+  }
+  body > footer .footer-logo,
+  body > footer .footer-access,
+  body > footer > span:last-child {
+    justify-self: center;
+    margin: 0 !important;
+    text-align: center;
+  }
+}

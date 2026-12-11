@@ -1,0 +1,21 @@
+LYS V247 — DESIGN FINANCE POUR LES SONDAGES
+
+Cette mise a jour reprend le systeme graphique de la fenetre "Financement de la vie politique" :
+- meme fenetre bleu nuit, bordure et bouton de fermeture ;
+- meme en-tete editorial ;
+- memes cartes KPI ;
+- memes boutons arrondis ;
+- memes cartes de graphiques et barres horizontales ;
+- une seule zone de defilement, comme dans Finance.
+
+Les chiffres, les quatre onglets, les sources et les textes sont conserves.
+Le patch modifie uniquement le fichier index.html existant. Il n'ajoute aucun HTML ni CSS au dossier du site.
+
+INSTALLATION
+1. Extraire ce ZIP dans un nouveau dossier.
+2. Lancer Installer_MAJ_LYS_V247.bat.
+3. Choisir le dossier racine de LYS contenant index.html.
+4. Une sauvegarde horodatee de index.html est creee avant l'ecriture.
+5. Recharger le site avec Ctrl + F5.
+
+Le patch attend une version contenant les fenetres Finance et Sondages et les graphiques V241.

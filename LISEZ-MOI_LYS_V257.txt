@@ -1,0 +1,30 @@
+LYS V257 — DESIGN VIDÉO ET LECTEUR YOUTUBE
+===========================================
+
+CORRECTIONS
+-----------
+- L'en-tête Vidéo n'hérite plus du grand bandeau fixe du menu global.
+- Le compteur 99 est maintenant typographique : plus de cercle, plus de panneau sombre.
+- Le défilement des trois rails est conservé tel quel (structure, animation, durée et sens inchangés).
+- Le lecteur transmet une politique de référent stricte et utilise l'origine HTTP/HTTPS réelle.
+- L'ouverture directe en file:// est détectée : elle affiche une explication au lieu de déclencher l'erreur 153.
+- Le pied de page « Accès anticipé » introduit en V256 est conservé.
+
+INSTALLATION
+------------
+1. Décompressez l'archive.
+2. Lancez Installer_LYS_V257.bat.
+3. Indiquez le dossier racine de LYS (celui qui contient index.html).
+4. Publiez les fichiers modifiés sur GitHub Pages si vous utilisez la version en ligne.
+
+LECTURE DEPUIS UNE COPIE LOCALE WINDOWS
+---------------------------------------
+Ne lancez pas index.html par double-clic : une adresse file:// ne fournit pas à YouTube
+l'en-tête HTTP Referer nécessaire au lecteur intégré.
+
+À la place, lancez Ouvrir_LYS_en_local.bat depuis le dossier racine de LYS.
+Le lanceur ouvre automatiquement http://127.0.0.1:8765 (ou un port voisin si celui-ci est déjà utilisé).
+Laissez la fenêtre PowerShell ouverte pendant votre navigation. Fermez-la pour arrêter le serveur.
+
+La lecture intégrée reste soumise aux paramètres de chaque vidéo YouTube (notamment l'autorisation
+d'intégration donnée par son auteur).
